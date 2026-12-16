@@ -6,6 +6,8 @@ Imports System.Net.Sockets
 Imports System.Windows.Forms
 Imports System.Net.NetworkInformation
 Imports System.Management
+Imports System.Web.UI.WebControls
+Imports System.Configuration
 
 Partial Class PublicUserControls_ucLogin
     Inherits System.Web.UI.UserControl

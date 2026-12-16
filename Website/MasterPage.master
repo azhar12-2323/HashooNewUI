@@ -17,8 +17,152 @@
     <script type="text/javascript" src="/Scripts/jquery-1.7.1.min.js"></script>
     <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
     <style>
-      
+        /* ===== Sidebar layout ===== */
+        .p2p-layout {
+            display: flex;
+            align-items: flex-start;
+        }
 
+        .p2p-content {
+            flex: 1 1 auto;
+            min-width: 0; /* lets wide tables/grids shrink instead of overflowing */
+        }
+
+        /* Pages built for the old fixed 280px sidebar add their own left margin.
+           The sidebar now sits in normal flow, so cancel that extra gap
+           (otherwise the form is pushed right and gets cut off). */
+        .p2p-content .hashoo-main-content,
+        .p2p-content .content-wrapper {
+            margin-left: 0 !important;
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+        /* ===== Sidebar (all rules scoped under .p2p-sidebar) ===== */
+        .p2p-sidebar {
+            width: 260px;
+            flex: 0 0 260px;
+            box-sizing: border-box;
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 10px 8px;
+            margin-right: 14px;
+            font-family: inherit;
+        }
+
+            .p2p-sidebar ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .p2p-sidebar li {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            .p2p-sidebar a {
+                display: flex;
+                align-items: flex-start;
+                padding: 8px 10px;
+                font-size: 13px;
+                line-height: 1.35;
+                color: #2c3e50 !important;
+                text-decoration: none !important;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: background-color .15s ease, color .15s ease;
+            }
+
+                .p2p-sidebar a:hover {
+                    background-color: rgba(13, 110, 253, 0.06);
+                    color: #0d6efd !important;
+                }
+
+                .p2p-sidebar a.active {
+                    background-color: #35465c;
+                    color: #ffffff !important;
+                }
+
+                .p2p-sidebar a > i.p2p-ico {
+                    flex: 0 0 20px;
+                    width: 20px;
+                    margin-right: 8px;
+                    margin-top: 1px;
+                    text-align: center;
+                    font-size: 14px;
+                    color: inherit;
+                }
+
+                .p2p-sidebar a > span {
+                    flex: 1 1 auto;
+                    word-wrap: break-word;
+                }
+
+                .p2p-sidebar a > i.p2p-chev {
+                    flex: 0 0 auto;
+                    margin-left: auto;
+                    padding-left: 8px;
+                    margin-top: 3px;
+                    font-size: 11px;
+                    color: inherit;
+                    transition: transform .2s ease;
+                }
+
+            /* Top level */
+            .p2p-sidebar li.p2p-top > a {
+                font-weight: 600;
+            }
+
+            .p2p-sidebar li.p2p-top {
+                margin-bottom: 2px;
+            }
+
+            /* Expanded group -> chevron flips */
+            .p2p-sidebar li.open > a > i.p2p-chev {
+                transform: rotate(180deg);
+            }
+
+            /* Sub menus */
+            .p2p-sidebar ul.p2p-sub {
+                display: none;
+                margin: 2px 0 6px 12px;
+                padding: 3px;
+                background-color: #f8f9fa;
+                border-radius: 6px;
+            }
+
+            .p2p-sidebar li.open > ul.p2p-sub,
+            .p2p-sidebar ul.p2p-sub.p2p-static {
+                display: block;
+            }
+
+            .p2p-sidebar ul.p2p-sub a {
+                font-size: 12px;
+                padding: 6px 8px;
+            }
+
+                .p2p-sidebar ul.p2p-sub a > i.p2p-ico {
+                    font-size: 12px;
+                }
+
+            .p2p-sidebar ul.p2p-sub ul.p2p-sub {
+                margin-left: 10px;
+            }
+
+        /* Small screens: sidebar sits above the page content */
+        @media (max-width: 992px) {
+            .p2p-layout {
+                display: block;
+            }
+
+            .p2p-sidebar {
+                width: auto;
+                margin: 0 0 10px 0;
+            }
+        }
     </style>
 </head>
 <body style="background-color: #fff; color: #007DC5; padding: 0 14px; font-size: 12px;">
@@ -60,39 +204,14 @@
                     <span class="AHLogoCaption">Procure-To-Pay</span>
                 </asp:HyperLink>
             </div>
-            <asp:ContentPlaceHolder ID="MenuPlaceHolder" runat="server">
-                <asp:LoginView ID="LoginView1" runat="server">
-                    <LoggedInTemplate>
-                        <asp:Menu
-                            ID="LoggedInMenu"
-                            runat="server"
-                            DataSourceID="sdsMenu"
-                            Orientation="Horizontal"
-                            OnMenuItemDataBound="LoggedInMenu_MenuItemDataBound"
-                            IncludeStyleBlock="false"
-                            StaticEnableDefaultPopOutImage="false"
-                            RenderingMode="List"
-                            CssClass="AHMenu"
-                            SkipLinkText=""
-                            DisappearAfter="1"  >
-                            <LevelSubMenuStyles>
-                                <asp:SubMenuStyle CssClass="AHlevel1" />
-                                <asp:SubMenuStyle CssClass="AHlevel2" />
-                                <asp:SubMenuStyle CssClass="AHlevel3" />
-                                <asp:SubMenuStyle CssClass="AHlevel4 AHlevel4StyleList" />
-                            </LevelSubMenuStyles>
-                            <LevelMenuItemStyles>
-                                <asp:MenuItemStyle  CssClass="AHlevel1Style" />
-                                <asp:MenuItemStyle CssClass="AHlevel2Style AHlevel2Special" />
-                                <asp:MenuItemStyle CssClass="AHlevel3Style" />
-                                <asp:MenuItemStyle CssClass="AHlevel4Style" />
-                            </LevelMenuItemStyles>
-                        </asp:Menu>
-                        <asp:SiteMapDataSource ID="sdsMenu" runat="server" SiteMapProvider="WebsitemapProvider" ShowStartingNode="false" />
-                    </LoggedInTemplate>
-                    <AnonymousTemplate></AnonymousTemplate>
-                </asp:LoginView>
-            </asp:ContentPlaceHolder>
+
+            <%-- The old horizontal menu was replaced by the sidebar below.
+                 This placeholder is kept (hidden) so any content page that still
+                 references "MenuPlaceHolder" keeps working. --%>
+            <div style="display: none;">
+                <asp:ContentPlaceHolder ID="MenuPlaceHolder" runat="server"></asp:ContentPlaceHolder>
+            </div>
+
             <ul class="AHHeaderRightMenu AHPullRight" style="display: flex; align-items: center;">
                 <li class="AHOpenProfileMenu" style="display: none;">
                     <div class="AHOpenProfileRow">
@@ -174,8 +293,15 @@
         </div>
 
         <br />
-        <asp:ContentPlaceHolder ID="BodyContentPlaceHolder" runat="server">
-        </asp:ContentPlaceHolder>
+
+        <%-- Sidebar (left) + page content (right) --%>
+        <div class="p2p-layout">
+            <asp:Literal ID="litSidebar" runat="server" EnableViewState="false"></asp:Literal>
+            <div class="p2p-content">
+                <asp:ContentPlaceHolder ID="BodyContentPlaceHolder" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
 
         <asp:Button UseSubmitBehavior="false" ID="btnModalPopup" CssClass="btnModalPopup" Style="position: absolute; left: -100%;" Visible="true" runat="server" Text="Button" />
         <asp:ModalPopupExtender ID="mpeCatalogue" BehaviorID="mpeCatalogue" runat="server"
@@ -282,24 +408,30 @@
 
         });
 
-        $(document).ready(function () {
-            $('#ctl00_MenuPlaceHolder_LoginView1_LoggedInMenu').click(function (e) {
+        function ShowConfirmPopup() {
+            var modal = $find("mpeCatalogue");
+            modal.show();
+        }
 
-                var eve = e.srcElement || e.target;
-                if (eve.childNodes[0].data === 'Catalogue') {
-                    console.log('Trigger worked');
+        $(document).ready(function () {
+
+            // ===== Sidebar: expand / collapse groups =====
+            $('.p2p-sidebar').on('click', 'a.p2p-toggle', function (e) {
+                e.preventDefault();
+                $(this).parent('li').toggleClass('open');
+            });
+
+            // ===== Sidebar: "Catalogue" opens the catalogue popup (same as the old top menu) =====
+            $('.p2p-sidebar').on('click', 'a', function (e) {
+                if ($.trim($(this).text()) === 'Catalogue') {
                     ShowConfirmPopup();
                     return false;
                 }
-
             });
+
             //$(".errorimage").on("error", function () {
             //    $(this).attr('src', './Images/CatalogImgs/default.png');
             //});
-            function ShowConfirmPopup() {
-                var modal = $find("mpeCatalogue");
-                modal.show();
-            }
 
             $('#caret').click(function (e) {
                 e.stopPropagation();
