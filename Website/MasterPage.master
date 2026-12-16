@@ -88,23 +88,166 @@
                 transition: all 0.2s ease;
                 background-color: transparent !important;
             }
+        /* ===== Sidebar layout ===== */
+        .p2p-layout {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .p2p-content {
+            flex: 1 1 auto;
+            min-width: 0; /* lets wide tables/grids shrink instead of overflowing */
+        }
+
+        /* Pages built for the old fixed 280px sidebar add their own left margin.
+           The sidebar now sits in normal flow, so cancel that extra gap
+           (otherwise the form is pushed right and gets cut off). */
+        .p2p-content .hashoo-main-content,
+        .p2p-content .content-wrapper {
+            margin-left: 0 !important;
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+        /* ===== Sidebar (all rules scoped under .p2p-sidebar) ===== */
+        .p2p-sidebar {
+            width: 260px;
+            flex: 0 0 260px;
+            box-sizing: border-box;
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 10px 8px;
+            margin-right: 14px;
+            font-family: inherit;
+        }
+
+            .p2p-sidebar ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .p2p-sidebar li {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            .p2p-sidebar a {
+                display: flex;
+                align-items: flex-start;
+                padding: 8px 10px;
+                font-size: 13px;
+                line-height: 1.35;
+                color: #2c3e50 !important;
+                text-decoration: none !important;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: background-color .15s ease, color .15s ease;
+            }
+
+                .p2p-sidebar a:hover {
+                    background-color: rgba(13, 110, 253, 0.06);
+                    color: #0d6efd !important;
+                }
+
+                .p2p-sidebar a.active {
+                    background-color: #35465c;
+                    color: #ffffff !important;
+                }
 
                 .sidebar .nav-link:hover {
                     color: #0d6efd !important;
                     background-color: rgba(13, 110, 253, 0.05) !important;
                 }
+                .p2p-sidebar a > i.p2p-ico {
+                    flex: 0 0 20px;
+                    width: 20px;
+                    margin-right: 8px;
+                    margin-top: 1px;
+                    text-align: center;
+                    font-size: 14px;
+                    color: inherit;
+                }
+
+                .p2p-sidebar a > span {
+                    flex: 1 1 auto;
+                    word-wrap: break-word;
+                }
+
+                .p2p-sidebar a > i.p2p-chev {
+                    flex: 0 0 auto;
+                    margin-left: auto;
+                    padding-left: 8px;
+                    margin-top: 3px;
+                    font-size: 11px;
+                    color: inherit;
+                    transition: transform .2s ease;
+                }
+
+            /* Top level */
+            .p2p-sidebar li.p2p-top > a {
+                font-weight: 600;
+            }
+
+            .p2p-sidebar li.p2p-top {
+                margin-bottom: 2px;
+            }
+
+            /* Expanded group -> chevron flips */
+            .p2p-sidebar li.open > a > i.p2p-chev {
+                transform: rotate(180deg);
+            }
+
+            /* Sub menus */
+            .p2p-sidebar ul.p2p-sub {
+                display: none;
+                margin: 2px 0 6px 12px;
+                padding: 3px;
+                background-color: #f8f9fa;
+                border-radius: 6px;
+            }
 
                 .sidebar .nav-link.active {
                     background-color: #35465c !important;
                     color: #fff !important;
                     font-weight: 500;
                 }
+            .p2p-sidebar li.open > ul.p2p-sub,
+            .p2p-sidebar ul.p2p-sub.p2p-static {
+                display: block;
+            }
+
+            .p2p-sidebar ul.p2p-sub a {
+                font-size: 12px;
+                padding: 6px 8px;
+            }
+
+                .p2p-sidebar ul.p2p-sub a > i.p2p-ico {
+                    font-size: 12px;
+                }
+
+            .p2p-sidebar ul.p2p-sub ul.p2p-sub {
+                margin-left: 10px;
+            }
+
+        /* Small screens: sidebar sits above the page content */
+        @media (max-width: 992px) {
+            .p2p-layout {
+                display: block;
+            }
 
                 .sidebar .nav-link i.fas:not(.fa-chevron-down) {
                     width: 20px;
                     text-align: center;
                     margin-right: 8px;
                     font-size: 14px;
+            .p2p-sidebar {
+                width: auto;
+                margin: 0 0 10px 0;
+            }
+        }
                     color: inherit !important;
                 }
 
@@ -716,6 +859,14 @@
     <!-- Hashoo ERP Standardized Styles -->
     <link href='<%= ResolveUrl("~/Assets/css/hashoo-forms-standard.css") %>' rel="stylesheet" type="text/css" />
 
+            <%-- The old horizontal menu was replaced by the sidebar below.
+                 This placeholder is kept (hidden) so any content page that still
+                 references "MenuPlaceHolder" keeps working. --%>
+            <div style="display: none;">
+                <asp:ContentPlaceHolder ID="MenuPlaceHolder" runat="server"></asp:ContentPlaceHolder>
+            </div>
+
+
     <!-- Backup inline styles to ensure loading -->
     <style>
         /* Hashoo Forms - Inline Backup Styles */
@@ -872,6 +1023,15 @@
             </div>
 
         </div>
+
+        <%-- Sidebar (left) + page content (right) --%>
+        <div class="p2p-layout">
+            <asp:Literal ID="litSidebar" runat="server" EnableViewState="false"></asp:Literal>
+            <div class="p2p-content">
+                <asp:ContentPlaceHolder ID="BodyContentPlaceHolder" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
        
     </nav>
 
@@ -1027,24 +1187,30 @@
 
         });
 
-        $(document).ready(function () {
-            $('#ctl00_MenuPlaceHolder_LoginView1_LoggedInMenu').click(function (e) {
+        function ShowConfirmPopup() {
+            var modal = $find("mpeCatalogue");
+            modal.show();
+        }
 
-                var eve = e.srcElement || e.target;
-                if (eve.childNodes[0].data === 'Catalogue') {
-                    console.log('Trigger worked');
+        $(document).ready(function () {
+
+            // ===== Sidebar: expand / collapse groups =====
+            $('.p2p-sidebar').on('click', 'a.p2p-toggle', function (e) {
+                e.preventDefault();
+                $(this).parent('li').toggleClass('open');
+            });
+
+            // ===== Sidebar: "Catalogue" opens the catalogue popup (same as the old top menu) =====
+            $('.p2p-sidebar').on('click', 'a', function (e) {
+                if ($.trim($(this).text()) === 'Catalogue') {
                     ShowConfirmPopup();
                     return false;
                 }
-
             });
+
             //$(".errorimage").on("error", function () {
             //    $(this).attr('src', './Images/CatalogImgs/default.png');
             //});
-            function ShowConfirmPopup() {
-                var modal = $find("mpeCatalogue");
-                modal.show();
-            }
 
             $('#caret').click(function (e) {
                 e.stopPropagation();

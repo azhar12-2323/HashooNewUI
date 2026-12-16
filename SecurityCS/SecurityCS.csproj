@@ -42,7 +42,6 @@
   <ItemGroup>
     <Compile Include="ApplicationDAL\dsCashMemoInvReport.cs">
       <DependentUpon>dsCashMemoInvReport.xsd</DependentUpon>
-      <SubType>Component</SubType>
     </Compile>
     <Compile Include="ApplicationDAL\dsCashMemoInvReport1.Designer.cs">
       <AutoGen>True</AutoGen>

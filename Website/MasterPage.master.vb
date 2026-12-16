@@ -1,6 +1,8 @@
 ﻿Imports System.Xml
 Imports System.Drawing
 Imports System.Data
+Imports System.Text
+Imports System.Collections.Generic
 Imports Modules.Common
 Imports Security.SecurityBOL
 Imports SecurityCS.BAL
@@ -34,6 +36,22 @@ Partial Class MasterHome
         level3Counter = 0
     End Sub
 #End Region
+    Private _currentPath As String = ""
+#End Region
+
+#Region "Sidebar Menu"
+    ' Builds the sidebar HTML just before the page is rendered
+    ' (by then Page_Load has already filled Session("SecurityUserRights")).
+    Protected Overrides Sub OnPreRender(e As EventArgs)
+        MyBase.OnPreRender(e)
+        litSidebar.Text = BuildSidebarHtml()
+    End Sub
+
+    Private Function BuildSidebarHtml() As String
+        If Not Context.User.Identity.IsAuthenticated Then Return ""
+
+        Dim provider As SiteMapProvider = SiteMap.Providers("WebsitemapProvider")
+        If provider Is Nothing OrElse provider.RootNode Is Nothing Then Return ""
 
 #Region "Menu Helper Functions"
     Protected Function HasChildren(ByVal dataItem As Object) As Boolean
@@ -166,6 +184,339 @@ Partial Class MasterHome
         html.AppendLine("</div>")
 
         Return html.ToString()
+    End Function
+
+    Protected Function GetSubMenuIcon(level As Integer, title As String) As String
+        ' First check if we can get a specific icon for this menu item
+        Dim specificIcon As String = GetSpecificMenuIcon(title)
+        If Not String.IsNullOrEmpty(specificIcon) Then
+            Return specificIcon
+        End If
+
+        ' Fallback to level-based icons (Font Awesome 4.x)
+        Select Case level
+            Case 1
+                Return "fa fa-folder"
+            Case 2
+                Return "fa fa-circle-o"
+            Case 3
+                Return "fa fa-circle"
+            Case Else
+                Return "fa fa-angle-right"
+        End Select
+        EnsureUserRights()
+        _currentPath = Request.Url.AbsolutePath
+
+        Dim sb As New StringBuilder()
+        sb.AppendLine("<div class=""p2p-sidebar"">")
+        sb.AppendLine("<ul class=""p2p-menu"">")
+
+        ' Same as ShowStartingNode="false": start from the children of the root node
+        For Each node As SiteMapNode In GetVisibleChildren(provider.RootNode)
+            Dim hasActive As Boolean = False
+            sb.Append(BuildNodeHtml(node, 0, hasActive))
+        Next
+
+        sb.AppendLine("</ul>")
+        sb.AppendLine("</div>")
+        Return sb.ToString()
+    End Function
+
+    ' level 0 = top categories (Dashboard, Transaction, Report, Settings)
+    Private Function BuildNodeHtml(node As SiteMapNode, level As Integer, ByRef containsActive As Boolean) As String
+        Dim hasUrl As Boolean = HasRealUrl(node)
+        Dim kids As List(Of SiteMapNode) = GetVisibleChildren(node)
+        Dim title As String = GetPlainTitle(node.Title)
+        If title = "" Then title = "Menu"
+        Dim icon As String = If(level = 0, GetMenuIcon(title), GetSubMenuIcon(level, title))
+        Dim selfActive As Boolean = hasUrl AndAlso IsCurrentPage(node.Url)
+
+        ' Children first, so we know whether this group must be open
+        Dim childActive As Boolean = False
+        Dim childHtml As New StringBuilder()
+        For Each child As SiteMapNode In kids
+            Dim ca As Boolean = False
+            childHtml.Append(BuildNodeHtml(child, level + 1, ca))
+            If ca Then childActive = True
+        Next
+        containsActive = selfActive OrElse childActive
+
+        Dim safeTitle As String = HttpUtility.HtmlEncode(title)
+        Dim html As New StringBuilder()
+        Dim topClass As String = If(level = 0, "p2p-top", "")
+
+        If kids.Count > 0 AndAlso Not hasUrl Then
+            ' Collapsible group (no page of its own)
+            Dim liClass As String = (topClass & If(childActive, " open", "")).Trim()
+            html.AppendLine("<li class=""" & liClass & """>")
+            html.AppendLine("<a href=""#"" class=""p2p-toggle"">")
+            html.AppendLine("<i class=""" & icon & " p2p-ico""></i>")
+            html.AppendLine("<span>" & safeTitle & "</span>")
+            html.AppendLine("<i class=""fa fa-chevron-down p2p-chev""></i>")
+            html.AppendLine("</a>")
+            html.AppendLine("<ul class=""p2p-sub"">")
+            html.Append(childHtml.ToString())
+            html.AppendLine("</ul>")
+            html.AppendLine("</li>")
+
+        ElseIf hasUrl Then
+            ' Normal link; if it also has children, they are always shown underneath
+            Dim aClass As String = If(selfActive, " class=""active""", "")
+            html.AppendLine("<li class=""" & topClass & """>")
+            html.AppendLine("<a href=""" & HttpUtility.HtmlAttributeEncode(ResolveUrl(node.Url)) & """" & aClass & ">")
+            html.AppendLine("<i class=""" & icon & " p2p-ico""></i>")
+            html.AppendLine("<span>" & safeTitle & "</span>")
+            html.AppendLine("</a>")
+            If kids.Count > 0 Then
+                html.AppendLine("<ul class=""p2p-sub p2p-static"">")
+                html.Append(childHtml.ToString())
+                html.AppendLine("</ul>")
+            End If
+            html.AppendLine("</li>")
+        End If
+
+        Return html.ToString()
+    End Function
+
+    ' Returns the visible children of a node.
+    ' Icon-only group nodes (title is just an icon, no text) are NOT shown as a menu of their own:
+    ' their children are placed directly under the parent, e.g.
+    '   Transaction > [icon group] > Purchase Request   becomes   Transaction > Purchase Request
+    Private Function GetVisibleChildren(node As SiteMapNode) As List(Of SiteMapNode)
+        Dim items As New List(Of SiteMapNode)()
+        If node.HasChildNodes Then
+            For Each child As SiteMapNode In node.ChildNodes
+                If IsNodeVisible(child) Then
+                    If IsIconOnlyWrapper(child) Then
+                        items.AddRange(GetVisibleChildren(child))
+                    Else
+                        items.Add(child)
+                    End If
+                End If
+            Next
+        End If
+        Return items
+    End Function
+
+    Private Function IsIconOnlyWrapper(node As SiteMapNode) As Boolean
+        Return node.HasChildNodes AndAlso Not HasRealUrl(node) AndAlso GetPlainTitle(node.Title) = ""
+    End Function
+
+    ' Removes HTML tags (like <span class="fa fa-clone"></span>) and returns only the visible text
+    Private Function GetPlainTitle(rawTitle As String) As String
+        If String.IsNullOrEmpty(rawTitle) Then Return ""
+        Dim text As String = System.Text.RegularExpressions.Regex.Replace(rawTitle, "<[^>]*>", "")
+        text = HttpUtility.HtmlDecode(text)
+        text = text.Replace(ChrW(160), " "c)
+        Return text.Trim()
+    End Function
+
+    ' A node is shown if the user has rights to it AND (it has a page, or at least one visible child)
+    Private Function IsNodeVisible(node As SiteMapNode) As Boolean
+        If Not IsNodeAllowed(node) Then Return False
+        If node.HasChildNodes Then
+            For Each child As SiteMapNode In node.ChildNodes
+                If IsNodeVisible(child) Then Return True
+            Next
+        End If
+        Return HasRealUrl(node)
+    End Function
+
+    ' Same rights check the old LoggedInMenu_MenuItemDataBound used
+    Private Function IsNodeAllowed(node As SiteMapNode) As Boolean
+        Dim formid As String = node("formid")
+        If String.IsNullOrWhiteSpace(formid) Then Return True
+
+        Dim userType As String = Convert.ToString(Session("UserType"))
+        If userType = "E" AndAlso UtilityMethods.IsRightAllowed(Session("SecurityUserRights"), CInt(formid), "CanView") = False Then
+            Return False
+        ElseIf userType = "S" AndAlso UtilityMethods.IsRightAllowed(Session("SecurityUserRights"), CInt(formid), "CanPrepare") = False Then
+            Return False
+        End If
+        Return True
+    End Function
+
+    Private Sub EnsureUserRights()
+        If Session("UserType") IsNot Nothing Then Return
+
+        Dim userBO As New LoginBusinessObject()
+        Dim rst As Result = userBO.GetUserRightsNew(Context.User.Identity.Name)
+        If rst.IsSuccessful Then
+            If rst.ResultSet.Tables(0).Rows.Count > 0 Then
+                Session("UserRights") = rst.ResultSet.Tables(0)
+                Session("UserType") = rst.ResultSet.Tables(1).Rows(0)("UserType")
+            End If
+        End If
+    End Sub
+
+    Private Function HasRealUrl(node As SiteMapNode) As Boolean
+        Dim u As String = node.Url
+        If String.IsNullOrWhiteSpace(u) Then Return False
+        u = u.Trim()
+        If u.StartsWith("#") OrElse u.StartsWith("javascript", StringComparison.OrdinalIgnoreCase) Then Return False
+        Return True
+    End Function
+
+    Protected Function GetSpecificMenuIcon(title As String) As String
+        If String.IsNullOrEmpty(title) Then Return ""
+
+        Dim lowerTitle As String = title.ToLower().Trim()
+
+        ' Transaction submenu icons (Font Awesome 4.x)
+        If lowerTitle.Contains("purchase request") Then
+            Return "fa fa-shopping-cart"
+        ElseIf lowerTitle.Contains("purchase order") Then
+            Return "fa fa-file-text"
+        ElseIf lowerTitle.Contains("master catalogue") Or lowerTitle.Contains("master catalog") Then
+            Return "fa fa-book"
+        ElseIf lowerTitle.Contains("supplier management") Or (lowerTitle.Contains("supplier") And Not lowerTitle.Contains("report")) Then
+            Return "fa fa-building"
+        ElseIf lowerTitle.Contains("invoice management") Or (lowerTitle.Contains("invoice") And Not lowerTitle.Contains("report")) Then
+            Return "fa fa-file-text-o"
+        ElseIf lowerTitle.Contains("inventory management") Or (lowerTitle.Contains("inventory") And Not lowerTitle.Contains("report")) Then
+            Return "fa fa-cubes"
+        ElseIf lowerTitle.Contains("gate pass") Then
+            Return "fa fa-unlock-alt"
+        ElseIf lowerTitle.Contains("article request") Then
+            Return "fa fa-clipboard"
+
+            ' Report submenu icons (Font Awesome 4.x)
+        ElseIf lowerTitle.Contains("catalogue report") Or lowerTitle.Contains("catalog report") Then
+            Return "fa fa-file-text-o"
+        ElseIf lowerTitle.Contains("transaction report") Then
+            Return "fa fa-line-chart"
+        ElseIf lowerTitle.Contains("inventory report") Then
+            Return "fa fa-cubes"
+        ElseIf lowerTitle.Contains("financial report") Then
+            Return "fa fa-usd"
+
+            ' Setup category icons (Font Awesome 4.x)
+        ElseIf lowerTitle.Contains("password") Then
+            Return "fa fa-key"
+        ElseIf lowerTitle.Contains("currency") Then
+            Return "fa fa-usd"
+        ElseIf lowerTitle.Contains("credit") Then
+            Return "fa fa-credit-card"
+        ElseIf lowerTitle.Contains("department") Then
+            Return "fa fa-building"
+        ElseIf lowerTitle.Contains("employee") Then
+            Return "fa fa-users"
+        ElseIf lowerTitle.Contains("expense") Or lowerTitle.Contains("budget") Then
+            Return "fa fa-calculator"
+        ElseIf lowerTitle.Contains("company") Or lowerTitle.Contains("hashoo") Then
+            Return "fa fa-industry"
+        ElseIf lowerTitle.Contains("property") Or lowerTitle.Contains("branch") Then
+            Return "fa fa-map-marker"
+        ElseIf lowerTitle.Contains("store") Then
+            Return "fa fa-home"
+        ElseIf lowerTitle.Contains("measurement") Or lowerTitle.Contains("units") Then
+            Return "fa fa-balance-scale"
+        ElseIf lowerTitle.Contains("financial") Or lowerTitle.Contains("balance") Then
+            Return "fa fa-line-chart"
+        ElseIf lowerTitle.Contains("designation") Then
+            Return "fa fa-user"
+        ElseIf lowerTitle.Contains("transaction") And Not lowerTitle.Contains("report") Then
+            Return "fa fa-exchange"
+        ElseIf lowerTitle.Contains("category") Then
+            Return "fa fa-tags"
+        ElseIf lowerTitle.Contains("item") Or lowerTitle.Contains("article") Then
+            Return "fa fa-cube"
+        ElseIf lowerTitle.Contains("catalogue") Or lowerTitle.Contains("catalog") Then
+            Return "fa fa-book"
+        ElseIf lowerTitle.Contains("stock") Or lowerTitle.Contains("level") Then
+            Return "fa fa-cubes"
+        ElseIf lowerTitle.Contains("workflow") Then
+            Return "fa fa-sitemap"
+        ElseIf lowerTitle.Contains("routing") Then
+            Return "fa fa-road"
+        ElseIf lowerTitle.Contains("role") Then
+            Return "fa fa-user-secret"
+        ElseIf lowerTitle.Contains("rights") Then
+            Return "fa fa-lock"
+        ElseIf lowerTitle.Contains("assignment") Then
+            Return "fa fa-check"
+        ElseIf lowerTitle.Contains("user") Or lowerTitle.Contains("management") Then
+            Return "fa fa-users"
+        ElseIf lowerTitle.Contains("gate") Or lowerTitle.Contains("pass") Then
+            Return "fa fa-unlock-alt"
+        ElseIf lowerTitle.Contains("integration") Then
+            Return "fa fa-link"
+        ElseIf lowerTitle.Contains("mapping") Then
+            Return "fa fa-sitemap"
+        ElseIf lowerTitle.Contains("general") Or lowerTitle.Contains("terms") Then
+            Return "fa fa-cog"
+        Else
+            Return ""
+        End If
+    End Function
+    Private Function IsCurrentPage(url As String) As Boolean
+        Dim p As String = ResolveUrl(url)
+        Dim q As Integer = p.IndexOfAny(New Char() {"?"c, "#"c})
+        If q >= 0 Then p = p.Substring(0, q)
+        Return String.Equals(p, _currentPath, StringComparison.OrdinalIgnoreCase)
+    End Function
+
+    Protected Function GetMenuIcon(ByVal title As String) As String
+        ' Icon mapping for Font Awesome 4.x
+        If title Is Nothing Then Return "fa fa-circle-o"
+        Select Case title.ToLower().Trim()
+            Case "dashboard"
+                Return "fa fa-tachometer"
+            Case "catalogue"
+                Return "fa fa-book"
+            Case "transaction"
+                Return "fa fa-exchange"
+            Case "report"
+                Return "fa fa-bar-chart"
+            Case "settings"
+                Return "fa fa-cog"
+            Case "purchase request"
+                Return "fa fa-shopping-cart"
+            Case "purchase order"
+                Return "fa fa-file-text"
+            Case "master catalogue"
+                Return "fa fa-book"
+            Case "supplier management", "supplier"
+                Return "fa fa-building"
+            Case "invoice management", "invoicing"
+                Return "fa fa-file-text-o"
+            Case "inventory management", "inventory"
+                Return "fa fa-cubes"
+            Case "gate pass"
+                Return "fa fa-unlock-alt"
+            Case "article request"
+                Return "fa fa-clipboard"
+            Case "catalogue report"
+                Return "fa fa-file-text-o"
+            Case "transaction reports"
+                Return "fa fa-line-chart"
+            Case "inventory report"
+                Return "fa fa-cubes"
+            Case "financial reports"
+                Return "fa fa-usd"
+            Case "reports"
+                Return "fa fa-bar-chart"
+            Case Else
+                Return "fa fa-circle-o" ' Default icon
+        End Select
+    End Function
+
+    Protected Function GetCleanTitle(ByVal title As String) As String
+        ' Remove HTML tags from title (like the FA icon spans)
+        If String.IsNullOrEmpty(title) Then Return ""
+
+        ' If this is an icon group (contains FA icon HTML), return a generic name based on position
+        If title.Contains("fa-clone") Then
+            Return "Purchase Management"
+        ElseIf title.Contains("fa-file-text-o") Then
+            Return "Order Management"
+        ElseIf title.Contains("fa-list-alt") Then
+            Return "Catalogue Management"
+        ElseIf title.Contains("fa-") Then
+            Return "Operations"
+        End If
+
+        Return title
     End Function
 
     Protected Function GetSubMenuIcon(level As Integer, title As String) As String
@@ -335,75 +686,9 @@ Partial Class MasterHome
         Response.Redirect("~/login.aspx")
     End Sub
 
-    'Protected Sub LoggedInMenu_MenuItemDataBound(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.MenuEventArgs)
-    '    If e.Item.NavigateUrl().StartsWith("#") Then
-    '        e.Item.NavigateUrl = String.Concat(Request.Url.AbsoluteUri, "#", Now.Ticks)
-    '    End If
+    ' NOTE: LoggedInMenu_MenuItemDataBound was removed. The old asp:Menu is gone and
+    ' its rights check now lives in IsNodeAllowed() in the "Sidebar Menu" region above.
 
-    '    Dim myMenu As Menu = CType(sender, Menu)
-    '    Dim blmRemoveRole As Boolean = False
-    '    Dim formid As Object
-    '    Dim role = CType(e.Item.DataItem, System.Web.SiteMapNode).Roles
-    '    formid = CType(e.Item.DataItem, System.Web.SiteMapNode).Item("formid")
-    '    If Not formid Is Nothing Then
-    '        Dim r As String = ""
-    '        If role.Count > 0 Then
-    '            r = role.Item(0).ToString()
-    '        End If
-    '        If UtilityMethods.IsRightAllowed(Session("SecurityUserRights"), CInt(formid), "CanView") = False Then
-    '            blmRemoveRole = True
-    '        ElseIf r = "conditional" And Session("UserType") = "S" And UtilityMethods.IsRightAllowed(Session("SecurityUserRights"), CInt(formid), "CanView") <> False Then
-    '            blmRemoveRole = True
-    '        End If
-    '        If blmRemoveRole Then
-    '            If e.Item.Parent Is Nothing Then
-    '                myMenu.Items.Remove(e.Item)
-    '            Else
-    '                e.Item.Parent.ChildItems.Remove(e.Item)
-    '                Count += 1
-    '            End If
-    '        End If
-    '    End If
-    'End Sub
-
-    Protected Sub LoggedInMenu_MenuItemDataBound(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.MenuEventArgs)
-        If e.Item.NavigateUrl().StartsWith("#") Then
-            e.Item.NavigateUrl = String.Concat(Request.Url.AbsoluteUri, "#", Now.Ticks)
-        End If
-        Dim userBO As New LoginBusinessObject()
-        Dim rst As Result = userBO.GetUserRightsNew(Context.User.Identity.Name)
-
-        If rst.IsSuccessful Then
-            If rst.ResultSet.Tables(0).Rows.Count > 0 Then
-                Session("UserRights") = rst.ResultSet.Tables(0)
-                'Session("UserName") = rst.ResultSet.Tables(1).Rows(0)(0)
-                Session("UserType") = rst.ResultSet.Tables(1).Rows(0)("UserType")
-            Else
-                'Response.Redirect("../../default4.aspx", True)
-            End If
-        End If
-
-        Dim myMenu As Menu = CType(sender, Menu)
-        Dim blmRemoveRole As Boolean = False
-        Dim formid As Object
-        formid = CType(e.Item.DataItem, System.Web.SiteMapNode).Item("formid")
-        If Not formid Is Nothing Then
-            If Session("UserType") = "E" And UtilityMethods.IsRightAllowed(Session("SecurityUserRights"), CInt(formid), "CanView") = False Then
-                blmRemoveRole = True
-            ElseIf Session("UserType") = "S" And UtilityMethods.IsRightAllowed(Session("SecurityUserRights"), CInt(formid), "CanPrepare") = False Then
-                blmRemoveRole = True
-
-
-            End If
-            If blmRemoveRole Then
-                If e.Item.Parent Is Nothing Then
-                    myMenu.Items.Remove(e.Item)
-                Else
-                    e.Item.Parent.ChildItems.Remove(e.Item)
-                End If
-            End If
-        End If
-    End Sub
     Protected Sub Page_Init(ByVal sender As Object, ByVal e As EventArgs)
         Try
             currentuser = Membership.GetUser(Context.User.Identity.Name)
@@ -693,4 +978,3 @@ Partial Class MasterHome
 
 
 End Class
-
