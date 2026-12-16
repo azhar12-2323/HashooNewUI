@@ -2,87 +2,72 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
 
-    <asp:UpdatePanel ID="updtMrrList" runat="server">
+    <link href="../../Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" />
+<div class="hashoo-main-content"><div class="hashoo-container stock-detail-page">
+<div class="hashoo-page-header"><h4 class="hashoo-page-title">Stock Detail Report</h4><p class="hashoo-page-subtitle">Search and generate Stock Detail Report</p></div>
+<asp:UpdatePanel ID="updtMrrList" runat="server">
         <ContentTemplate>
 
-            <div class="content-header">
-                <p>Stock Detail Report</p>
-            </div>
-            <table class="tbl-content" style="position: relative; top: -9px;">
-                <tr>
-                    <td colspan="4">
-                        <asp:UpdatePanel ID="UpdatePanel5" runat="server">
+<asp:UpdatePanel ID="UpdatePanel5" runat="server">
                             <ContentTemplate>
                                 <asp:Label ID="lblerror" runat="server" CssClass="error" Style="color: Red;"></asp:Label>
                             </ContentTemplate>
                         </asp:UpdatePanel>
-                    </td>
-                </tr>
-
-                <tr>
-
-                    <td class="tdRight">Property <span class="error">*  </span>
-                    </td>
-                    <td class="tdLeft">
-                        <asp:DropDownList ID="ddlProperty" OnSelectedIndexChanged="ddlProperty_SelectedIndexChanged" AutoPostBack="true" runat="server">
+<div class="card" style="margin-bottom:20px;border:1px solid #ddd;">
+<div class="card-header bg-primary" style="padding:10px 15px;"><h2 class="card-title" style="margin:0;color:white;font-weight:bold;"><i class="fa fa-filter"></i> Filter Criteria</h2></div>
+<div class="card-body" style="padding:20px;">
+<div class="row">
+<div class="col-md-4"><div class="form-group">
+<label>Property <span class="error">*  </span></label>
+<asp:DropDownList ID="ddlProperty" OnSelectedIndexChanged="ddlProperty_SelectedIndexChanged" AutoPostBack="true" runat="server" CssClass="form-control">
                         </asp:DropDownList>
-                    </td>
-
-                    <td class="tdRight">From Date <span class="error">*  </span>
-                    </td>
-                    <td class="tdLeft">
-                        <asp:TextBox ID="txtFromDate" runat="server" MaxLength="10" SkinID="small-textbox"
-                            ReadOnly="false"></asp:TextBox>
-                        <asp:Image ID="FromDateImage" runat="server" ImageUrl="~/App_Themes/Main/img/Calender.png" />
+</div></div>
+<div class="col-md-4"><div class="form-group">
+<label>From Date <span class="error">*  </span></label>
+<div class="input-group"><asp:TextBox ID="txtFromDate" runat="server" MaxLength="10" SkinID="small-textbox"
+                            ReadOnly="false" CssClass="form-control"></asp:TextBox>
+                        <asp:Image ID="FromDateImage" runat="server" ImageUrl="~/App_Themes/Main/img/Calender.png" /></div>
                         <ajaxToolkit:CalendarExtender ID="FromDateCalender" CssClass="MyCalendar" runat="server"
                             TargetControlID="txtFromDate" Format="dd/MM/yyyy" PopupButtonID="FromDateImage">
                         </ajaxToolkit:CalendarExtender>
                         <asp:RequiredFieldValidator ID="rfvFromDate" runat="server" ControlToValidate="txtFromDate" ErrorMessage="From Date required."></asp:RequiredFieldValidator>
-                    </td>
-                </tr>
-                <tr>
-
-                    <td class="tdRight">Store <span class="error">*  </span>
-                    </td>
-                    <td class="tdLeft">
-                        <asp:UpdatePanel ID="Ajaxpanel23" runat="server">
+</div></div>
+<div class="col-md-4"><div class="form-group">
+<label>Store <span class="error">*  </span></label>
+<asp:UpdatePanel ID="Ajaxpanel23" runat="server">
                             <ContentTemplate>
-                                <asp:DropDownList ID="ddlWarehouse" runat="server">
+                                <asp:DropDownList ID="ddlWarehouse" runat="server" CssClass="form-control">
                                 </asp:DropDownList>
                                 <asp:RequiredFieldValidator ID="rfvWarehouse" runat="server" ControlToValidate="ddlWarehouse" ErrorMessage="Store is required."></asp:RequiredFieldValidator>
                             </ContentTemplate>
                         </asp:UpdatePanel>
-                    </td>
-
-
-                    <td class="tdRight">To Date <span class="error">*  </span>
-                    </td>
-                    <td class="tdLeft">
-                        <asp:TextBox ID="txtToDate" runat="server" MaxLength="10" SkinID="small-textbox"
-                            ReadOnly="false"></asp:TextBox>
-                        <asp:Image ID="ToDateImage" runat="server" ImageUrl="~/App_Themes/Main/img/Calender.png" />
+</div></div>
+</div>
+<div class="row">
+<div class="col-md-4"><div class="form-group">
+<label>To Date <span class="error">*  </span></label>
+<div class="input-group"><asp:TextBox ID="txtToDate" runat="server" MaxLength="10" SkinID="small-textbox"
+                            ReadOnly="false" CssClass="form-control"></asp:TextBox>
+                        <asp:Image ID="ToDateImage" runat="server" ImageUrl="~/App_Themes/Main/img/Calender.png" /></div>
                         <ajaxToolkit:CalendarExtender ID="ToDateCalender" CssClass="MyCalendar" runat="server"
                             TargetControlID="txtToDate" Format="dd/MM/yyyy" PopupButtonID="ToDateImage">
                         </ajaxToolkit:CalendarExtender>
                         <asp:RequiredFieldValidator ID="rfvToDate" runat="server" ControlToValidate="txtToDate" ErrorMessage="To Date required."></asp:RequiredFieldValidator>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="tdRight">Item Group
-                    </td>
-                    <td class="tdLeft">
-                        <asp:UpdatePanel ID="UpdatePanel3" runat="server">
+</div></div>
+<div class="col-md-4"><div class="form-group">
+<label>Item Group</label>
+<asp:UpdatePanel ID="UpdatePanel3" runat="server">
                             <ContentTemplate>
-                                <asp:DropDownList ID="ddlItemGroup" runat="server">
+                                <asp:DropDownList ID="ddlItemGroup" runat="server" CssClass="form-control">
                                 </asp:DropDownList>
                             </ContentTemplate>
                         </asp:UpdatePanel>
-                    </td>
-                    <td class="tdRight">Item/Article</td>
-                    <td class="tdLeft" colspan="3">
-                        <asp:UpdatePanel ID="UpdatePanel31" runat="server">
+</div></div>
+<div class="col-md-4"><div class="form-group">
+<label>Item/Article</label>
+<asp:UpdatePanel ID="UpdatePanel31" runat="server">
                             <ContentTemplate>
-                                <asp:TextBox ID="txtItem" runat="server"></asp:TextBox>
+                                <asp:TextBox ID="txtItem" runat="server" CssClass="form-control"></asp:TextBox>
                                 <asp:AutoCompleteExtender ID="txtItem_AutoCompleteExtender" runat="server"
                                     ServiceMethod="GetItemList" TargetControlID="txtItem"
                                     CompletionListElementID="AutoCompleteMyElement"
@@ -97,53 +82,44 @@
                                 <%--<asp:RequiredFieldValidator ID="RequiredFieldValidator4" runat="server" ControlToValidate="txtItem">*</asp:RequiredFieldValidator>--%>
                             </ContentTemplate>
                         </asp:UpdatePanel>
-                </tr>
-                <tr>
-                    <td class="tdRight">Expenditure Type
-                    </td>
-                    <td class="tdLeft">
-                        <asp:DropDownList ID="ddlExpType" runat="server">
+</div></div>
+</div>
+<div class="row">
+<div class="col-md-4"><div class="form-group">
+<label>Expenditure Type</label>
+<asp:DropDownList ID="ddlExpType" runat="server" CssClass="form-control">
                         </asp:DropDownList>
-                    </td>
-
-                    <td class="tdRight">View Articles
-                    </td>
-                    <td class="tdLeft">
-                        <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+</div></div>
+<div class="col-md-4"><div class="form-group">
+<label>View Articles</label>
+<asp:UpdatePanel ID="UpdatePanel1" runat="server">
                             <ContentTemplate>
-                                <asp:DropDownList ID="ddlStoreItems" runat="server">
+                                <asp:DropDownList ID="ddlStoreItems" runat="server" CssClass="form-control">
                                     <asp:ListItem Text="All" Value="-1"></asp:ListItem>
                                     <asp:ListItem Text="Stock" Value="1"></asp:ListItem>
                                     <asp:ListItem Text="Non-Stock" Value="0"></asp:ListItem>
                                 </asp:DropDownList>
                             </ContentTemplate>
                         </asp:UpdatePanel>
-                    </td>
-                </tr>
-
-            </table>
-            <table id="tblbutton" cellpadding="0" cellspacing="0" width="100%">
-                <tr>
-                    <td class="tdRight" style="width: 652px">
-                        <asp:Button ID="btnView" runat="server" Text="View" OnClick="btnView_Click" />
-                    </td>
-                    <td>
-                        <asp:ImageButton runat="server" ID="ibtnExport" ToolTip="Export to Excel"
+</div></div>
+</div>
+<div id="tblbutton" class="row"><div class="col-md-12 text-center">
+<asp:Button ID="btnView" runat="server" Text="View" CssClass="btn btn-primary" OnClick="btnView_Click" />
+<asp:ImageButton runat="server" ID="ibtnExport" ToolTip="Export to Excel"
                             ImageUrl="~/App_Themes/Main/img/excel2.jpg" OnClick="ibtnExport_Click" Height="23px" Width="90px" Style="margin-left: 15px" AccessKey="E" />
-                    </td>
-                </tr>
-            </table>
+</div></div></div></div>
         </ContentTemplate>
     </asp:UpdatePanel>
 
     <asp:UpdatePanel ID="UpdatePanel2" runat="server">
         <ContentTemplate>
 
-            <div class="clear"></div>
-            <br />
-            <div class="gridscroll" style="width: 100%">
+            <div class="card" style="margin-bottom:20px;border:1px solid #ddd;">
+<div class="card-header bg-info" style="padding:10px 15px;"><h2 class="card-title" style="margin:0;color:white;font-weight:bold;"><i class="fa fa-list"></i> Stock Detail List</h2></div>
+<div class="card-body" style="padding:20px;">
+<div class="table-responsive" style="width:100%;overflow:auto;max-height:600px;">
 
-                <asp:GridView ID="gvArticleList" EmptyDataText="No Data Found!" SkinID="WithOutPaging" AutoGenerateColumns="false" Width="150%" runat="server" ShowFooter="false">
+                <asp:GridView ID="gvArticleList" CssClass="table table-striped table-bordered table-hover" EmptyDataText="No Data Found!" SkinID="WithOutPaging" AutoGenerateColumns="false" Width="150%" runat="server" ShowFooter="false">
                     <Columns>
                         <%--<asp:TemplateField HeaderText="S.No.">
                             <ItemTemplate>
@@ -186,29 +162,40 @@
                 </asp:GridView>
             </div>
             <div style="margin-top: 20px; margin-bottom: 70px;" align="center">
-                <asp:Button ID="btnFirst" runat="server" Text="First" CssClass="button" CommandName="First" OnCommand="ChangePage" Visible="False" />
-                <asp:Button ID="btnPrevious" runat="server" Text="Previous" CssClass="button" CommandName="Previous" OnCommand="ChangePage" Visible="False" />
-                <asp:Button ID="btnNext" runat="server" Text="Next" CssClass="button" CommandName="Next" OnCommand="ChangePage" Visible="False" />
-                <asp:Button ID="btnLast" runat="server" Text="Last" CssClass="button" CommandName="Last" OnCommand="ChangePage" Visible="False" />
+                <asp:Button ID="btnFirst" runat="server" Text="First" CssClass="hashoo-btn hashoo-btn-secondary" CommandName="First" OnCommand="ChangePage" Visible="False" />
+                <asp:Button ID="btnPrevious" runat="server" Text="Previous" CssClass="hashoo-btn hashoo-btn-secondary" CommandName="Previous" OnCommand="ChangePage" Visible="False" />
+                <asp:Button ID="btnNext" runat="server" Text="Next" CssClass="hashoo-btn hashoo-btn-secondary" CommandName="Next" OnCommand="ChangePage" Visible="False" />
+                <asp:Button ID="btnLast" runat="server" Text="Last" CssClass="hashoo-btn hashoo-btn-secondary" CommandName="Last" OnCommand="ChangePage" Visible="False" />
                 <br />
                 <asp:Label ID="lblPageText1" runat="server" Visible="False" BackColor="Transparent" BorderColor="Transparent"> Page </asp:Label>
                 <asp:Label ID="lblCurrentPage" runat="server" Visible="False" BackColor="Transparent" BorderColor="Transparent"></asp:Label>
                 <asp:Label ID="lblPageText2" runat="server" Visible="False" BackColor="Transparent" BorderColor="Transparent"> of </asp:Label>
                 <asp:Label ID="lbltotalPages" runat="server" Visible="False" BackColor="Transparent" BorderColor="Transparent"></asp:Label>
             </div>
+</div></div>
         </ContentTemplate>
         <Triggers>
             <asp:PostBackTrigger ControlID="ibtnExport" />
         </Triggers>
     </asp:UpdatePanel>
+</div></div>
 </asp:Content>
 <asp:Content ID="Content5" runat="server" ContentPlaceHolderID="head">
     <style type="text/css">
+        .stock-detail-page .form-group { margin-bottom: 20px; }
+        .stock-detail-page .form-group label { display:block; font-weight:600; margin-bottom:8px; font-size:15px; }
+        .stock-detail-page .form-control { width:100% !important; box-sizing:border-box; }
+        .stock-detail-page .input-group { display:flex; align-items:center; gap:8px; }
+        .stock-detail-page .input-group input { flex:1; min-width:0; }
+        .stock-detail-page .input-group img { cursor:pointer; flex:none; }
+        .stock-detail-page .table-responsive table { white-space:nowrap; min-width:100%; }
+        .stock-detail-page .table-responsive th { background:#495057; color:white; padding:10px; }
+        .stock-detail-page .table-responsive td { padding:8px; }
+
         .newStyle1 {
             clip: rect(auto, auto, auto, 144px);
         }
     </style>
 
 </asp:Content>
-
 

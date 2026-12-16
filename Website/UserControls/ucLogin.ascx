@@ -1,4 +1,5 @@
-﻿<%@ Control Language="VB" AutoEventWireup="false" CodeFile="ucLogin.ascx.vb" Inherits="PublicUserControls_ucLogin" %>
+﻿
+<%@ Control Language="VB" AutoEventWireup="false" CodeFile="ucLogin.ascx.vb" Inherits="PublicUserControls_ucLogin" %>
 <script src="../Scripts/jquery-1.7.2.min.js"></script>
 <script src="../Scripts/Validation/validators.js"></script>
 <style>
@@ -14,11 +15,11 @@
                 <asp:Login ID="LoginCntrl" runat="server" SkinID="ah-login-container" OnLoggingIn="LoginCntrl_LoggingIn">
                     <LayoutTemplate>
                         <div>
-                            <div class="ah-logo" style="margin-left: 125px;">
-                                <asp:Image ID="imglogo" runat="server" ImageUrl="~/images/newimageassets/Hashoo Hotels Pvt Ltd.png" Height="110px" Width="99px" />
-                            </div>
+                           <%-- <div class="ah-logo" style="text-align-last: center">
+                               
+                            </div>--%>
 
-                            <h2 style="text-align: center; color: #555353; font-size: 20px; margin: 12px 0; font-weight: 100;">Sign in</h2>
+                            <%--<h2 style="text-align: center; color: #555353; font-size: 20px; margin: 12px 0; font-weight: 100;">Sign in</h2>--%>
                             <p class="error-text">
                                 <asp:Literal ID="FailureText" runat="server" EnableViewState="False"></asp:Literal>
                             </p>

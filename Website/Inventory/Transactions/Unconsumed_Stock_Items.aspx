@@ -1,28 +1,17 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="Unconsumed_Stock_Items.aspx.cs" Inherits="Inventory_Transactions_Unconsumed_Stock_Items" %>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
-    <asp:UpdatePanel ID="UpdatePanel2" runat="server">
-        <ContentTemplate>
-            <div class="content-header">
-                <p>
-                    Unconsumed Departmental Stock
-                </p>
-            </div>
-
-            <table style="width: 100%; position: relative; top: -18px;">
-                <tr>
-                    <td class="req-msg" colspan="10" align="right">
-                        <span>Fields marked with * are mandatory</span>
-                    </td>
-                </tr>
-            </table>
-
-            <div class="tbl-content">
-                <table class="tbl-content-cms">
-                    <tbody>
-                        <tr>
-                            <td colspan="4">
-                                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+    <link href="../../Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" />
+<div class="hashoo-main-content">
+<div class="hashoo-container">
+<div class="hashoo-page-header">
+<h4 class="hashoo-page-title mb-1">Unconsumed Departmental Stock</h4>
+<p class="hashoo-page-subtitle mb-0">Fields marked with <span class="text-danger">*</span> are mandatory</p>
+</div>
+<asp:UpdatePanel ID="UpdatePanel2" runat="server">
+<ContentTemplate>
+<div class="row mb-3"><div class="col-12"><div class="hashoo-card"><div class="hashoo-card-body">
+<asp:UpdatePanel ID="UpdatePanel1" runat="server">
                                     <ContentTemplate>
                                         <asp:Label ID="lblerror" runat="server" ForeColor="red"></asp:Label>
                                         <asp:HiddenField ID="hdnCompanyId" runat="server" />
@@ -30,116 +19,84 @@
                                         <asp:TextBox ID="txtTransactionID" runat="server" Visible="false"></asp:TextBox>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="tdRight">Property &nbsp;
-                            </td>
-
-                            <td class="tdLeft">
-                                <asp:UpdatePanel ID="UpdatePanel7" runat="server">
+<div class="hashoo-form-section">
+<div class="row mb-3">
+<div class="col-md-6"><div class="hashoo-form-group"><label class="hashoo-form-label">Property</label>
+<asp:UpdatePanel ID="UpdatePanel7" runat="server">
                                     <ContentTemplate>
-                                        <asp:Label ID="lblProperty" runat="server"></asp:Label>
+                                        <asp:Label CssClass="hashoo-form-control-static" ID="lblProperty" runat="server"></asp:Label>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="tdRight">Department <span class="error">*</span>
-                            </td>
-
-                            <td class="tdLeft">
-                                <asp:UpdatePanel ID="UpdatePanel4" runat="server">
+</div></div>
+<div class="col-md-6"><div class="hashoo-form-group"><label class="hashoo-form-label">Department <span class="error">*</span></label>
+<asp:UpdatePanel ID="UpdatePanel4" runat="server">
                                     <ContentTemplate>
-                                        <asp:DropDownList ID="ddlDepartment" runat="server" OnSelectedIndexChanged="ddlDepartment_SelectedIndexChanged" AutoPostBack="true" Enabled="true">
+                                        <asp:DropDownList CssClass="hashoo-form-control" ID="ddlDepartment" runat="server" OnSelectedIndexChanged="ddlDepartment_SelectedIndexChanged" AutoPostBack="true" Enabled="true">
                                         </asp:DropDownList>
                                         <asp:RequiredFieldValidator ID="rfvDepartments" runat="server" CssClass="error" ValidationGroup="Save" ErrorMessage="Department is required."
                                             ControlToValidate="ddlDepartment" Display="Dynamic"></asp:RequiredFieldValidator>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </td>
-
-                            <td class="tdRight">Over Group <span class="error">*</span>
-                            </td>
-
-                            <td class="tdLeft">
-                                <asp:UpdatePanel ID="UpdatePanel5" runat="server">
+</div></div>
+</div><div class="row mb-3">
+<div class="col-md-6"><div class="hashoo-form-group"><label class="hashoo-form-label">Over Group <span class="error">*</span></label>
+<asp:UpdatePanel ID="UpdatePanel5" runat="server">
                                     <ContentTemplate>
-                                        <asp:DropDownList ID="ddlItemGroup" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlItemGroup_SelectedIndexChanged">
+                                        <asp:DropDownList CssClass="hashoo-form-control" ID="ddlItemGroup" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlItemGroup_SelectedIndexChanged">
                                         </asp:DropDownList>
                                         <asp:RequiredFieldValidator ID="rfvItemGroup" runat="server" CssClass="error" ValidationGroup="Save" ErrorMessage="Department is required."
                                             ControlToValidate="ddlItemGroup" Display="Dynamic"></asp:RequiredFieldValidator>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </td>
-
-                            <td class="tdRight">Balance Date <span class="error">*</span>
-                            </td>
-                            <td class="tdLeft">
-
-                                <asp:HiddenField ID="hdnReceiptDate" runat="server" Value="" />
-                                <asp:TextBox ID="txtReceivingDate" runat="server" SkinID="small-textbox" MaxLength="10"></asp:TextBox>
-                                <asp:Image ID="imgReceivingDate" runat="server" ImageUrl="~/App_Themes/Main/img/calender.png" Width="20" Height="20" />
-                                <ajaxToolkit:CalendarExtender ID="ceReceivingDate" CssClass="MyCalendar" runat="server"
+</div></div>
+<div class="col-md-6"><div class="hashoo-form-group"><label class="hashoo-form-label">Balance Date <span class="error">*</span></label>
+<asp:HiddenField ID="hdnReceiptDate" runat="server" Value="" />
+<div class="hashoo-input-icon-wrapper"><asp:TextBox CssClass="hashoo-form-control" ID="txtReceivingDate" runat="server" SkinID="small-textbox" placeholder="dd/MM/yyyy" MaxLength="10"></asp:TextBox>
+<asp:Image CssClass="hashoo-input-icon" ID="imgReceivingDate" runat="server" ImageUrl="~/App_Themes/Main/img/calender.png" Width="20" Height="20" />
+<ajaxToolkit:CalendarExtender ID="ceReceivingDate" CssClass="MyCalendar" runat="server"
                                     TargetControlID="txtReceivingDate" Format="dd/MM/yyyy" PopupButtonID="imgReceivingDate">
                                 </ajaxToolkit:CalendarExtender>
-                                <asp:RegularExpressionValidator ID="revReceiveDate" runat="server" CssClass="error"
+</div>
+<asp:RegularExpressionValidator ID="revReceiveDate" runat="server" CssClass="error"
                                     ErrorMessage="Receipt date is required as dd/mm/yyyy!" Display="Dynamic" ControlToValidate="txtReceivingDate"
                                     EnableClientScript="False" ValidationExpression="^(((0[1-9]|[12]\d|3[01])\/(0[13578]|1[02])\/((1[6-9]|[2-9]\d)\d{2}))|((0[1-9]|[12]\d|30)\/(0[13456789]|1[012])\/((1[6-9]|[2-9]\d)\d{2}))|((0[1-9]|1\d|2[0-8])\/02\/((1[6-9]|[2-9]\d)\d{2}))|(29\/02\/((1[6-9]|[2-9]\d)(0[48]|[2468][048]|[13579][26])|((16|[2468][048]|[3579][26])00))))$">*</asp:RegularExpressionValidator>
-                            </td>
-
-                            <td class="tdRight">Close 
-                            </td>
-
-                            <td class="tdLeft">
-                                <asp:UpdatePanel ID="UpdatePanel6" runat="server">
+</div></div>
+</div><div class="row mb-3">
+<div class="col-md-6"><div class="hashoo-form-group"><label class="hashoo-form-label">Close</label>
+<asp:UpdatePanel ID="UpdatePanel6" runat="server">
                                     <ContentTemplate>
-                                        <asp:CheckBox ID="chkClosed" Visible="true" Enabled="true" runat="server"></asp:CheckBox>
+                                        <asp:CheckBox CssClass="hashoo-checkbox" ID="chkClosed" Visible="true" Enabled="true" runat="server"></asp:CheckBox>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </td>
-                        </tr>
-                        <table class="tbl-content-cms">
-                            <tr>
-                                <td class="tdRight" style="width: 100px;">Comments 
-                                </td>
-                                <td class="tdLeft" style="padding-left: 11px;">
-                                    <asp:TextBox ID="txtComments" runat="server" Width="625px" TextMode="MultiLine">
+</div></div>
+</div><div class="row mb-3">
+<div class="col-md-12"><div class="hashoo-form-group"><label class="hashoo-form-label">Comments</label>
+<asp:TextBox CssClass="hashoo-form-control" ID="txtComments" runat="server" Width="100%" Rows="3" TextMode="MultiLine">
                                     </asp:TextBox>
-                                </td>
-                            </tr>
-                        </table>
-                        <table class="tbl-content-cms">
-                            <tr>
-                                <td align="center" colspan="2">
-                                    <asp:Button ID="btnView" runat="server" OnClick="btnView_Click" ValidationGroup="Save" CssClass="button" Text="View"></asp:Button>
-                                </td>
-                            </tr>
-                        </table>
-                    </tbody>
-                </table>
-
-                <ajaxToolkit:CollapsiblePanelExtender ID="cpeItemDetails" runat="server" CollapseControlID="pnlCollapsible_ItemDetails"
+</div></div>
+</div><div class="row mb-3">
+<div class="col-12 text-center"><asp:Button ID="btnView" runat="server" OnClick="btnView_Click" ValidationGroup="Save" CssClass="hashoo-btn hashoo-btn-primary" Text="View"></asp:Button></div>
+</div>
+</div></div></div></div></div>
+<div class="row mb-3"><div class="col-12"><div class="hashoo-card">
+<ajaxToolkit:CollapsiblePanelExtender ID="cpeItemDetails" runat="server" CollapseControlID="pnlCollapsible_ItemDetails"
                     ExpandControlID="pnlCollapsible_ItemDetails" TargetControlID="pnlItemDetails"
                     ImageControlID="pnlCollapsible_ItemDetails_Image1" Enabled="true" ExpandDirection="Vertical"
                     ExpandedImage="~/App_Themes/Main/img/collapsible_pane_arrow_down.png" Collapsed="false"
                     CollapsedImage="~/App_Themes/Main/img/collapsible_pane_arrow_right.png">
                 </ajaxToolkit:CollapsiblePanelExtender>
-                <asp:Panel ID="pnlCollapsible_ItemDetails" runat="server" CssClass="collapsible-header">
-                    <p class="p" style="cursor: pointer;">
+<asp:Panel ID="pnlCollapsible_ItemDetails" runat="server" CssClass="collapsible-header hashoo-card-header" style="cursor: pointer; padding: 1rem 1.5rem; background: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+                    <h5 class="mb-0" style="font-size: 1.125rem; font-weight: 600; color: #1a1a1a;">
                         <asp:Image ID="pnlCollapsible_ItemDetails_Image1" runat="server" ImageAlign="AbsMiddle" />
                         Item/Article Detail
-                <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: -12px; width: 99.7%;" />
-                    </p>
+                
+                    </h5>
                 </asp:Panel>
-                <asp:Panel ID="pnlItemDetails" runat="server">
-                    <div class="gridscroll" style="overflow-x: hidden;">
-                        <asp:UpdatePanel ID="udp1233" runat="server">
-                            <ContentTemplate>
-                                <div style="height: 600px; overflow-y: scroll;">
-                                    <asp:GridView ID="gvItemDetail" runat="server" SkinID="WithOutPaging" Width="100%" AutoGenerateColumns="false" OnRowDataBound="gvItemDetail_RowDataBound">
+<asp:Panel ID="pnlItemDetails" runat="server">
+<div class="hashoo-card-body">
+<div class="hashoo-table-wrapper" style="width: 100%; overflow-x: auto; max-height: 600px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: 4px;">
+<asp:UpdatePanel ID="udp1233" runat="server"><ContentTemplate>
+<asp:GridView ID="gvItemDetail" runat="server" SkinID="WithOutPaging" Width="150%" CssClass="hashoo-table table table-bordered table-hover mb-0" style="white-space: nowrap; min-width: 100%; font-size: 14px;" HeaderStyle-BackColor="#495057" HeaderStyle-ForeColor="White" HeaderStyle-Wrap="false" ItemStyle-Wrap="false" AutoGenerateColumns="false" OnRowDataBound="gvItemDetail_RowDataBound">
                                         <Columns>
                                             <asp:TemplateField HeaderText="S.No.">
                                                 <ItemTemplate>
@@ -194,7 +151,7 @@
 
                                             <asp:TemplateField HeaderText="Unconsumed Quantity">
                                                 <ItemTemplate>
-                                                    <asp:TextBox ID="txtUnconsumedQuantity" runat="server" Text='<%# Eval(String.Format("{0:0.##}","Unconsumed_Qty")) %>' SkinID="text-small"></asp:TextBox>
+                                                    <asp:TextBox CssClass="hashoo-form-control" ID="txtUnconsumedQuantity" runat="server" Text='<%# Eval(String.Format("{0:0.##}","Unconsumed_Qty")) %>' style="min-width: 100px;" SkinID="text-small"></asp:TextBox>
                                                     <asp:RequiredFieldValidator ID="rfvItemQuantityEdit" ValidationGroup="gvItemDetail" runat="server" Enabled="True"
                                                         ControlToValidate="txtUnconsumedQuantity" CssClass="error"
                                                         ErrorMessage="Unconsumed Quantity is required!">*</asp:RequiredFieldValidator>
@@ -233,38 +190,20 @@
 
                                         </Columns>
                                     </asp:GridView>
-                                </div>
-                            </ContentTemplate>
-                        </asp:UpdatePanel>
-                    </div>
-                     <table class="tbl-content-cms">
-                            <tr>
-                                <td class="tdRight" style="width: 100px;">
-                                </td>
-                                <td class="tdRight" style="padding-left: 11px;">Grand Total 
-                                    <asp:TextBox ID="txtGrandTotal" runat="server" Width="150px" ReadOnly="true" >
-                                    </asp:TextBox>
-                                </td>
-                            </tr>
-                        </table>
-
-                    <table class="tbl-content-cms">
-                        <tr>
-                            <td align="center" colspan="2">
-                                <asp:UpdatePanel ID="UpdatePanel3" runat="server">
+</ContentTemplate></asp:UpdatePanel>
+</div>
+<div class="d-flex justify-content-end align-items-center gap-3 mt-3"><label class="hashoo-form-label mb-0">Grand Total</label><div style="width: 180px;"><asp:TextBox CssClass="hashoo-form-control" ID="txtGrandTotal" runat="server" Width="150px" ReadOnly="true" >
+                                    </asp:TextBox></div></div>
+<div class="text-center mt-4"><asp:UpdatePanel ID="UpdatePanel3" runat="server">
                                     <ContentTemplate>
-                                        <asp:Button ID="btnAddItems" runat="server" OnClick="btnAddItems_Click" Visible="false" CssClass="button" Text="Calculate Price"></asp:Button>
-                                        <asp:Button ID="btnSave" Width="100px" AccessKey="S" Visible="false" runat="server" OnClick="btnSave_Click" ValidationGroup="Save" CssClass="button" Text="    Save    "></asp:Button>
+                                        <asp:Button ID="btnAddItems" runat="server" OnClick="btnAddItems_Click" Visible="false" CssClass="hashoo-btn hashoo-btn-primary me-2" Text="Calculate Price"></asp:Button>
+                                        <asp:Button ID="btnSave" Width="100px" AccessKey="S" Visible="false" runat="server" OnClick="btnSave_Click" ValidationGroup="Save" CssClass="hashoo-btn hashoo-btn-primary" Text="    Save    "></asp:Button>
                                     </ContentTemplate>
-                                </asp:UpdatePanel>
-                            </td>
-                        </tr>
-                    </table>
-
-                </asp:Panel>
-
-            </div>
-
-        </ContentTemplate>
-    </asp:UpdatePanel>
+                                </asp:UpdatePanel></div>
+</div>
+</asp:Panel>
+</div></div></div>
+</ContentTemplate>
+</asp:UpdatePanel>
+</div></div>
 </asp:Content>

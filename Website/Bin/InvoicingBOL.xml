@@ -1,0 +1,540 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+InvoicingBOL
+</name>
+</assembly>
+<members>
+<member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport.SP_SERVICE_INVOICE_SOURCE_MASTER_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport.SP_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport.SP_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport.SP_SERVICE_INVOICE_SOURCE_MASTER_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport.SP_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport.SP_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport.SP_SERVICE_INVOICE_SOURCE_MASTER_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport.SP_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport.SP_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReport">
+	<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReportTableAdapters.SP_SERVICE_INVOICE_SOURCE_MASTER_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReportTableAdapters.SP_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceSourceReportTableAdapters.SP_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_ITEM_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_MASTER_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_SOURCE_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_PAYMENT_TERMS_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SUPPLIER_LOGODataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_ITEM_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_MASTER_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_SOURCE_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_PAYMENT_TERMS_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SUPPLIER_LOGORow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_ITEM_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_MASTER_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_SOURCE_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SP_SALES_TAX_INVOICE_PAYMENT_TERMS_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport.SUPPLIER_LOGORowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReport">
+	<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReportTableAdapters.SP_SALES_TAX_INVOICE_ITEM_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReportTableAdapters.SP_SALES_TAX_INVOICE_MASTER_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReportTableAdapters.SP_SALES_TAX_INVOICE_SOURCE_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsSalesTaxInvoiceReportTableAdapters.SP_SALES_TAX_INVOICE_PAYMENT_TERMS_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_MASTER_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SALE_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_MASTER_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SALE_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_MASTER_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport.SP_MEMORANDUM_INVOICE_SALE_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReport">
+	<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReportTableAdapters.SP_MEMORANDUM_INVOICE_MASTER_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReportTableAdapters.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReportTableAdapters.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReportTableAdapters.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReportTableAdapters.SP_MEMORANDUM_INVOICE_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsMemorandumInvoiceReportTableAdapters.SP_MEMORANDUM_INVOICE_SALE_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="P:Invoicing.InvoicingBOL.My.Resources.Resources.ResourceManager">
+	<summary>
+  Returns the cached ResourceManager instance used by this class.
+</summary>
+</member><member name="P:Invoicing.InvoicingBOL.My.Resources.Resources.Culture">
+	<summary>
+  Overrides the current thread's CurrentUICulture property for all
+  resource lookups using this strongly typed resource class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.My.Resources.Resources">
+	<summary>
+  A strongly-typed resource class, for looking up localized strings, etc.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_ADJUSTMENT_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_OTHER_ITEM_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SALE_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_MASTER_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_ADJUSTMENT_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_OTHER_ITEM_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SALE_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_MASTER_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_ADJUSTMENT_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_OTHER_ITEM_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SALE_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport.SP_COMMERCIAL_INVOICE_MASTER_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReport">
+	<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReportTableAdapters.SP_COMMERCIAL_INVOICE_ADJUSTMENT_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReportTableAdapters.SP_COMMERCIAL_INVOICE_OTHER_ITEM_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReportTableAdapters.SP_COMMERCIAL_INVOICE_SALE_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReportTableAdapters.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReportTableAdapters.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReportTableAdapters.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SOURCE_RENTAL_LINK_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReportTableAdapters.SP_COMMERCIAL_INVOICE_SERVICE_INVOICE_SOURCE_SERVICE_LINK_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCommercialInvoiceReportTableAdapters.SP_COMMERCIAL_INVOICE_MASTER_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport.SP_CREDIT_NOTE_MASTER_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport.SP_CREDIT_NOTE_ADJUSTMENT_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport.SP_CREDIT_NOTE_SALE_RETURN_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport.SP_CREDIT_NOTE_MASTER_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport.SP_CREDIT_NOTE_ADJUSTMENT_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport.SP_CREDIT_NOTE_SALE_RETURN_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport.SP_CREDIT_NOTE_MASTER_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport.SP_CREDIT_NOTE_ADJUSTMENT_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport.SP_CREDIT_NOTE_SALE_RETURN_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReport">
+	<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReportTableAdapters.SP_CREDIT_NOTE_MASTER_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReportTableAdapters.SP_CREDIT_NOTE_ADJUSTMENT_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsCreditNoteReportTableAdapters.SP_CREDIT_NOTE_SALE_RETURN_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_MASTER_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_BANK_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_RENTAL_LINK_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_SERVICE_LINK_DETAIL_GET_REPORTDataTable">
+	<summary>
+Represents the strongly named DataTable class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_MASTER_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_BANK_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_RENTAL_LINK_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_SERVICE_LINK_DETAIL_GET_REPORTRow">
+	<summary>
+Represents strongly named DataRow class.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_MASTER_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_BANK_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_RENTAL_LINK_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport.SP_SERVICE_INVOICE_SERVICE_LINK_DETAIL_GET_REPORTRowChangeEvent">
+	<summary>
+Row event argument class
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReport">
+	<summary>
+Represents a strongly typed in-memory cache of data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReportTableAdapters.SP_SERVICE_INVOICE_MASTER_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReportTableAdapters.SP_SERVICE_INVOICE_SERVICE_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReportTableAdapters.SP_SERVICE_INVOICE_BANK_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReportTableAdapters.SP_SERVICE_INVOICE_RENTAL_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReportTableAdapters.SP_SERVICE_INVOICE_RENTAL_LINK_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member><member name="T:Invoicing.InvoicingBOL.dsServiceInvoiceReportTableAdapters.SP_SERVICE_INVOICE_SERVICE_LINK_DETAIL_GET_REPORTTableAdapter">
+	<summary>
+Represents the connection and commands used to retrieve and save data.
+</summary>
+</member>
+</members>
+</doc>

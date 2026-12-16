@@ -1,7 +1,43 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" MaintainScrollPositionOnPostback="true"
     CodeFile="ArticleOpeningSetup.aspx.cs" Inherits="ArticleOpeningSetup" %>
-
 <asp:Content ID="Content1" ContentPlaceHolderID="bodyContentPlaceHolder" runat="server">
+
+    <link href="../../Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        .article-opening .hashoo-card { min-width: 0; margin-bottom: 20px; }
+        .article-opening .hashoo-card-body { min-width: 0; padding: 24px; }
+        .article-opening .article-form { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 12px; }
+        .article-opening .article-form > tbody > tr > td,
+        .article-opening .article-form > tr > td { padding: 8px 12px !important; vertical-align: middle; width: auto !important; }
+        .article-opening .article-form .tdRight { text-align: left !important; font-weight: 600; font-size: 14px; color: #212529; }
+        .article-opening input[type=text], .article-opening select, .article-opening textarea {
+            box-sizing: border-box; width: 100% !important; max-width: 100%; min-height: 38px;
+            padding: 8px 12px; border: 1px solid #ced4da; border-radius: 5px; background: #fff; color: #212529; font-size: 14px;
+        }
+        .article-opening input[type=text]:disabled, .article-opening select:disabled, .article-opening textarea:disabled { background: #e9ecef; }
+        .article-opening input[type=text]:focus, .article-opening select:focus, .article-opening textarea:focus { outline: 2px solid #86b7fe; outline-offset: 1px; }
+        .article-opening textarea { min-height: 90px; resize: vertical; }
+        .article-opening input[type=submit], .article-opening input[type=button] {
+            background: #0d6efd; color: #fff; border: 1px solid #0d6efd; border-radius: 5px;
+            padding: 9px 20px; min-height: 38px; width: auto !important; font-weight: 600; margin: 4px;
+        }
+        .article-opening input[type=submit]:disabled, .article-opening input[type=button]:disabled { opacity: .6; cursor: not-allowed; }
+        .article-opening input[id$='_btnReset'] { background: #6c757d; border-color: #6c757d; }
+        .article-opening input[id$='_btnDisApproved'] { background: #dc3545; border-color: #dc3545; }
+        .article-opening input[type=checkbox] { width: 16px; height: 16px; accent-color: #0d6efd; }
+        .article-opening .collapsible-header { background: #f8f9fa !important; border: 1px solid #dee2e6; border-radius: 6px; padding: 16px 20px !important; height: auto !important; margin: 0 0 14px; }
+        .article-opening .collapsible-header .p { color: #1a1a1a !important; font-size: 18px !important; font-weight: 600; margin: 0 !important; }
+        .article-opening .hashoo-table-wrapper { width: 100%; max-height: 600px; overflow: auto; border: 1px solid #dee2e6; border-radius: 5px; }
+        .article-opening table[id$='_gvItems'], .article-opening table[id$='_gvItemDetail'], .article-opening table[id$='_gvForwardSummary'] { width: 100% !important; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+        .article-opening table[id$='_gvItems'] th, .article-opening table[id$='_gvItemDetail'] th, .article-opening table[id$='_gvForwardSummary'] th { background: #495057 !important; color: white !important; font-size: 13px; font-weight: 600; padding: 10px 12px; }
+        .article-opening table[id$='_gvItems'] td, .article-opening table[id$='_gvItemDetail'] td, .article-opening table[id$='_gvForwardSummary'] td { padding: 10px 12px; border: 1px solid #dee2e6; }
+        .article-opening table[id$='_gvItems'] tr:hover td, .article-opening table[id$='_gvItemDetail'] tr:hover td, .article-opening table[id$='_gvForwardSummary'] tr:hover td { background-color: #f1f5f9; }
+        @media (max-width: 767px) {
+            .article-opening .hashoo-card-body { padding: 14px; }
+            .article-opening .article-form, .article-opening .article-form > tbody, .article-opening .article-form > tbody > tr, .article-opening .article-form > tr { display: block; width: 100%; }
+            .article-opening .article-form > tbody > tr > td, .article-opening .article-form > tr > td { display: block; width: 100% !important; }
+        }
+    </style>
     <style type="text/css">
         .hideGridColumn {
             display: none;
@@ -11,20 +47,14 @@
             height: auto !important;
         }
     </style>
-    <div class="content-header" style="height: 100px">
-        <p>
-            Article Opening Request
-        </p>
-    </div>
-    <table style="width: 100%; position: relative; top: -11px;">
-        <tr>
-            <td class="req-msg" colspan="10" align="right">
-                <span>Fields marked with * are mandatory</span>
-            </td>
-        </tr>
-    </table>
+    <div class="hashoo-main-content article-opening">
+      <div class="hashoo-container">
+        <div class="hashoo-page-header">
+            <h4 class="hashoo-page-title">Article Opening Request</h4>
+            <p class="hashoo-page-subtitle">Fields marked with <span class="error">*</span> are mandatory</p>
+        </div>
 
-    <div class="tbl-content">
+    <div class="hashoo-card"><div class="hashoo-card-body">
 
         <ajaxToolkit:CollapsiblePanelExtender ID="CollapsiblePanelExtender1" runat="server" CollapseControlID="pnlCollapsible_Item"
             ExpandControlID="pnlCollapsible_Item" TargetControlID="pnCpeTaxTypeSetup"
@@ -36,14 +66,14 @@
             <p class="p" style="cursor: pointer;">
                 <asp:Image ID="img_Collapsible_Item" runat="server" ImageAlign="AbsMiddle" />
                 Check Existing Article
-                <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
+                
             </p>
         </asp:Panel>
 
         <div id="dvCpeTaxTypeSetup" runat="server">
 
             <asp:Panel ID="pnCpeTaxTypeSetup" runat="server">
-                <table>
+                <table class="article-form">
                     <tr>
                         <td class="tdRight" style="width: 183px">Item Group
                         </td>
@@ -76,8 +106,8 @@
                         </div>
                         <br />
 
-                        <div class="gridscroll">
-                            <div style="margin-bottom: 10px; height: 290px; overflow-y: scroll; overflow-x: scroll">
+                        <div class="hashoo-table-wrapper">
+                            <div style="max-height: 290px; overflow: auto;">
                                 <asp:GridView ID="gvItems" SkinID="WithOutPaging" runat="server" AllowPaging="false" DataKeyNames="Item ID" AutoGenerateColumns="False"
                                     EmptyDataText="No Data Found!">
                                     <Columns>
@@ -114,12 +144,12 @@
                     <p class="p" style="cursor: pointer;">
                         <asp:Image ID="img_Collapsible_request" runat="server" ImageAlign="AbsMiddle" />
                         Add New Article Detail
-                <p style="border-bottom: 1px dashed #CCCCCC; margin: auto 0; position: relative; top: 0px; width: 99.7%;" />
+                
                     </p>
                 </asp:Panel>
 
                 <asp:Panel ID="pnlCollapsible_request" Style="margin: 60px 0;" runat="server">
-                    <table>
+                    <table class="article-form">
                         <tr>
                             <td colspan="4">
                                 <asp:UpdatePanel ID="Ajaxpanel1" runat="server">
@@ -157,9 +187,9 @@
 
                                         <asp:TextBox ID="txtEffectiveDate" runat="server" Enabled="false" MaxLength="10" SkinID="small-textbox"
                                             ReadOnly="false"></asp:TextBox>
-                                        </td>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
+                            </td>
                         </tr>
                         <tr>
                             <td class="tdRight" style="padding-right: 10px;">Property
@@ -383,7 +413,9 @@
             </ContentTemplate>
         </asp:UpdatePanel>
 
-    </div>
+    </div></div>
+    <div class="hashoo-card"><div class="hashoo-card-body">
+    <div class="hashoo-table-wrapper">
     <asp:UpdatePanel ID="UpdatePanel3" runat="server">
         <ContentTemplate>
             <asp:GridView
@@ -415,6 +447,7 @@
             </asp:GridView>
         </ContentTemplate>
     </asp:UpdatePanel>
+    </div></div></div>
     <div class="clear">
     </div>
     <br />
@@ -422,6 +455,7 @@
     </div>
     <br />
 
+    <div class="hashoo-card"><div class="hashoo-card-body">
     <ajaxToolkit:CollapsiblePanelExtender ID="cpeSignatories" runat="server" CollapseControlID="pnlCollapsible_Signatories"
         ExpandControlID="pnlCollapsible_Signatories" TargetControlID="pnlSignatories"
         ImageControlID="pnlCollapsible_Signatories_Image1" Enabled="true" ExpandDirection="Vertical"
@@ -432,11 +466,11 @@
         <p class="p" style="cursor: pointer;">
             <asp:Image ID="pnlCollapsible_Signatories_Image1" runat="server" ImageAlign="AbsMiddle" />
             Approval
-                <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
+                
         </p>
     </asp:Panel>
     <asp:Panel ID="pnlSignatories" runat="server">
-        <table class="tbl-content-cms">
+        <table class="article-form">
             <tr>
                 <td class="tdRight" style="width: 250px">Prepared By
                 </td>
@@ -540,7 +574,7 @@
             </tr>
         </table>
 
-        <table class="tbl-content-cms">
+        <table class="article-form">
             <tr>
                 <td class="tdRight" style="width: 250px">Comments
                 </td>
@@ -555,7 +589,7 @@
             </tr>
         </table>
 
-        <table class="tbl-content-cms">
+        <table class="article-form">
             <tr>
                 <td align="center" colspan="2">
                     <asp:UpdatePanel ID="UpdatePanel18" runat="server">
@@ -568,6 +602,8 @@
             </tr>
         </table>
     </asp:Panel>
+    </div></div>
+    <div class="hashoo-card"><div class="hashoo-card-body">
     <ajaxToolkit:CollapsiblePanelExtender ID="cpeRouting" runat="server" CollapseControlID="pnlCollapsible_Routing"
         ExpandControlID="pnlCollapsible_Routing" TargetControlID="pnlRouting" ImageControlID="img_pnl_routing"
         Enabled="true" ExpandDirection="Vertical" ExpandedImage="~/App_Themes/Main/img/collapsible_pane_arrow_down.png"
@@ -577,11 +613,12 @@
         <p class="p" style="cursor: pointer;">
             <asp:Image ID="img_pnl_routing" runat="server" ImageAlign="AbsMiddle" />
             Routing
-                <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
+                
         </p>
     </asp:Panel>
     <asp:Panel ID="pnlRouting" runat="server">
         <br />
+        <div class="hashoo-table-wrapper">
         <asp:UpdatePanel ID="UpdatePanel32" runat="server">
             <ContentTemplate>
                 <asp:GridView ID="gvForwardSummary" Width="100%" runat="server" AutoGenerateSelectButton="false"
@@ -596,12 +633,16 @@
                 </asp:GridView>
             </ContentTemplate>
         </asp:UpdatePanel>
+        </div>
         <br />
     </asp:Panel>
+    </div></div>
     <div class="clear">
     </div>
     <br />
     <div class="clear">
     </div>
     <br />
+      </div>
+    </div>
 </asp:Content>

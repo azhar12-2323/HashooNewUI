@@ -63,6 +63,10 @@ namespace SecurityCS.BAL
         {
             return DBDO.GetAvailableBudget(_expenseBudgetID);
         }
+        public Result DashBoardSpendCount(string _UserID)
+        {
+            return DBDO.DashBoardSpendCount(_UserID);
+        }
 
         public Result Get_Searched_Transaction(string _TransactionID,string _Prefix,string _UserID)
         {

@@ -2,6 +2,170 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="bodyContentPlaceHolder" runat="server">
 
+    <!-- Shared Hashoo theme: presentation only -->
+    <link href="../../Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        .hashoo-supplier-page { min-width: 0; }
+        .hashoo-supplier-page .content-header {
+            background: transparent !important; border: 0 !important;
+            height: auto !important; padding: 0 0 12px !important;
+            margin: 0 0 12px !important; position: static !important;
+        }
+        .hashoo-supplier-page .content-header > p {
+            color: #212529 !important; font-size: 24px !important;
+            font-weight: 600 !important; margin: 0 !important; padding: 0 !important;
+        }
+        .hashoo-supplier-page table[style*="top: -11px"] {
+            position: static !important; margin-bottom: 16px;
+        }
+        .hashoo-supplier-page .req-msg { color: #6c757d; font-size: 14px; }
+        .hashoo-supplier-page .collapsible-header {
+            box-sizing: border-box; width: 100% !important; height: auto !important;
+            background: #f8f9fa !important; border: 1px solid #dee2e6 !important;
+            border-radius: 8px 8px 0 0; padding: 16px 24px !important;
+            margin: 16px 0 0 !important; color: #212529 !important;
+        }
+        .hashoo-supplier-page .collapsible-header > p.p {
+            margin: 0 !important; padding: 0 !important; font-size: 18px !important;
+            font-weight: 600 !important; color: #212529 !important;
+        }
+        .hashoo-supplier-page .collapsible-header p[style*="dashed"] { display: none; }
+        .hashoo-supplier-page [id$="SearchSupplierDetailsBody"],
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"],
+        .hashoo-supplier-page [id$="FinancialInformationBody"],
+        .hashoo-supplier-page [id$="BankingInformationBody"],
+        .hashoo-supplier-page [id$="DistributorDetailsBody"],
+        .hashoo-supplier-page [id$="AttachmentCheckListBody"],
+        .hashoo-supplier-page [id$="SupplierDetailsBody"],
+        .hashoo-supplier-page [id$="pnlSignatories"],
+        .hashoo-supplier-page [id$="pnlApprovals"] {
+            box-sizing: border-box; width: 100% !important;
+            background: #fff; border: 1px solid #dee2e6; border-top: 0;
+            border-radius: 0 0 8px 8px; box-shadow: 0 2px 6px rgba(0,0,0,.04);
+        }
+        .hashoo-supplier-page table.tbl-content,
+        .hashoo-supplier-page table.tbl-content-cms {
+            width: 100% !important; box-sizing: border-box; position: static !important;
+            background: transparent !important; border: 0 !important;
+            border-spacing: 0; margin: 0 !important; padding: 12px 16px !important;
+        }
+        .hashoo-supplier-page td.tdRight {
+            color: #212529; font-weight: 600; font-size: 14px;
+            text-align: left !important; padding: 10px 12px !important;
+            vertical-align: middle;
+        }
+        .hashoo-supplier-page td.tdLeft { padding: 10px 12px !important; vertical-align: middle; }
+        .hashoo-supplier-page input[type="text"],
+        .hashoo-supplier-page input[type="password"],
+        .hashoo-supplier-page select,
+        .hashoo-supplier-page textarea {
+            box-sizing: border-box; max-width: 100%; min-height: 38px;
+            padding: 7px 11px; border: 1px solid #ced4da;
+            border-radius: 6px; background-color: #fff; color: #212529;
+            font-size: 14px; line-height: 1.4;
+        }
+        .hashoo-supplier-page textarea { min-height: 74px; }
+        .hashoo-supplier-page input[type="text"]:focus,
+        .hashoo-supplier-page select:focus,
+        .hashoo-supplier-page textarea:focus {
+            border-color: #86b7fe; outline: 0; box-shadow: 0 0 0 3px rgba(13,110,253,.13);
+        }
+        .hashoo-supplier-page input:disabled,
+        .hashoo-supplier-page select:disabled,
+        .hashoo-supplier-page textarea:disabled { background-color: #e9ecef; }
+        .hashoo-supplier-page input[type="checkbox"], .hashoo-supplier-page input[type="radio"] {
+            accent-color: #0d6efd; vertical-align: middle;
+        }
+        .hashoo-supplier-page input[type="submit"],
+        .hashoo-supplier-page input[type="button"].button {
+            min-height: 36px; border: 1px solid #0d6efd; border-radius: 6px;
+            background: #0d6efd; color: #fff; padding: 8px 16px;
+            font-size: 14px; font-weight: 600; margin: 4px; cursor: pointer;
+        }
+        .hashoo-supplier-page input[id$="btnReset"],
+        .hashoo-supplier-page input[id$="btnFirst"],
+        .hashoo-supplier-page input[id$="btnPrevious"],
+        .hashoo-supplier-page input[id$="btnNext"],
+        .hashoo-supplier-page input[id$="btnLast"] { background: #6c757d; border-color: #6c757d; }
+        .hashoo-supplier-page input[id$="btnApproved"] { background: #198754; border-color: #198754; }
+        .hashoo-supplier-page input[id$="btnDisApproved"],
+        .hashoo-supplier-page input[id$="btnDisable"] { background: #dc3545; border-color: #dc3545; }
+        .hashoo-supplier-page input[id$="btnSentBack"] { background: #ffc107; border-color: #ffc107; color: #212529; }
+        .hashoo-supplier-page input[type="submit"]:disabled { opacity: .65; cursor: default; }
+        .hashoo-supplier-page .gridscroll,
+        .hashoo-supplier-page [id$="UpdatePanel4"],
+        .hashoo-supplier-page [id$="asdf"],
+        .hashoo-supplier-page [id$="UpdatePanel3"],
+        .hashoo-supplier-page [id$="UpdatePanel32"] {
+            max-width: 100%; overflow-x: auto;
+        }
+        .hashoo-supplier-page .gridscroll { width: 100% !important; }
+        .hashoo-supplier-page [id$="GridView1"],
+        .hashoo-supplier-page [id$="gvDistributor"],
+        .hashoo-supplier-page [id$="gvAttachmentDetail"],
+        .hashoo-supplier-page [id$="gvSupplier"],
+        .hashoo-supplier-page [id$="gvForwardSummary"] {
+            width: 100%; border-collapse: collapse; font-size: 14px;
+            color: #212529; background-color: #fff;
+        }
+        .hashoo-supplier-page :is([id$="GridView1"], [id$="gvDistributor"], [id$="gvAttachmentDetail"], [id$="gvSupplier"], [id$="gvForwardSummary"]) > tbody > tr > th {
+            background: #495057 !important; color: #fff !important;
+            font-weight: 600; font-size: 13px; white-space: nowrap;
+            padding: 10px 12px; border: 1px solid #dee2e6;
+        }
+        .hashoo-supplier-page :is([id$="GridView1"], [id$="gvDistributor"], [id$="gvAttachmentDetail"], [id$="gvSupplier"], [id$="gvForwardSummary"]) > tbody > tr > td {
+            padding: 9px 12px; border: 1px solid #dee2e6; vertical-align: middle;
+        }
+        .hashoo-supplier-page :is([id$="GridView1"], [id$="gvDistributor"], [id$="gvAttachmentDetail"], [id$="gvSupplier"], [id$="gvForwardSummary"]) > tbody > tr:nth-child(even) { background-color: #f8f9fa; }
+        .hashoo-supplier-page .hiddencol { display: none !important; }
+        .hashoo-supplier-page .error { color: #dc3545; }
+        @media (max-width: 767px) {
+            .hashoo-supplier-page table.tbl-content,
+            .hashoo-supplier-page table.tbl-content-cms { padding: 6px !important; }
+            .hashoo-supplier-page table.tbl-content > tbody > tr:not([style*="display: none"]):not([style*="display:none"]),
+            .hashoo-supplier-page table.tbl-content-cms > tbody > tr:not([style*="display: none"]):not([style*="display:none"]) { display: block; }
+            .hashoo-supplier-page table.tbl-content > tbody > tr > td:not([style*="display: none"]):not([style*="display:none"]),
+            .hashoo-supplier-page table.tbl-content-cms > tbody > tr > td:not([style*="display: none"]):not([style*="display:none"]) { display: block; width: auto !important; }
+            .hashoo-supplier-page .collapsible-header { padding: 12px 16px !important; }
+        }
+
+        /* Receipt Note visual alignment; keep all Web Forms controls intact. */
+        .hashoo-supplier-page .content-header { padding: 0 !important; margin: 0 !important; }
+        .hashoo-supplier-page .content-header > p { font-size: 28px !important; color: #495057 !important; font-weight: 700 !important; line-height: 1.25; }
+        .hashoo-supplier-page table[style*="top: -11px"] { margin: 4px 0 6px !important; }
+        .hashoo-supplier-page .req-msg { text-align: left !important; font-size: 16px !important; font-style: normal !important; padding: 0 !important; }
+        .hashoo-supplier-page .req-msg span { font-style: normal !important; }
+        .hashoo-supplier-page .collapsible-header { background: #f8f9fa !important; padding: 12px 24px !important; border-radius: 4px 4px 0 0; margin-top: 12px !important; }
+        .hashoo-supplier-page .collapsible-header > p.p { font-size: 16px !important; }
+        .hashoo-supplier-page :is([id$="SearchSupplierDetailsBody"], [id$="SupplierInformationDetailsBody"], [id$="FinancialInformationBody"], [id$="BankingInformationBody"]) { border-radius: 0; box-shadow: 0 3px 15px rgba(0,0,0,.07); }
+        .hashoo-supplier-page table.supplier-receipt-form { display: block; padding: 24px 40px !important; }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody { display: block; width: 100%; }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight):not([style*="display: none"]):not([style*="display:none"]) {
+            display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 40px; row-gap: 8px; margin: 0 0 20px; align-items: start;
+        }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:not([style*="display: none"]):not([style*="display:none"]) {
+            display: block; width: auto !important; padding: 0 !important; min-width: 0; text-align: left !important;
+        }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td.tdRight { font-size: 16px !important; font-weight: 700 !important; color: #212529 !important; line-height: 1.4; }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td.tdRight:nth-child(1) { grid-column: 1; grid-row: 1; }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:nth-child(2) { grid-column: 1; grid-row: 2; }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td.tdRight:nth-child(3) { grid-column: 2; grid-row: 1; }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:nth-child(4) { grid-column: 2; grid-row: 2; }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:nth-child(5) { grid-column: 1 / -1; grid-row: 3; }
+        .hashoo-supplier-page table.supplier-receipt-form :is(input[type="text"], input[type="password"], select) { min-height: 28px; padding: 4px 6px; border-radius: 2px; font-size: 12px; color: #0078a8; border-color: #d5d5d5; }
+        .hashoo-supplier-page table.supplier-receipt-form :is(input[type="text"], select):not([style*="width"]):not([style*="display: none"]):not([style*="display:none"]) { width: 200px; max-width: 100%; }
+        .hashoo-supplier-page table.supplier-receipt-form textarea { border-radius: 2px; font-size: 12px; width: 100%; max-width: 340px; }
+        .hashoo-supplier-page table.supplier-receipt-form td.tdRight:empty { min-height: 0; }
+        @media (max-width: 767px) {
+            .hashoo-supplier-page table.supplier-receipt-form { padding: 16px !important; }
+            .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight):not([style*="display: none"]):not([style*="display:none"]) { grid-template-columns: minmax(0,1fr); }
+            .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:nth-child(n) { grid-column: 1; grid-row: auto; }
+        }
+    </style>
+    <div class="hashoo-main-content">
+        <div class="hashoo-container hashoo-supplier-page">
+
+
     <asp:UpdatePanel ID="updtMeasurment" runat="server">
         <ContentTemplate>
 
@@ -78,7 +242,7 @@
             <asp:Panel ID="SearchSupplierDetailsBody" runat="server" CssClass="tbl-content-cms">
                 <br />
 
-                <table class="tbl-content">
+                <table class="tbl-content supplier-receipt-form">
                     <tr>
 
                         <td class="tdRight">Supplier Name
@@ -216,7 +380,7 @@
 
             <asp:Panel ID="SupplierInformationDetailsBody" runat="server" CssClass="tbl-content-cms">
 
-                <table class="tbl-content">
+                <table class="tbl-content supplier-receipt-form">
 
                     <tr>
                         <td colspan="4">
@@ -867,7 +1031,7 @@
 
             <asp:Panel ID="FinancialInformationBody" runat="server" CssClass="tbl-content-cms">
                 <br />
-                <table class="tbl-content">
+                <table class="tbl-content supplier-receipt-form">
 
 <%--                    <tr>
                         <td>
@@ -1055,7 +1219,7 @@
 
             <asp:Panel ID="BankingInformationBody" runat="server" CssClass="tbl-content-cms">
                 <br />
-                <table class="tbl-content">
+                <table class="tbl-content supplier-receipt-form">
 
                     <%--            <tr>
                         <td>
@@ -2080,4 +2244,7 @@
     </script>
 
 
+
+        </div>
+    </div>
 </asp:Content>

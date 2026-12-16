@@ -8,6 +8,50 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
 
+    <link href="../../Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" />
+
+    <style type="text/css">
+        .store-return-page { min-width: 0; }
+        .store-return-page .hashoo-card-header { padding: 1rem 1.5rem !important; background: #f8f9fa !important; border-bottom: 1px solid #dee2e6 !important; }
+        .store-return-page .hashoo-card-header h5 { font-size: 1.125rem; font-weight: 600; margin: 0; color: #1a1a1a; }
+        .store-return-page .sr-details { width: 100%; border: 0; border-spacing: 0; table-layout: auto; }
+        .store-return-page .sr-details > tbody > tr > td { padding: 8px 12px; vertical-align: top; border: 0; background: transparent; }
+        .store-return-page .sr-details .tdRight { text-align: left; font-weight: 600; color: #212529; }
+        .store-return-page .sr-details .tdLeft { text-align: left; min-width: 0; }
+        .store-return-page .sr-details input[type=text], .store-return-page .sr-details select { max-width: 100%; }
+        .store-return-page .sr-details input[type=text]:not([id$=txtReceiptTime]):not([id$=txtReceivingDate]):not([id$=txtInVoiceDate]), .store-return-page .sr-details select { width: 100% !important; }
+        .store-return-page .sr-details input[id$=txtReceivingDate], .store-return-page .sr-details input[id$=txtInVoiceDate] { width: 125px !important; }
+        .store-return-page .sr-details input[id$=txtReceiptTime] { width: 85px !important; }
+        .store-return-page input[type=text], .store-return-page select, .store-return-page textarea { box-sizing: border-box; min-height: 36px; padding: 6px 10px; border: 1px solid #ced4da; border-radius: 5px; background-color: #fff; color: #212529; font-size: 14px; }
+        .store-return-page input[type=text]:disabled, .store-return-page input[readonly], .store-return-page select:disabled { background-color: #e9ecef; }
+        .store-return-page input[type=text]:focus, .store-return-page select:focus, .store-return-page textarea:focus { border-color: #86b7fe; outline: 0; box-shadow: 0 0 0 3px rgba(13,110,253,.12); }
+        .store-return-page .sr-search { width: 100%; margin: 0 0 12px; border: 0; }
+        .store-return-page .sr-search td { padding: 8px 0 !important; text-align: left; }
+        .store-return-page .sr-search input[type=text] { max-width: 100%; }
+        .store-return-page .collapsible-header { margin-top: 16px; border: 1px solid #dee2e6; border-radius: 8px 8px 0 0; background: #f8f9fa !important; padding: 16px 20px !important; box-sizing: border-box; height: auto !important; }
+        .store-return-page .collapsible-header .p { margin: 0 !important; color: #1a1a1a !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.5; }
+        .store-return-page .sr-section { border: 1px solid #dee2e6; border-top: 0; border-radius: 0 0 8px 8px; padding: 16px; background: #fff; box-sizing: border-box; min-width: 0; }
+        .store-return-page .hashoo-table-wrapper { width: 100%; overflow: auto; max-height: 600px; border: 1px solid #dee2e6; border-radius: 4px; }
+        .store-return-page .hashoo-table { width: 100%; margin-bottom: 0; font-size: 14px; border-collapse: collapse; }
+        .store-return-page .hashoo-table th, .store-return-page .hashoo-table tr:first-child > td { background: #495057 !important; color: #fff !important; font-weight: 600; white-space: nowrap; }
+        .store-return-page .hashoo-table td, .store-return-page .hashoo-table th { padding: 8px 10px; border: 1px solid #dee2e6; vertical-align: middle; }
+        .store-return-page .hashoo-table tr:nth-child(even) { background: #f8f9fa; }
+        .store-return-page .hashoo-table .hiddencol { display: none !important; }
+        .store-return-page .hashoo-table input[type=text] { min-height: 32px; max-width: none; }
+        .store-return-page .sr-actions { text-align: center; margin: 16px 0; }
+        .store-return-page .sr-approval { width: 100%; border: 0; }
+        .store-return-page .sr-approval td { padding: 8px; vertical-align: middle; }
+        .store-return-page .sr-approval .tdRight { text-align: left; font-weight: 600; }
+        .store-return-page .sr-approval textarea { width: 100% !important; min-height: 80px; }
+        .store-return-page .sr-approval input[type=text], .store-return-page .sr-approval select { max-width: 100%; }
+        @media (max-width: 767px) {
+            .store-return-page .sr-details > tbody > tr { display: block; }
+            .store-return-page .sr-details > tbody > tr > td { display: block; width: auto; padding: 5px 0; }
+            .store-return-page .sr-approval td { max-width: 100%; }
+            .store-return-page .sr-search input[type=text] { width: 100% !important; }
+        }
+    </style>
+
     <style>
         #ctl00_BodyContentPlaceHolder_TabReceipt_tabReceiptDetail_dgReceiptDetail tr:nth-child(1) td {
             font-size: 12px !important;
@@ -19,20 +63,14 @@
             height: 30px !important;
         }
     </style>
-    <div class="content-header">
-        <p>
-            Store Return
-        </p>
-    </div>
-    <div class="tbl-content" style="padding: 0px; width: auto;">
-        <table style="width: 100%; position: relative; top: -20px;">
-            <tr>
-
-                <td class="req-msg" colspan="10" align="right">
-                    <span>Fields marked with * are mandatory</span>
-                </td>
-            </tr>
-        </table>
+    <div class="hashoo-main-content store-return-page">
+        <div class="hashoo-container">
+            <div class="hashoo-page-header">
+                <h4 class="hashoo-page-title mb-1">Store Return</h4>
+                <p class="hashoo-page-subtitle mb-0">Fields marked with <span class="text-danger">*</span> are mandatory</p>
+            </div>
+            <div class="hashoo-card">
+                <div class="hashoo-card-body">
         <asp:UpdatePanel ID="UpdatePanel8" runat="server">
             <ContentTemplate>
                 <asp:HiddenField ID="hdnROSD" runat="server"></asp:HiddenField>
@@ -45,7 +83,7 @@
                     <asp:TextBox ID="txthdnApprovalSequence" runat="server" Style="display: none;"></asp:TextBox>
                     <asp:TextBox ID="txtApprovals" runat="server" Style="display: none;"></asp:TextBox>
                 </div>
-                <table class="tbl-content-cms">
+                <table class="sr-details hashoo-form-section">
                     <tbody>
                         <tr>
                             <td colspan="4">
@@ -284,14 +322,14 @@
                 </table>
                 <br />
 
-                <table id="Purchasing" runat="server" cellpadding="0" cellspacing="0" width="100%" border="0">
+                <table class="sr-search" id="Purchasing" runat="server" cellpadding="0" cellspacing="0" width="100%" border="0">
                     <tr>
-                        <td style="padding-left: 270px;">
+                        <td style="padding: 8px 0;">
                             <asp:HiddenField ID="hdnItemSearch" runat="server" />
                             <asp:Label ID="lblAddItem" Style="padding-left: 20px; padding-right: 8px;" runat="server" Text="Search Article"></asp:Label>
 
                             <asp:TextBox ID="txtItemSearch" placeholder="Search by Article Name" runat="server" Width="400px"></asp:TextBox>
-                            <asp:Button ID="btnSearchItem" runat="server" CssClass="button" Text="Search PO" OnClick="btnSearchItem_Click" EnableViewState="false" />
+                            <asp:Button ID="btnSearchItem" runat="server" CssClass="hashoo-btn hashoo-btn-primary me-2" Text="Search PO" OnClick="btnSearchItem_Click" EnableViewState="false" />
                             <asp:AutoCompleteExtender ID="aceItemSearch" runat="server" ServiceMethod="GetItemName"
                                 TargetControlID="txtItemSearch" CompletionListElementID="DivItemSearch" CompletionInterval="0"
                                 EnableCaching="True" MinimumPrefixLength="1" FirstRowSelected="true" CompletionListHighlightedItemCssClass="CompletionListHighlightedItemCssClass"
@@ -304,9 +342,9 @@
                     </tr>
                 </table>
 
-                <table id="StoreReturn" runat="server" visible="false" cellpadding="0" cellspacing="0" width="100%" border="0">
+                <table class="sr-search" id="StoreReturn" runat="server" visible="false" cellpadding="0" cellspacing="0" width="100%" border="0">
                     <tr>
-                        <td style="padding-left: 270px;">
+                        <td style="padding: 8px 0;">
                             <asp:HiddenField ID="hdnStoreReturnItem" runat="server" />
                             <asp:HiddenField ID="hdnIssueNoteDetailID" runat="server" />
                             <asp:HiddenField ID="hdnStockItem" runat="server" />
@@ -314,7 +352,7 @@
                             <asp:Label ID="lblSearchArticle" Style="padding-left: 20px; padding-right: 8px;" runat="server" Text="Search Article"></asp:Label>
 
                             <asp:TextBox ID="txtSearchArticle" placeholder="Search by Article Name" OnTextChanged="txtSearchArticle_TextChanged" AutoPostBack="true" runat="server" Width="400px"></asp:TextBox>
-                            <asp:Button ID="btnAddItem_StoreReturn" runat="server" CssClass="button" Text="Add Item" OnClick="btnAddItem_StoreReturn_Click" EnableViewState="false" />
+                            <asp:Button ID="btnAddItem_StoreReturn" runat="server" CssClass="hashoo-btn hashoo-btn-primary me-2" Text="Add Item" OnClick="btnAddItem_StoreReturn_Click" EnableViewState="false" />
                             <asp:AutoCompleteExtender ID="aceStoreReturnItemSearch" runat="server" ServiceMethod="GetStoreReturnItemName"
                                 TargetControlID="txtSearchArticle" CompletionListElementID="DivItemStoreReturnSearch" CompletionInterval="0"
                                 EnableCaching="True" MinimumPrefixLength="1" FirstRowSelected="true" CompletionListHighlightedItemCssClass="CompletionListHighlightedItemCssClass"
@@ -333,7 +371,7 @@
                     </tr>
 
                     <tr>
-                        <td style="padding-left: 375px;">
+                        <td style="padding: 8px 0;">
                             <asp:Label ID="lblStockQty" runat="server" Text="Issued Qty "></asp:Label>
                             &nbsp;&nbsp;
                             <asp:Label ID="lblnQty" Visible="true" runat="server" Font-Bold="true" Width="75px"></asp:Label>
@@ -349,7 +387,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <td style="padding-left: 375px;">
+                        <td style="padding: 8px 0;">
                             <asp:Label ID="lbltranfQty" Text="Return Qty" runat="server"></asp:Label>
                             <span id="spntxtTransferQty" runat="server" class="error">*</span>
                             &nbsp;&nbsp;<asp:TextBox ID="txtTransfertqty" Width="100px" Text="0.00" SkinID="text-small" runat="server"></asp:TextBox>
@@ -381,13 +419,12 @@
                             <p class="p" style="cursor: pointer;">
                                 <asp:Image ID="ImgSourceDetail" runat="server" ImageAlign="AbsMiddle" />
                                 <span style="position: relative; left: 5px;">PO Detail</span>
-                                <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: -12px; width: 99%;" />
                             </p>
                         </asp:Panel>
-                        <asp:Panel ID="pnlSourceDetail" runat="server">
-                            <div style="margin-bottom: 10px; height: 180px; overflow-x: hidden">
+                        <asp:Panel ID="pnlSourceDetail" runat="server" CssClass="sr-section">
+                            <div class="hashoo-table-wrapper" style="max-height: 180px;">
                                 <asp:GridView ID="gvReceiptSourceDetail" runat="server" ShowFooter="True" AutoGenerateColumns="false"
-                                    AutoGenerateSelectButton="false" DataKeyNames="Transaction_ID" AllowPaging="false" SkinID="WithOutPaging">
+                                    AutoGenerateSelectButton="false" DataKeyNames="Transaction_ID" AllowPaging="false" SkinID="WithOutPaging" CssClass="hashoo-table table table-bordered table-hover mb-0">
                                     <Columns>
 
                                         <asp:TemplateField HeaderText="Select">
@@ -454,7 +491,7 @@
                                         <asp:UpdatePanel ID="UpdatePanel20" runat="server">
                                             <ContentTemplate>
 
-                                                <asp:Button ID="btnLoadItems" runat="server" Width="100px" CssClass="button" Text="Add Item"
+                                                <asp:Button ID="btnLoadItems" runat="server" Width="100px" CssClass="hashoo-btn hashoo-btn-primary me-2" Text="Add Item"
                                                     Visible="false"></asp:Button>
 
                                             </ContentTemplate>
@@ -466,14 +503,14 @@
                     </ContentTemplate>
                 </asp:UpdatePanel>
 
-                <table class="tbl-content-cms" cellpadding="0" cellspacing="0" width="100%">
+                <table class="sr-actions" cellpadding="0" cellspacing="0" width="100%">
                     <tr>
                         <td align="center">
 
                             <asp:DropDownList ID="ddlSourceType" runat="server">
                                 <asp:ListItem>PO</asp:ListItem>
                             </asp:DropDownList>
-                            <asp:Button ID="btnAddItem" AccessKey="I" runat="server" CssClass="Button" Text="Load Item"></asp:Button>
+                            <asp:Button ID="btnAddItem" AccessKey="I" runat="server" CssClass="hashoo-btn hashoo-btn-primary me-2" Text="Load Item"></asp:Button>
                         </td>
                     </tr>
                 </table>
@@ -491,17 +528,16 @@
                             <p class="p" style="cursor: pointer;">
                                 <asp:Image ID="ImgRceiptDetail" runat="server" ImageAlign="AbsMiddle" />
                                 <span style="position: relative; left: 5px;">Item/Article</span>
-                                <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: -12px;" />
                             </p>
                         </asp:Panel>
 
-                        <asp:Panel ID="pnlReceiptDetail" runat="server" CssClass="tbl-content-cms">
+                        <asp:Panel ID="pnlReceiptDetail" runat="server" CssClass="sr-section">
                             <%--<asp:Label ID="lblCalculateGrid" runat="server" Style="color: Red;"></asp:Label>--%>
                             <asp:Label ID="lblErrorReceiptDetail" runat="server" Style="color: Red;"></asp:Label>
                             <%--<div style="margin-bottom: 10px; height: 350px; overflow-y: scroll; overflow-x: scroll">--%>
-                            <div style="margin-bottom: -15px; height: 350px; overflow-y: scroll; overflow-x: hidden;">
+                            <div class="hashoo-table-wrapper" style="max-height: 350px;">
                                 <asp:DataGrid ID="dgReceiptDetail" Width="125%" runat="server" PageSize="25" OnItemDataBound="dgReceiptDetail_ItemDataBound" AutoGenerateColumns="False"
-                                    DataKeyField="UniqueID">
+                                    DataKeyField="UniqueID" CssClass="hashoo-table table table-bordered table-hover mb-0">
                                     <Columns>
                                         <asp:EditCommandColumn UpdateText="Update" CancelText="Cancel" EditText="Edit" Visible="false">
                                             <ItemStyle Width="30px"></ItemStyle>
@@ -809,12 +845,12 @@
                             </div>
                             <asp:UpdatePanel ID="UpdatePanel33" runat="server">
                                 <ContentTemplate>
-                                    <table style="margin: 0px 0px 0px 523px">
+                                    <table class="sr-actions" style="width: 100%;">
                                         <tr>
                                             <td>
                                                 <asp:UpdatePanel ID="UpdatePanel3171" runat="server">
                                                     <ContentTemplate>
-                                                        <asp:Button ID="btnCalculateTotalPrice" runat="server" CssClass="button" OnClick="btnCalculateTotalPrice_Click"
+                                                        <asp:Button ID="btnCalculateTotalPrice" runat="server" CssClass="hashoo-btn hashoo-btn-primary me-2" OnClick="btnCalculateTotalPrice_Click"
                                                             Text="Calculate Total Price" Width="130px" />
                                                         <asp:HiddenField ID="hdnBudgeted_Value" runat="server" />
                                                     </ContentTemplate>
@@ -1094,16 +1130,16 @@
 
                                             <td>
                                                 <asp:DropDownList AppendDataBoundItems="true" SkinID="WithOutJquery"
-                                                    OnInit="ddlExpenseType_Init" runat="server" ID="ddlExpenseType" DataValueField="Expense_Type_ID"
+                                                    OnInit="ddlExpenseType_Init" runat="server" ID="DropDownList1" DataValueField="Expense_Type_ID"
                                                     DataTextField="Expense_Type_Name">
                                                     <asp:ListItem Text="-- Select --" Value=""></asp:ListItem>
                                                 </asp:DropDownList>
                                             </td>
 
                                             <td>
-                                                <asp:TextBox ID="txtExpenseAmount" runat="server" SkinID="small-textboxNumeric"
+                                                <asp:TextBox ID="TextBox1" runat="server" SkinID="small-textboxNumeric"
                                                     Text="0.00"></asp:TextBox>
-                                                <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender2txtExpenseAmount" runat="server"
+                                                <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender2" runat="server"
                                                     TargetControlID="txtExpenseAmount" FilterType="Custom" ValidChars=".0123456789" />
                                             </td>
                                             <td>
@@ -1119,7 +1155,7 @@
                 <br />
                 <asp:UpdatePanel ID="updpnlCompute" runat="server">
                     <ContentTemplate>
-                        <asp:Button ID="btnAvgUnitPrice" AccessKey="A" Visible="false" runat="server" CssClass="Button" Text="Average Price"
+                        <asp:Button ID="btnAvgUnitPrice" AccessKey="A" Visible="false" runat="server" CssClass="hashoo-btn hashoo-btn-primary me-2" Text="Average Price"
                             align="left"></asp:Button>
                     </ContentTemplate>
                 </asp:UpdatePanel>
@@ -1134,7 +1170,7 @@
                     <br />
                     Total Amount:<asp:TextBox ID="txtTotalAmount" runat="server" Text="0" ReadOnly="true" CssClass="textBoxRight" Width="95px" />&nbsp;
 						Advance %:<asp:TextBox ID="txtAdvanceRate" Width="40px" CssClass="textBoxRight" runat="server" Text="0"></asp:TextBox>
-                    <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender2" runat="server" TargetControlID="txtAdvanceRate" FilterType="Custom" ValidChars=".1234567890" />
+                    <asp:FilteredTextBoxExtender ID="FilteredTextBoxExtender5" runat="server" TargetControlID="txtAdvanceRate" FilterType="Custom" ValidChars=".1234567890" />
 
                     Advance:<asp:TextBox ID="txtAdvance" runat="server" Text="0" CssClass="textBoxRight" Width="75px"></asp:TextBox>&nbsp;
 						Total Expense:<asp:TextBox ID="txtExpense" runat="server" Text="0" ReadOnly="true" CssClass="textBoxRight" Width="75px"></asp:TextBox>&nbsp;
@@ -1170,14 +1206,13 @@
                     <p class="p" style="cursor: pointer;">
                         <asp:Image ID="AttachmentImg" runat="server" ImageAlign="AbsMiddle" />
                         Attachment
-                                        <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: -12px; width: 99.7%;" />
                     </p>
                 </asp:Panel>
-                <asp:Panel ID="pnlCollapsible_AttachmentDetails" Visible="false" runat="server" CssClass="tbl-content-cms">
+                <asp:Panel ID="pnlCollapsible_AttachmentDetails" Visible="false" runat="server" CssClass="sr-section">
                     <asp:UpdatePanel ID="asdf" runat="server">
                         <ContentTemplate>
                             <asp:GridView ID="gvAttachmentDetail" runat="server" Width="100%" ShowFooter="True"
-                                DataKeyNames="Receipt_Attachment_Detail_ID" AutoGenerateColumns="False" CssClass="Marginsetting">
+                                DataKeyNames="Receipt_Attachment_Detail_ID" AutoGenerateColumns="False" CssClass="Marginsetting hashoo-table table table-bordered table-hover mb-0">
                                 <Columns>
                                     <asp:TemplateField>
                                         <FooterTemplate>
@@ -1252,15 +1287,14 @@
                     <p class="p" style="cursor: pointer; margin-left: -3px;">
                         <asp:Image ID="pnlCollapsible_Signatories_Image1" runat="server" ImageAlign="AbsMiddle" />
                         Approval
-                        <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: -12px; width: 99.7%;" />
                     </p>
                 </asp:Panel>
-                <asp:Panel ID="pnlSignatories" runat="server">
+                <asp:Panel ID="pnlSignatories" runat="server" CssClass="sr-section">
 
                     <asp:UpdatePanel ID="UpdatePanel9" runat="server">
                         <ContentTemplate>
 
-                            <table class="tbl-content-cms">
+                            <table class="sr-approval hashoo-form-section">
                                 <tr>
                                     <td class="tdRight" style="width: 155px;">Prepared By
                                     </td>
@@ -1407,9 +1441,9 @@
 
                                         <asp:UpdatePanel ID="Ajaxpanel18" runat="server">
                                             <ContentTemplate>
-                                                <asp:Button ID="btnSave" Enabled="false" AccessKey="S" runat="server" CssClass="button" Text="Save" CausesValidation="true" EnableViewState="false" ValidationGroup="Save" OnClick="btnSave_Click"></asp:Button>
-                                                <asp:Button ID="btnApprove" runat="server" Visible="false" OnClientClick="SelectedApprovalSequence('Approve')" CssClass="button" CausesValidation="true" EnableViewState="false" ValidationGroup="Save" Text="Approve" OnClick="btnSave_Click"></asp:Button>
-                                                <asp:Button ID="btnSentBack" runat="server" Visible="false" OnClientClick="SelectedApprovalSequence('Send Back To Initiator')" CausesValidation="true" EnableViewState="false" CssClass="button" ValidationGroup="Save" Text="Send Back To Initiator" OnClick="btnSave_Click"></asp:Button>
+                                                <asp:Button ID="btnSave" Enabled="false" AccessKey="S" runat="server" CssClass="hashoo-btn hashoo-btn-primary me-2" Text="Save" CausesValidation="true" EnableViewState="false" ValidationGroup="Save" OnClick="btnSave_Click"></asp:Button>
+                                                <asp:Button ID="btnApprove" runat="server" Visible="false" OnClientClick="SelectedApprovalSequence('Approve')" CssClass="hashoo-btn hashoo-btn-success me-2" CausesValidation="true" EnableViewState="false" ValidationGroup="Save" Text="Approve" OnClick="btnSave_Click"></asp:Button>
+                                                <asp:Button ID="btnSentBack" runat="server" Visible="false" OnClientClick="SelectedApprovalSequence('Send Back To Initiator')" CausesValidation="true" EnableViewState="false" CssClass="hashoo-btn hashoo-btn-warning me-2" ValidationGroup="Save" Text="Send Back To Initiator" OnClick="btnSave_Click"></asp:Button>
                                             </ContentTemplate>
                                         </asp:UpdatePanel>
                                     </td>
@@ -1432,13 +1466,12 @@
                     <p class="p" style="cursor: pointer;">
                         <asp:Image ID="pnlCollapsible_Approvals_Image1" runat="server" ImageAlign="AbsMiddle" />
                         Routing
-                        <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
                     </p>
                 </asp:Panel>
-                <asp:Panel ID="pnlApprovals" runat="server">
-                    <table class="tbl-content-cms1">
+                <asp:Panel ID="pnlApprovals" runat="server" CssClass="sr-section">
+                    <div class="hashoo-table-wrapper">
                         <asp:GridView ID="gvForwardSummary" Width="100%" runat="server" AutoGenerateSelectButton="false"
-                            AutoGenerateColumns="false" ShowFooter="false" SkinID="WithOutPaging">
+                            AutoGenerateColumns="false" ShowFooter="false" SkinID="WithOutPaging" CssClass="hashoo-table table table-bordered table-hover mb-0">
                             <Columns>
                                 <asp:BoundField DataField="User_ID" HeaderText="Sent By"></asp:BoundField>
                                 <asp:BoundField DataField="Routing_Sent_To" HeaderText="Sent To"></asp:BoundField>
@@ -1447,11 +1480,14 @@
                                 <asp:BoundField DataField="Sent_Comments" HeaderText="Comment" ControlStyle-CssClass="Charactor"></asp:BoundField>
                             </Columns>
                         </asp:GridView>
-                    </table>
+                    </div>
                 </asp:Panel>
             </ContentTemplate>
         </asp:UpdatePanel>
         <br />
+                </div>
+            </div>
+        </div>
     </div>
     <%-- <script language="javascript" type="text/javascript">
         function NavigatePage() {
@@ -1574,13 +1610,13 @@
             debugger;
             var evalue = eventArgs.get_value();
             var DepCode = document.getElementById('<% = hdnStoreReturnItem.ClientID%>');
-            
+
             DepCode.value = evalue;
 
             var name = source._element.value.split(' | ');
             $("#hdnStoreReturnItem").val(name[0].trim());
             $("#<%=hdnIssueNoteDetailID.ClientID%>").val(name[2].trim())
-            DepCode.value = name[0].trim();            
+            DepCode.value = name[0].trim();
             source._element.value = name[1].trim();
         }
 
@@ -1599,3 +1635,4 @@
 
     </script>
 </asp:Content>
+

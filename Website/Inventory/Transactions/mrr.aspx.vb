@@ -33,10 +33,10 @@ Partial Class WebInventory_mrr
 
 #Region "Procedure"
     Private Sub setDefaults()
-        Me.ddlPreparedBy.Items.Clear()
-        Me.ddlPreparedBy.Items.Add(New ListItem(User.Identity.Name, User.Identity.Name))
+        'Me.ddlPreparedBy.Items.Clear()
+        'Me.ddlPreparedBy.Items.Add(New ListItem(User.Identity.Name, User.Identity.Name))
         Me.txtPreparedDate.Text = Format(DateTime.Now, "dd/MM/yyyy hh:mm tt")
-        Me.ddlPreparedBy.Enabled = True
+        ' Me.ddlPreparedBy.Enabled = True
         txtPreparedDate.Text = String.Format("{0:dd/MM/yyyy hh:mm tt}", DateTime.Now)
         txtMRRDate.Text = String.Format("{0:dd/MM/yyyy}", Date.Today)
         txtMRDate.Text = String.Format("{0:dd/MM/yyyy }", Date.Today)
@@ -47,8 +47,8 @@ Partial Class WebInventory_mrr
         Dim rst As Result = objMRR.GetStartUpData(User.Identity.Name)
         If rst.IsSuccessful Then
             If rst.ResultSet.Tables.Count > 0 Then
-                lblProperty.Text = rst.ResultSet.Tables(0).Rows(0)(0).ToString()
-                lblPropertyID.Text = rst.ResultSet.Tables(0).Rows(0)(1).ToString()
+                ' lblProperty.Text = rst.ResultSet.Tables(0).Rows(0)(0).ToString()
+                'lblPropertyID.Text = rst.ResultSet.Tables(0).Rows(0)(1).ToString()
                 lblDepartment.Text = rst.ResultSet.Tables(0).Rows(0)(2).ToString()
                 lblDepartmentID.Text = rst.ResultSet.Tables(0).Rows(0)(3).ToString()
                 Session("RequiredEmployees") = rst.ResultSet.Tables(1)
@@ -497,7 +497,7 @@ Partial Class WebInventory_mrr
                         hdnItemSearch.Value = String.Empty
                     End If
                 Else
-                    Me.pnlCollapsible_Approvals.Visible = True
+                    ' Me.pnlCollapsible_Approvals.Visible = True
                     txtTransactionID.ReadOnly = True
                     txtTransactionID.Visible = True
                     lblIssueRequestID.Visible = True
@@ -511,7 +511,7 @@ Partial Class WebInventory_mrr
                     txtItemSearch.Visible = False
                     btnSearchItem.Visible = False
                     btnPRTemplateClone.Visible = False
-                    lblAddItem.Visible = False
+                    ' lblAddItem.Visible = False
                     If UtilityMethods.IsRightAllowed(Session("InventoryUserRights"), MRRFormID) Then
                         Dim rows() As DataRow
                         rows = CType(Session("InventoryUserRights"), DataTable).Select("Form_ID=" + MRRFormID.ToString())
@@ -561,7 +561,7 @@ Partial Class WebInventory_mrr
                             txtItemSearch.Visible = True
                             btnSearchItem.Visible = True
                             btnPRTemplateClone.Visible = True
-                            lblAddItem.Visible = True
+                            ' lblAddItem.Visible = True
 
                             Dim Category As Result
                             Category = objMRR.GetItemSearchIssueRequest(ddlStore.SelectedValue)
@@ -596,7 +596,7 @@ Partial Class WebInventory_mrr
                             btnSearchItem.Visible = True
                             PanelPRClone.Visible = False
                             btnPRTemplateClone.Visible = False
-                            lblAddItem.Visible = True
+                            'lblAddItem.Visible = True
 
                             Dim rst1 As Result = objMRR.MONTHCHECKBYUSERDETAIL((DateTime.Now()), lblPropertyID.Text.Trim())
 
@@ -636,7 +636,7 @@ Partial Class WebInventory_mrr
                             Panl1.Visible = False
                             PanelPRClone.Visible = False
                             btnPRTemplateClone.Visible = False
-                            lblAddItem.Visible = False
+                            'lblAddItem.Visible = False
 
                             Return
                         End If
@@ -2091,7 +2091,7 @@ Partial Class WebInventory_mrr
             'Panl1.Visible = False
             PanelPRClone.Visible = False
             btnPRTemplateClone.Visible = False
-            lblAddItem.Visible = True
+            'lblAddItem.Visible = True
 
             Dim Category As Result
             Category = objMRR.GetItemSearchIssueRequest(ddlStore.SelectedValue)
@@ -2203,7 +2203,7 @@ Partial Class WebInventory_mrr
         Me.txtApprovedDate.Visible = True
         Me.lblApprovedBy2.Visible = True
 
-        lblAddItem.Visible = False
+        'lblAddItem.Visible = False
         lblPerishable.Visible = False
         chkbx_IsPerishable.Visible = False
         btnClone.Visible = False

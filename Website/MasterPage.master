@@ -2,263 +2,937 @@
 
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<!DOCTYPE html>
 <html lang="en-GB">
 <head runat="server">
     <title>.::: Procure-To-Pay :::.</title>
-    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="viewport" content="width=device-width,initial-scale = 1.0,maximum-scale = 1.0" />
-    <link href="~/App_Themes/Main/newCssAssets/fonts/css/font-awesome.css" rel="stylesheet" type="text/css" />
-    <link href="~/App_Themes/Main/CSS/new-gui.css" rel="stylesheet" type="text/css" />
-    <link href="~/App_Themes/Main/CSS/menu.css" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="Fancybox/jquery-ui.css" />
-    <link rel="stylesheet" href="Fancybox/CustomDialog.css" />
-    <script type="text/javascript" src="/Scripts/jquery-1.7.1.min.js"></script>
-    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+
+    <%--<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">--%>
+
+    <!-- Bootstrap from local -->
+    <link  href='<%= ResolveUrl("~/App_Themes/Main/NewCSS/bootstrap.min.css") %>' rel="stylesheet" />
+    
+    <!-- Font Awesome from local (Font Awesome 4.x) - Try full version -->
+    <link href='<%= ResolveUrl("~/App_Themes/Main/newCssAssets/fonts/css/font-awesome.css") %>' rel="stylesheet" type="text/css" />
+
     <style>
-      
+        /* CRITICAL: Override Bootstrap bg-dark and text-white classes on sidebar */
+        .sidebar.bg-dark {
+            background-color: #ffffff !important;
+        }
+        
+        .sidebar.text-white,
+        .sidebar.text-white * {
+            color: #2c3e50 !important;
+        }
+        
+        /* Bootstrap Override - Force white sidebar with dark text */
+        .sidebar, 
+        .sidebar * {
+            box-sizing: border-box;
+        }
+        
+        .sidebar .nav,
+        .sidebar .nav-item,
+        .sidebar .collapse,
+        .sidebar .collapsing {
+            background-color: transparent !important;
+        }
+        
+        /* Reset Bootstrap button/link defaults */
+        .sidebar a,
+        .sidebar button {
+            text-decoration: none !important;
+            background-color: transparent !important;
+            border: none !important;
+        }
+        
+        /* Custom styles */
+        body {
+            min-height: 100vh;
+            background-color: #ffffff !important;
+        }
+        
+        body.bg-light {
+            background-color: #f8f9fa !important;
+        }
+        
+        /* Sidebar Styling - Override Bootstrap defaults */
+        .sidebar {
+            background-color: #ffffff !important;
+            position: fixed;
+            height: calc(100vh - 56px - 49px);
+            overflow-y: auto;
+            border-right: 1px solid #dee2e6;
+        }
+        
+            /* Force all text in sidebar to be dark by default */
+            .sidebar,
+            .sidebar span,
+            .sidebar li,
+            .sidebar ul {
+                color: #2c3e50 !important;
+            }
 
+            .sidebar .nav-link {
+                color: #2c3e50 !important;
+                padding: 0.7rem 1rem;
+                font-size: 0.9rem;
+                letter-spacing: 0.3px;
+                font-weight: 500;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+                transition: all 0.2s ease;
+                background-color: transparent !important;
+            }
+
+                .sidebar .nav-link:hover {
+                    color: #0d6efd !important;
+                    background-color: rgba(13, 110, 253, 0.05) !important;
+                }
+
+                .sidebar .nav-link.active {
+                    background-color: #35465c !important;
+                    color: #fff !important;
+                    font-weight: 500;
+                }
+
+                .sidebar .nav-link i.fas:not(.fa-chevron-down) {
+                    width: 20px;
+                    text-align: center;
+                    margin-right: 8px;
+                    font-size: 14px;
+                    color: inherit !important;
+                }
+
+                .sidebar .nav-link .fa-chevron-down {
+                    font-size: 11px;
+                    transition: transform 0.2s;
+                    color: inherit !important;
+                }
+
+            .sidebar .show .fa-chevron-down {
+                transform: rotate(180deg);
+            }
+            /* Nested menu styling */
+            .sidebar .nav-link + .collapse .nav-link,
+            .sidebar .nav-link + .collapsing .nav-link {
+                padding: 0.5rem 1rem 0.5rem 3rem;
+                font-size: 0.85rem;
+                background: rgba(0, 0, 0, 0.02) !important;
+                color: #495057 !important;
+            }
+
+            .sidebar .nav-link + .collapse .collapse .nav-link,
+            .sidebar .nav-link + .collapsing .collapsing .nav-link {
+                padding: 0.4rem 1rem 0.4rem 3.8rem;
+                font-size: 0.8rem;
+                background: rgba(0, 0, 0, 0.01) !important;
+                color: #6c757d !important;
+            }
+            
+            /* Override Bootstrap text-white on all nav elements */
+            .sidebar.text-white .nav-link,
+            .sidebar.text-white .nav-link span,
+            .sidebar.text-white .nav-item,
+            .sidebar.text-white a {
+                color: #2c3e50 !important;
+            }
+            
+            .sidebar.text-white .nav-link:hover {
+                color: #0d6efd !important;
+            }
+            
+            .sidebar.text-white .nav-link.active {
+                color: #fff !important;
+            }
+            
+            /* Force text color for all submenu items */
+            .sidebar .nav-link.text-dark {
+                color: #495057 !important;
+                background-color: transparent !important;
+            }
+
+                .sidebar .nav-link.text-dark:hover {
+                    color: #0d6efd !important;
+                    background-color: rgba(13, 110, 253, 0.05) !important;
+                }
+
+        color: #6c757d;
+        }
+        /* Margin spacing for nested levels */
+        .sidebar .ms-2 {
+            margin-left: 1rem !important;
+        }
+
+        .sidebar .ms-3 {
+            margin-left: 2rem !important;
+        }
+
+        .sidebar .ms-4 {
+            margin-left: 3rem !important;
+        }
+        /* Icons in nested levels */
+        .sidebar .fa-circle-dot {
+            font-size: 6px !important;
+            vertical-align: middle;
+            opacity: 0.8;
+            color: inherit !important;
+        }
+
+        .sidebar .fa-circle {
+            font-size: 8px !important;
+            vertical-align: middle;
+            opacity: 0.7;
+            color: inherit !important;
+        }
+
+        .sidebar .fa-minus {
+            font-size: 10px !important;
+            vertical-align: middle;
+            opacity: 0.8;
+            color: inherit !important;
+        }
+        /* Specific menu item icon styling */
+        .sidebar .nav-link i.small {
+            font-size: 12px !important;
+            width: 16px;
+            text-align: center;
+            margin-right: 8px;
+            flex-shrink: 0;
+            color: inherit !important;
+        }
+        
+        /* All icons should inherit link color */
+        .sidebar .nav-link i,
+        .sidebar .nav-link .fas,
+        .sidebar .nav-link .far,
+        .sidebar .nav-link .fa {
+            color: inherit !important;
+        }
+        /* Text wrapping alignment fix */
+        .sidebar .nav-link {
+            display: flex !important;
+            align-items: flex-start;
+            text-decoration: none;
+        }
+
+            .sidebar .nav-link .fa-chevron-down {
+                margin-left: auto;
+                flex-shrink: 0;
+            }
+        /* Third level menu items - specific styling */
+        .sidebar .ms-3 .nav-link,
+        .sidebar .ms-4 .nav-link {
+            padding-top: 0.3rem;
+            padding-bottom: 0.3rem;
+            font-size: 0.8rem;
+            line-height: 1.3;
+            display: flex !important;
+            align-items: flex-start;
+        }
+
+            .sidebar .ms-3 .nav-link i,
+            .sidebar .ms-4 .nav-link i {
+                font-size: 11px !important;
+                margin-right: 6px;
+                width: 14px;
+                flex-shrink: 0;
+                margin-top: 2px; /* Slight adjustment for better alignment */
+            }
+        /* Ensure wrapped text aligns properly */
+        .sidebar .nav-link span,
+        .sidebar .nav-link:not(.has-icon) {
+            flex: 1;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+        /* Main level nav-link icons consistent sizing */
+        .sidebar > ul.nav > li > .nav-link i {
+            width: 18px !important;
+            text-align: center;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+        /* Active menu item styling */
+        .sidebar .nav-link.active {
+            background-color: rgba(255,255,255,0.1) !important;
+            font-weight: 600 !important;
+        }
+        /* Keep expanded menus visible */
+        .sidebar .collapse.show {
+            display: block !important;
+        }
+        /* Form Elements */
+        .form-label {
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .required::after {
+            content: " *";
+            color: red;
+        }
+        /* Layout & Responsive Fixes */
+        .content-wrapper {
+            margin-left: 280px;
+            margin-top: -17px;
+            margin-bottom: 49px;
+            padding: 1.5rem;
+            min-height: calc(100vh - 56px - 49px);
+            transition: margin-left 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        @media (max-width: 992px) {
+            .content-wrapper {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .sidebar.show + .content-wrapper {
+                opacity: 0.3;
+                pointer-events: none;
+            }
+        }
+
+        /* Container max-width adjustments */
+        @media (min-width: 1400px) {
+            .container-fluid {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+
+        /* Table Styling */
+        .table {
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+
+            .table th {
+                background-color: #1a2942;
+                color: white;
+                padding: 0.75rem;
+                font-weight: 500;
+                letter-spacing: 0.3px;
+                border-bottom: 0;
+            }
+
+            .table td {
+                padding: 0.75rem;
+                vertical-align: middle;
+            }
+
+        .table-responsive {
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            border-radius: 0.375rem;
+            background: white;
+        }
+
+        .table-striped > tbody > tr:nth-of-type(odd) > * {
+            background-color: rgba(0,0,0,.02);
+        }
+        /* Table wrapper improvements */
+        .card .table-responsive {
+            margin: -1px;
+            border-radius: inherit;
+        }
+
+        .table-wrapper {
+            position: relative;
+            margin: 0 -1rem;
+        }
+
+        @media (max-width: 1400px) {
+            .table-responsive {
+                min-width: 1000px;
+            }
+        }
+        /* Form Switch Styling */
+        .form-switch .form-check-input {
+            width: 3em;
+        }
+
+            .form-switch .form-check-input:checked {
+                background-color: #198754;
+                border-color: #198754;
+            }
+        /* Table Action Button */
+        .btn-outline-primary {
+            padding: 0.25rem 0.5rem;
+        }
+
+            .btn-outline-primary:hover {
+                color: #fff;
+            }
+        /* Submenu animations */
+        .collapse {
+            transition: all 0.2s ease;
+        }
+        /* Card & Form Styling */
+        .card {
+            box-shadow: 0 1px 3px rgba(0,0,0,.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        @media (min-width: 992px) {
+            .card-body {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Form elements */
+        .form-control {
+            padding: .5rem .75rem;
+            font-size: 0.875rem;
+        }
+
+            .form-control:focus {
+                box-shadow: 0 0 0 0.25rem rgba(13,110,253,.15);
+            }
+
+        /* Badge and button sizes */
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.4em 0.6em;
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        /* Page title */
+        .page-title {
+            color: #1a2942;
+            font-weight: 600;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+            .page-title h4 {
+                margin: 0;
+                font-size: 1.5rem;
+            }
+
+        .page-subtitle {
+            color: #6c757d;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Switch styling */
+        .form-switch .form-check-input:checked {
+            background-color: #198754;
+            border-color: #198754;
+        }
+
+        /* Footer positioning */
+        footer {
+            border-top: 1px solid rgba(0,0,0,.1);
+            background: white;
+        }
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                position: fixed;
+                top: 56px;
+                left: -280px;
+                bottom: 49px;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+                .sidebar.show {
+                    left: 0;
+                }
+
+            .content-wrapper {
+                margin-left: 0 !important;
+            }
+        }
+        /* Main content wrapper */
+        .content-wrapper {
+            margin-left: 280px;
+            margin-bottom: 49px; /* Footer height */
+        }
+        /* Footer adjustments */
+        footer {
+            z-index: 1020;
+        }
+
+        /* Department Form Specific Overrides */
+        .content-wrapper .card {
+            border: 1px solid #dee2e6 !important;
+            border-radius: 0.375rem !important;
+            background: #ffffff !important;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+        }
+
+        .content-wrapper .card-body {
+            padding: 1.5rem !important;
+        }
+
+        .content-wrapper .form-control {
+            border: 1px solid #ced4da !important;
+            border-radius: 0.375rem !important;
+            padding: 0.375rem 0.75rem !important;
+            font-size: 1rem !important;
+            line-height: 1.5 !important;
+            background-color: #fff !important;
+        }
+
+            .content-wrapper .form-control:focus {
+                border-color: #86b7fe !important;
+                outline: 0 !important;
+                box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+            }
+
+        .content-wrapper .form-label {
+            margin-bottom: 0.5rem !important;
+            font-weight: 500 !important;
+            color: #212529 !important;
+        }
+
+        .content-wrapper .btn {
+            display: inline-block !important;
+            font-weight: 400 !important;
+            line-height: 1.5 !important;
+            text-align: center !important;
+            text-decoration: none !important;
+            vertical-align: middle !important;
+            cursor: pointer !important;
+            border: 1px solid transparent !important;
+            padding: 0.375rem 0.75rem !important;
+            font-size: 1rem !important;
+            border-radius: 0.375rem !important;
+        }
+
+        .content-wrapper .btn-primary {
+            color: #fff !important;
+            background-color: #0d6efd !important;
+            border-color: #0d6efd !important;
+        }
+
+            .content-wrapper .btn-primary:hover {
+                color: #fff !important;
+                background-color: #0b5ed7 !important;
+                border-color: #0a58ca !important;
+            }
+
+        .content-wrapper .btn-secondary {
+            color: #fff !important;
+            background-color: #6c757d !important;
+            border-color: #6c757d !important;
+        }
+
+            .content-wrapper .btn-secondary:hover {
+                color: #fff !important;
+                background-color: #5c636a !important;
+                border-color: #565e64 !important;
+            }
+
+        .content-wrapper .form-check-input {
+            width: 1em !important;
+            height: 1em !important;
+            margin-top: 0.25em !important;
+            vertical-align: top !important;
+            background-color: #fff !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: contain !important;
+            border: 1px solid rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .content-wrapper .form-switch .form-check-input {
+            width: 2em !important;
+            margin-left: -2.5em !important;
+            background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='rgba%280,0,0,.25%29'/></svg>") !important;
+            background-position: left center !important;
+            border-radius: 2em !important;
+        }
+
+            .content-wrapper .form-switch .form-check-input:checked {
+                background-position: right center !important;
+                background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='%23fff'/></svg>") !important;
+                background-color: #198754 !important;
+                border-color: #198754 !important;
+            }
+
+        .content-wrapper .table {
+            width: 100% !important;
+            margin-bottom: 1rem !important;
+            color: #212529 !important;
+            vertical-align: top !important;
+            border-color: #dee2e6 !important;
+        }
+
+        .content-wrapper .table-bordered {
+            border: 1px solid #dee2e6 !important;
+        }
+
+            .content-wrapper .table-bordered > :not(caption) > * > * {
+                border-width: 0 0 1px 1px !important;
+            }
+
+        .content-wrapper .table-dark {
+            color: #fff !important;
+            background-color: #212529 !important;
+        }
+
+        .content-wrapper .badge {
+            display: inline-block !important;
+            padding: 0.35em 0.65em !important;
+            font-size: 0.75em !important;
+            font-weight: 700 !important;
+            line-height: 1 !important;
+            color: #fff !important;
+            text-align: center !important;
+            white-space: nowrap !important;
+            vertical-align: baseline !important;
+            border-radius: 0.375rem !important;
+        }
+
+        .content-wrapper .bg-success {
+            background-color: #198754 !important;
+        }
+
+        .content-wrapper .bg-danger {
+            background-color: #dc3545 !important;
+        }
+
+        .content-wrapper .bg-primary {
+            background-color: #0d6efd !important;
+        }
+
+        .content-wrapper .bg-secondary {
+            background-color: #6c757d !important;
+        }
+
+        /* Ensure text colors work properly */
+        .content-wrapper .text-success {
+            color: #198754 !important;
+        }
+
+        .content-wrapper .text-danger {
+            color: #dc3545 !important;
+        }
+
+        .content-wrapper h4 {
+            font-size: 1.5rem !important;
+            font-weight: 500 !important;
+            line-height: 1.2 !important;
+            color: #212529 !important;
+        }
+
+        .content-wrapper .text-muted {
+            color: #6c757d !important;
+        }
+
+        /* Department Form Specific Styling */
+        .department-form-card {
+            background: #ffffff !important;
+            border: 1px solid #dee2e6 !important;
+            border-radius: 0.375rem !important;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+            .department-form-card .card-body {
+                padding: 1.5rem !important;
+                background: #ffffff !important;
+            }
+
+            .department-form-card .row {
+                margin-right: -0.75rem !important;
+                margin-left: -0.75rem !important;
+            }
+
+            .department-form-card .col-md-6 {
+                padding-right: 0.75rem !important;
+                padding-left: 0.75rem !important;
+                margin-bottom: 1rem !important;
+            }
+
+            .department-form-card .g-3 > * {
+                margin-bottom: 1rem !important;
+            }
+
+        /* Force proper Bootstrap Grid */
+        .content-wrapper .container-fluid {
+            width: 100% !important;
+            padding-right: 0.75rem !important;
+            padding-left: 0.75rem !important;
+            margin-right: auto !important;
+            margin-left: auto !important;
+        }
+
+        .content-wrapper .row {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            margin-right: -0.75rem !important;
+            margin-left: -0.75rem !important;
+        }
+
+        .content-wrapper .col-12 {
+            flex: 0 0 auto !important;
+            width: 100% !important;
+            padding-right: 0.75rem !important;
+            padding-left: 0.75rem !important;
+        }
+
+        .content-wrapper .col-md-6 {
+            flex: 0 0 auto !important;
+            width: 50% !important;
+            padding-right: 0.75rem !important;
+            padding-left: 0.75rem !important;
+        }
+
+        .content-wrapper .col-md-8 {
+            flex: 0 0 auto !important;
+            width: 66.66666667% !important;
+            padding-right: 0.75rem !important;
+            padding-left: 0.75rem !important;
+        }
+
+        .content-wrapper .col-md-4 {
+            flex: 0 0 auto !important;
+            width: 33.33333333% !important;
+            padding-right: 0.75rem !important;
+            padding-left: 0.75rem !important;
+        }
     </style>
+
+    <!-- Hashoo ERP Standardized Styles -->
+    <link href='<%= ResolveUrl("~/Assets/css/hashoo-forms-standard.css") %>' rel="stylesheet" type="text/css" />
+
+    <!-- Backup inline styles to ensure loading -->
+    <style>
+        /* Hashoo Forms - Inline Backup Styles */
+        .hashoo-main-content {
+            margin-left: 280px !important;
+            min-height: calc(100vh - 105px) !important;
+            background-color: #f8f9fa !important;
+            padding: 0px !important;
+        }
+
+        .hashoo-container {
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 0 40px !important;
+        }
+
+        .hashoo-page-title {
+            font-size: 2rem !important;
+            font-weight: 700 !important;
+            color: #495057 !important;
+            margin-bottom: 0.5rem !important;
+        }
+
+        .hashoo-page-subtitle {
+            color: #6c757d !important;
+            font-size: 16px !important;
+            margin-bottom: 0 !important;
+        }
+
+        .hashoo-card {
+            background: #ffffff !important;
+            border: 1px solid #dee2e6 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        .hashoo-card-body {
+            padding: 40px !important;
+            background: #ffffff !important;
+        }
+
+        .hashoo-form-control {
+            height: 56px !important;
+            min-height: 56px !important;
+            padding: 14px 16px !important;
+            font-size: 16px !important;
+            line-height: 1.5 !important;
+            border: 1px solid #ced4da !important;
+            border-radius: 6px !important;
+            background-color: white !important;
+            width: 100% !important;
+            display: block !important;
+        }
+
+            .hashoo-form-control.readonly {
+                background-color: #e9ecef !important;
+            }
+
+        .hashoo-form-label {
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            color: #212529 !important;
+            margin-bottom: 8px !important;
+            display: block !important;
+        }
+
+            .hashoo-form-label.required::after {
+                content: " *" !important;
+                color: #dc3545 !important;
+            }
+
+        .hashoo-btn {
+            height: 56px !important;
+            min-height: 56px !important;
+            padding: 14px 32px !important;
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            border-radius: 28px !important;
+            border: none !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+            min-width: 140px !important;
+            cursor: pointer !important;
+        }
+
+        .hashoo-btn-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+            color: white !important;
+        }
+
+        .hashoo-mb-3 {
+            margin-bottom: 1rem !important;
+        }
+
+        .hashoo-mb-4 {
+            margin-bottom: 1.5rem !important;
+        }
+
+        .hashoo-text-center {
+            text-align: center !important;
+        }
+
+        .hashoo-text-danger {
+            color: #dc3545 !important;
+        }
+
+        @media (max-width: 768px) {
+            .hashoo-main-content {
+                margin-left: 0 !important;
+                padding-top: 60px !important;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+
 </head>
-<body style="background-color: #fff; color: #007DC5; padding: 0 14px; font-size: 12px;">
+<body class="bg-light">
+    <!-- Top Navbar -->
+  
+
+    <%-- <div class="d-flex">--%>
+    <!-- Side Menu -->
     <form id="form1" runat="server" style="overflow: hidden; min-height: calc(100vh - 46px);" autocomplete="off">
-        <div class="AHLoaderWrapper">
-            <div class="AHLoader"></div>
-        </div>
-        <asp:ContentPlaceHolder ID="ScriptContentPlaceHolder" runat="server">
-            <asp:ToolkitScriptManager AsyncPostBackTimeout="360000" runat="Server" ID="tsmMain">
-                <Scripts>
-                    <asp:ScriptReference Path="~/Scripts/jquery-1.7.1.min.js" />
-                    <asp:ScriptReference Path="~/Scripts/BlockUI/jquery.blockUI.js" />
-                    <asp:ScriptReference Path="~/Scripts/modernizr.custom.29473.js" />
-                    <asp:ScriptReference Path="~/Scripts/DropDown/jquery-DropDown.js" />
-                    <asp:ScriptReference Path="~/Scripts/typewatch.js" />
-                    <asp:ScriptReference Path="~/Scripts/newJsAssets/bootstrap.min.js" />
-                    <asp:ScriptReference Path="~/Fancybox/jquery-ui.js" />
-                </Scripts>
-            </asp:ToolkitScriptManager>
-        </asp:ContentPlaceHolder>
-        <asp:UpdateProgress ID="updateProgress" runat="server">
-            <ProgressTemplate>
-                <div class="AHLoaderWrapperLight">
-                    <div class="AHLoader"></div>
-                </div>
-            </ProgressTemplate>
-        </asp:UpdateProgress>
-        <div id="AHMenuContainer" style="background:#35465C">
-            <div id="AHTopLeftLogo">
-                <asp:HyperLink
-                    ID="HyperLink1" 
-                   
-                    runat="server">
-                    <asp:Image
-                        ID="Image1"
-                        CssClass="AHlogoImg"
-                        runat="server"
-                        ImageUrl="~/Images/newImageAssets/layout_01.jpg"  />
-                    <span class="AHLogoCaption">Procure-To-Pay</span>
-                </asp:HyperLink>
+
+          <nav class="navbar navbar-expand navbar-dark" style="background-color: #35465C;">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../../Images/newImageAssets/layout_01.jpg" alt="Logo" width="30" height="30" class="me-2">
+                <span class="d-none d-sm-inline">Procure-To-Pay</span>
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+          <%--  <button class="btn btn-link text-white d-lg-none me-auto ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+                <i class="fa fa-bars"></i>
+            </button>--%>
+
+
+            <div class="dropdown ms-auto">
+                <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+                    id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="../../App_Themes/Main/img/people.png" alt="Profile" width="32" height="32" class="rounded-circle me-2">
+                   <span class="d-none d-sm-inline"><%= Context.User.Identity.Name%></span>
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                    <li>
+                        <asp:LoginStatus ID="LoginStatus1" runat="server"
+                            LogoutText='<i class="fa fa-sign-out me-2"></i> Sign Out'
+                            OnLoggingOut="LoginStatus_LoggingOut"
+                            CssClass="dropdown-item text-dark" />
+                    </li>
+                </ul>
             </div>
-            <asp:ContentPlaceHolder ID="MenuPlaceHolder" runat="server">
-                <asp:LoginView ID="LoginView1" runat="server">
-                    <LoggedInTemplate>
-                        <asp:Menu
-                            ID="LoggedInMenu"
-                            runat="server"
-                            DataSourceID="sdsMenu"
-                            Orientation="Horizontal"
-                            OnMenuItemDataBound="LoggedInMenu_MenuItemDataBound"
-                            IncludeStyleBlock="false"
-                            StaticEnableDefaultPopOutImage="false"
-                            RenderingMode="List"
-                            CssClass="AHMenu"
-                            SkipLinkText=""
-                            DisappearAfter="1"  >
-                            <LevelSubMenuStyles>
-                                <asp:SubMenuStyle CssClass="AHlevel1" />
-                                <asp:SubMenuStyle CssClass="AHlevel2" />
-                                <asp:SubMenuStyle CssClass="AHlevel3" />
-                                <asp:SubMenuStyle CssClass="AHlevel4 AHlevel4StyleList" />
-                            </LevelSubMenuStyles>
-                            <LevelMenuItemStyles>
-                                <asp:MenuItemStyle  CssClass="AHlevel1Style" />
-                                <asp:MenuItemStyle CssClass="AHlevel2Style AHlevel2Special" />
-                                <asp:MenuItemStyle CssClass="AHlevel3Style" />
-                                <asp:MenuItemStyle CssClass="AHlevel4Style" />
-                            </LevelMenuItemStyles>
-                        </asp:Menu>
-                        <asp:SiteMapDataSource ID="sdsMenu" runat="server" SiteMapProvider="WebsitemapProvider" ShowStartingNode="false" />
-                    </LoggedInTemplate>
-                    <AnonymousTemplate></AnonymousTemplate>
-                </asp:LoginView>
-            </asp:ContentPlaceHolder>
-            <ul class="AHHeaderRightMenu AHPullRight" style="display: flex; align-items: center;">
-                <li class="AHOpenProfileMenu" style="display: none;">
-                    <div class="AHOpenProfileRow">
-                        <span id="ahDropDownClose">
-                            <i class="fa fa-times-circle" style="font-size: 16px;" aria-hidden="true"></i>
-                        </span>
-                        <table style="padding: 12px;">
-                            <tr>
-                                <td style="width: 40px;">
-                                    <span class="AHBorderOutside">
-                                        <img style="vertical-align: middle; width: 48px; height: 48px;" src="/App_Themes/Main/img/people.png" />
-                                    </span>
-                                </td>
-                                <td>
-                                    <asp:LoginView ID="LoginView2" Visible="true" runat="server">
-                                        <LoggedInTemplate>
-                                            <asp:LoginName ID="LoginName1" Visible="false" runat="server" ForeColor="#0E3D4F" Font-Size="10px" FormatString="{0}" />
-                                            <asp:Label ID="lblLoginEmployeeName" runat="server" Font-Bold="true" Font-Size="14px" ForeColor="#007DC5" />
 
-                                        </LoggedInTemplate>
-                                        <AnonymousTemplate>
-                                            <asp:LoginStatus ID="LoginStatus" runat="server" ForeColor="Blue" Font-Size="12px" LoginText="Sign In" />
-                                        </AnonymousTemplate>
-                                    </asp:LoginView>
-                                    <br />
-                                    <a id="viewProfile" runat="server" style="font-size: 11px; font-family: Arial,Helvetica,sans-serif !important; font-weight: 600;"
-                                        href="~/Users/SetupEmployeeProfile.aspx?viewModeReadOnly=true">View Profile</a>
+        </div>
+       
+    </nav>
 
 
-                                </td>
-                            </tr>
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true"></asp:ScriptManager>
 
-                        </table>
-                        <table style="margin:-16px 1px 2px 70px">
-                            <tr>
-                                <td style="width: 100px">
-                                    <a  id="LinkCompany" runat="server" style="font-size: 11px; font-family: Arial,Helvetica,sans-serif !important; font-weight: 600;"
-                                        href="~/Login.aspx?Switcing=Switch" visible="false" >
-                                        <asp:label ID="LblCompanyName" runat="server" visible="false">
+        <!-- Backward Compatibility: Hidden MenuPlaceHolder for legacy code-behind references -->
+        <asp:Panel ID="MenuPlaceHolder" runat="server" Visible="true" style="display:none;">
+        </asp:Panel>
 
-                                        </asp:label>
-                                        <asp:TextBox ID="txtCompany_ID" runat="server" visible="false" ></asp:TextBox>
-                                        </a>
+        <div class="sidebar d-flex flex-column flex-shrink-0 p-3" style="width: 280px; min-height: calc(100vh - 56px - 49px);">
+            <asp:SiteMapDataSource ID="MainMenuDataSource" runat="server" ShowStartingNode="false" SiteMapProvider="WebsitemapProvider" />
+            <ul class="nav nav-pills flex-column mb-auto">
+                <asp:Repeater ID="MainMenuRepeater" runat="server" DataSourceID="MainMenuDataSource">
+                    <ItemTemplate>
+                        <li class="nav-item">
+                            <!-- Level 1: Main Categories -->
+                            <a href='<%# ResolveUrl(Eval("Url")) %>' class='nav-link'
+                                <%# IIf(HasChildren(Container.DataItem) AndAlso String.IsNullOrEmpty(Eval("Url").ToString()), "data-bs-toggle=""collapse"" data-bs-target=""#menu" & Container.ItemIndex & """", "") %>>
+                                <i class='<%# GetMenuIcon(Eval("Title")) %> me-2'></i>
+                                <span><%# Eval("Title") %></span>
+                                <%# IIf(HasChildren(Container.DataItem) AndAlso String.IsNullOrEmpty(Eval("Url").ToString()), "<i class='fa fa-chevron-down float-end mt-1'></i>", "")%>
+                            </a>
 
-                                </td>
-                            </tr>
-                        </table>
-                        <table style="padding: 6px 12px; border-top: 1px solid #ddd; color: #007DC5;">
-                            <tr>
-                                
-                                <td>
-                                    <i class="fa fa-question-circle" style="font-size: 16px !important;" aria-hidden="true"></i>&nbsp;&nbsp;&nbsp;
-                                    <asp:HyperLink runat="server" Style="font-family: Arial,Helvetica,sans-serif !important; color: #007DC5; font-weight: 500; font-size: 14px; text-decoration: none;" NavigateUrl="#" Text="User Manual"></asp:HyperLink>
-                                     
-                                </td>
-                            </tr>
-                            <asp:DropDownList ID="ddlCompany" runat="server" Visible="false" AutoPostBack="true" OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged"></asp:DropDownList>
-                        </table>
-                    </div>
-                </li>
-                <li class="AHHeaderMenu" style="width: 190px; line-height: 14px; overflow: hidden; word-break: break-word;">
-                    <asp:LoginView ID="LoginView3" Visible="true" runat="server">
-                        <LoggedInTemplate>
-                            <asp:Label ID="lblLoginEmployeeName" runat="server" />
-                        </LoggedInTemplate>
-                    </asp:LoginView>
-                </li>
-                <li class="AHHeaderMenu" style="position: relative;">
-                    <span class="AHBorderOutside"><i class="fa fa-user-circle fa-2x" aria-hidden="true"></i></span>
-                    <i id="caret" class="fa fa-caret-down" aria-hidden="true"></i>
-                </li>
-                <li class="AHHeaderMenu" style="position: relative; top: -2px;">
-
-
-                    <asp:LoginStatus ID="LoginStatus1" ClientIDMode="Static" OnLoggingOut="LoginStatus_LoggingOut" ForeColor="#FFFFFF" runat="server" CssClass="AHHeaderSignout" LogoutText="Sign Out" />
-                     
-                </li>
+                            <!-- Level 2+ recursively bound -->
+                            <%# IIf(HasChildren(Container.DataItem), GetSubMenuHtml(Container.DataItem, "menu" & Container.ItemIndex, 1), "") %>
+                        </li>
+                    </ItemTemplate>
+                </asp:Repeater>
             </ul>
         </div>
-
-        <br />
         <asp:ContentPlaceHolder ID="BodyContentPlaceHolder" runat="server">
         </asp:ContentPlaceHolder>
 
-        <asp:Button UseSubmitBehavior="false" ID="btnModalPopup" CssClass="btnModalPopup" Style="position: absolute; left: -100%;" Visible="true" runat="server" Text="Button" />
-        <asp:ModalPopupExtender ID="mpeCatalogue" BehaviorID="mpeCatalogue" runat="server"
-            CancelControlID="btnPopupCancel"
-            TargetControlID="btnModalPopup" PopupControlID="dynPopupPanel"
-            BackgroundCssClass="ModalPopupBG">
-        </asp:ModalPopupExtender>
-
-        <asp:Panel ID="dynPopupPanel" Style="display: none; height: auto; width: 80%;" runat="server">
-            <div class="AHCatalogue">
-                <div class="AHPopupHeader" id="PopupHeader">
-                    <strong>Catalogue
-                    </strong>
-                    <i id="btnPopupCancel" class="fa fa-times-circle fa-2x" aria-hidden="true"></i>
-                </div>
-                <div class="AHPopupBody">
-                    <asp:UpdatePanel ID="UpdatePanel1" runat="server">
-                        <ContentTemplate>
-                            <table id="myTable" style="width: 90%; margin: 0 auto;">
-                                <tbody>
-                                    <tr>
-                                        <td style="font-size: 14px; font-family: Arial,Helvetica,sans-serif !important; text-align: center;">
-                                            <b>Choose Item Group Category</b>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-size: 14px; text-align: center;">
-                                            <asp:DropDownList ID="ddlList" runat="server" OnSelectedIndexChanged="ddlList_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="1">
-                                            <br />
-                                            <hr class="AHPopupSeparator" style="width: 90%; margin: 0 auto; margin-top: 0.5em; border: 1px solid #004b92;" />
-                                        </td>
-                                    </tr>
-                                </tbody>
-                                <tbody id="tbody">
-                                </tbody>
-                            </table>
-                            <asp:Repeater runat="server" ID="rptddllist">
-                                <HeaderTemplate>
-                                    <div style="display: block; width: 90%; margin: 0 auto; text-align: center; justify-content: space-between;">
-                                </HeaderTemplate>
-                                <ItemTemplate>
-                                    <ul style="display: inline-block; width: 30%; margin: 0 9px;">
-                                        <li style="margin: 0 0; margin-top: 12px; margin-bottom: 6px; padding: 3px 0; border-bottom: solid 1px #007DC5;">
-                                            <img id="imgload" class="errorimage" width="190px" height="166px" src="<%= ConfigurationManager.AppSettings("InventoryItemPic").Substring(1)%><%# Eval("ItemPic_url")%>" alt="No image found" />
-                                        </li>
-                                        <li style="margin: 3px 6px; font-family: Calibri; font-weight 10000; font-size: 16px;">
-                                            <%# Eval("Name")%> 
-                                        </li>
-                                        <li style="margin: 3px 6px; color: #808080; font-size: 14px;">
-                                            <p style="margin: 0;"><%# Eval("Description")%></p>
-                                        </li>
-                                        <li style="margin: 3px 6px; color: #808080; font-family: Arial,Helvetica,sans-serif !important; font-size: 14px;">PKR: <%# Eval("Unit_Price", "{0:#,##0}")%>
-                                        </li>
-
-                                        <li style="margin: 4px 6px; color: #808080; font-family: Calibri; font-size: 14px;">
-                                            <%# Eval("Supplier_Name")%>
-                                        </li>
-                                    </ul>
-                                </ItemTemplate>
-                                <FooterTemplate>
-                                    </div>
-                                </FooterTemplate>
-                            </asp:Repeater>
-                        </ContentTemplate>
-                    </asp:UpdatePanel>
-                </div>
-            </div>
-        </asp:Panel>
-        <%-- Dialog Div Closed --%>
     </form>
-    <div class="AHPageFooter">
-        <div class="AHCopyright AHPullLeft">
-            <span>&copy; Copyright 2024 All rights reserved.</span>
-        </div>
-        <div class="AHPoweredBy AHPullRight">
-            <span>Powered by </span>
-            <img src="/App_Themes/Main/img/TejariLogo.png" />
-        </div>
     </div>
+
+    <!-- Footer -->
+    <footer class="position-fixed bottom-0 start-0 w-100 bg-white py-2 border-top">
+        <div class="d-flex justify-content-between align-items-center px-4">
+            <div>
+                <span class="text-muted">&copy; Copyright 2024 All rights reserved.</span>
+            </div>
+            <div>
+                <span class="text-muted">Powered by </span>
+                <img src="../App_Themes/Main/img/TejariLogo.png" alt="Tejari" height="20">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+<%--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>--%>
+  <%--  <script src="App_Themes/Main/NewJs/bootstrap.bundle.min.js"></script>
+    <script src="App_Themes/Main/NewJs/jquery-3.6.0.min.js"></script>--%>
+    <script src='<%= ResolveUrl("~/App_Themes/Main/NewJs/bootstrap.bundle.min.js") %>' type="text/javascript"></script>
+    <script src='<%= ResolveUrl("~/App_Themes/Main/NewJs/jquery-3.6.0.min.js") %>' type="text/javascript"></script>
+
+    <!-- Hashoo ERP Standardized Scripts -->
+    <script src='<%= ResolveUrl("~/Assets/js/hashoo-forms-standard.js") %>' type="text/javascript"></script>
+
     <script type="text/javascript">
         $(document).ready(function () {
             Sys.WebForms.PageRequestManager.getInstance().add_beginRequest(BeginRequestHandler);
@@ -267,12 +941,83 @@
 
             $(".chzn-select").chosen();
             $(".chzn-select-deselect").chosen({ allow_single_deselect: true });
+
+            // Fix menu collapse issue - prevent collapse for links with actual URLs
+            $('.sidebar .nav-link').click(function (e) {
+                var href = $(this).attr('href');
+                // If the link has an actual URL (not # and not empty), navigate normally
+                if (href && href !== '#' && href !== '' && !href.startsWith('javascript')) {
+                    // Remove any collapse attributes to prevent interference
+                    $(this).removeAttr('data-bs-toggle');
+                    $(this).removeAttr('data-bs-target');
+                    // Allow normal navigation
+                    return true;
+                }
+            });
+
+            // Keep menu expanded based on current page
+            keepMenuExpanded();
         });
 
+        function keepMenuExpanded() {
+            // Get current page URL
+            var currentPath = window.location.pathname.toLowerCase();
+
+            // Check if we're on a Settings page
+            if (currentPath.includes('/users/') || currentPath.includes('setup')) {
+                // Expand Settings menu
+                var settingsMenu = $('[data-bs-target*="menu"]').filter(function () {
+                    return $(this).text().toLowerCase().includes('settings');
+                });
+                if (settingsMenu.length > 0) {
+                    var targetId = settingsMenu.attr('data-bs-target');
+                    if (targetId) {
+                        $(targetId).addClass('show');
+                        settingsMenu.attr('aria-expanded', 'true');
+
+                        // Also expand Setup submenu if we're on a setup page
+                        var setupMenu = $(targetId).find('[data-bs-target]').filter(function () {
+                            return $(this).text().toLowerCase().includes('setup');
+                        });
+                        if (setupMenu.length > 0) {
+                            var setupTargetId = setupMenu.attr('data-bs-target');
+                            if (setupTargetId) {
+                                $(setupTargetId).addClass('show');
+                                setupMenu.attr('aria-expanded', 'true');
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Highlight current page
+            $('.sidebar .nav-link').each(function () {
+                var href = $(this).attr('href');
+                if (href && currentPath.includes(href.toLowerCase().replace('~/', '/'))) {
+                    $(this).addClass('active');
+                    $(this).css('background-color', 'rgba(255,255,255,0.1)');
+                }
+            });
+        }
+
         var elem;
-        function BeginRequestHandler(sender, args) { $('#wrapper').block(); }
-        function EndRequestHandler(sender, args) { $('#wrapper').unblock(); }
-        function PageLoaded(sender, args) { $(".chzn-select").chosen(); $(".chzn-select-deselect").chosen({ allow_single_deselect: true }); }
+        function BeginRequestHandler(sender, args) {
+            // Show loading indicator without blockUI plugin
+            if ($('#wrapper').length) {
+                $('#wrapper').css('opacity', '0.6');
+            }
+        }
+        function EndRequestHandler(sender, args) {
+            // Hide loading indicator
+            if ($('#wrapper').length) {
+                $('#wrapper').css('opacity', '1');
+            }
+        }
+        function PageLoaded(sender, args) {
+            $(".chzn-select").chosen();
+            $(".chzn-select-deselect").chosen({ allow_single_deselect: true });
+            keepMenuExpanded(); // Reapply menu state after AJAX updates
+        }
     </script>
     <script type="text/javascript">
         $(window).load(function () {

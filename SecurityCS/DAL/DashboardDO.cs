@@ -320,6 +320,27 @@ namespace SecurityCS.DAL
                 return rst;
             }
         }
+        public Result DashBoardSpendCount(string _UserID)
+        {
+            Result rst = new Result();
+            SqlCommand objCommand = new SqlCommand();
+
+            try
+            {
+                objCommand.Parameters.Add("User_ID", SqlDbType.VarChar).Value = _UserID;
+
+                rst = objDataBase.FillDataSet("SP_DASHBOARD_PENDING_SPENDS", objCommand);
+                return rst;
+
+            }
+            catch (Exception ex)
+            {
+                rst.IsSuccessful = false;
+                rst.Message = ex.Message;
+                return rst;
+            }
+
+        }
         
         #endregion
     }

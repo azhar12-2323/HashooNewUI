@@ -100,21 +100,34 @@ Partial Class PublicUserControls_ucLogin
                             _RetVal = IIf(rstPassValidate.ResultSet.Tables(0).Rows(0)(0).ToString() = "False", 0, 1)
                             HttpContext.Current.Session("forceRouttoChangePassword") = _RetVal
                             If _RetVal <> 1 Then
+                                Dim rst1 As Result = Nothing
+                                Dim userBO As New LoginBusinessObject()
+                                rst1 = userBO.GetUserRightsNew(HttpContext.Current.User.Identity.Name)
 
-                                Select Case objProfile.Member.User_Type
-                                    Case "E"
+                                ''32,34,21,23,27,28
+                                If (objProfile.Member.User_Type = "E" And rst1.ResultSet.Tables(0).Rows(0)(1) = 32 Or rst1.ResultSet.Tables(0).Rows(0)(1) = 34 Or rst1.ResultSet.Tables(0).Rows(0)(1) = 21 Or rst1.ResultSet.Tables(0).Rows(0)(1) = 23 Or rst1.ResultSet.Tables(0).Rows(0)(1) = 27 Or rst1.ResultSet.Tables(0).Rows(0)(1) = 28) Then
 
-                                        Response.Redirect("~/Dashboard.aspx")
+                                    Response.Redirect("~/Dashboard.aspx")
+                                ElseIf (objProfile.Member.User_Type = "E" And rst1.ResultSet.Tables(0).Rows(0)(1) <> 32 Or rst1.ResultSet.Tables(0).Rows(0)(1) <> 34 Or rst1.ResultSet.Tables(0).Rows(0)(1) <> 21 Or rst1.ResultSet.Tables(0).Rows(0)(1) <> 23 Or rst1.ResultSet.Tables(0).Rows(0)(1) <> 27 Or rst1.ResultSet.Tables(0).Rows(0)(1) <> 28) Then
+                                    Response.Redirect("~/Dashboard.aspx")
+                                Else
+                                    Response.Redirect("~/DashboardSupplier.aspx")
+                                End If
 
-                                        Exit Select
+                                'Select Case objProfile.Member.User_Type
+                                '    Case "E" And rst1.ResultSet.Tables(0).Rows(0)(1) = 24
 
-                                    Case "S"
+                                '        Response.Redirect("~/Dashboard2.aspx")
 
-                                        Response.Redirect("~/DashboardSupplier.aspx")
+                                '        Exit Select
 
-                                        Exit Select
-                                    Case Else
-                                End Select
+                                '    Case "S"
+
+                                '        Response.Redirect("~/DashboardSupplier.aspx")
+
+                                '        Exit Select
+                                '    Case Else
+                                'End Select
                             Else
                                 Response.Redirect("Users/changepassword.aspx", True)
 
