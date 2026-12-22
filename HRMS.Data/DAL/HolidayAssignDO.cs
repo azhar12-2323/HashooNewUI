@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Modules.Common;
 using System.Globalization;
-using System.Data.EntityClient;
+using System.Data.Entity.Core.EntityClient;
 
 namespace HRMS.Data.DLL
 {

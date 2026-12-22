@@ -13,8 +13,58 @@
         .reorder-report .report-grid { overflow: auto; max-height: 600px; width: 100%; }
         .reorder-report .report-grid th { background-color: #495057 !important; color: white !important; font-size: 13px; font-weight: bold; white-space: nowrap; }
         .reorder-report .report-grid td { vertical-align: middle; }
-        .reorder-report .stock-options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-height: 34px; }
-        .reorder-report .stock-options label { margin: 0 0 0 6px; font-weight: normal; }
+        .reorder-report .stock-options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; min-height: 34px; }
+        .reorder-report .stock-toggle {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            min-height: 32px !important;
+            padding-left: 0 !important;
+            margin: 0 !important;
+        }
+        .reorder-report .stock-toggle input[type="checkbox"] {
+            width: 50px !important;
+            height: 25px !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e") !important;
+            background-position: left center !important;
+            background-size: contain !important;
+            background-repeat: no-repeat !important;
+            border-radius: 25px !important;
+            border: 2px solid #dee2e6 !important;
+            background-color: #e9ecef !important;
+            cursor: pointer !important;
+            margin: 0 !important;
+            flex: 0 0 50px !important;
+            transition: all 0.3s ease !important;
+        }
+        .reorder-report .stock-toggle input[type="checkbox"]:checked {
+            background-color: #28a745 !important;
+            border-color: #28a745 !important;
+            background-position: right center !important;
+        }
+        .reorder-report .stock-toggle input[type="checkbox"]:disabled {
+            opacity: 0.55 !important;
+            cursor: not-allowed !important;
+        }
+        .reorder-report .stock-toggle span > label { display: none !important; }
+        .reorder-report .stock-toggle .hashoo-switch-label {
+            margin: 0 !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            color: #2c3e50 !important;
+            cursor: pointer !important;
+        }
+        .reorder-report span.error.no-hashoo-style:empty,
+        .reorder-report span[id$="LblError"]:empty {
+            display: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: none !important;
+            background: none !important;
+            min-height: 0 !important;
+        }
     </style>
     <div class="hashoo-main-content reorder-report">
         <div class="hashoo-container">
@@ -24,7 +74,7 @@
             </div>
             <asp:UpdatePanel runat="server">
                 <ContentTemplate>
-                    <asp:Label ID="LblError" runat="server" CssClass="error" Style="color: Red;"></asp:Label>
+                    <asp:Label ID="LblError" runat="server" CssClass="error no-hashoo-style" Style="color: Red;"></asp:Label>
                     <div class="card" style="margin-bottom: 20px; border: 1px solid #ddd;">
                         <div class="card-header bg-primary" style="padding: 10px 15px;">
                             <h2 class="card-title" style="margin: 0; color: white; font-weight: bold;"><i class="fa fa-filter"></i> Filter Criteria</h2>
@@ -71,8 +121,14 @@
                                         <div class="form-group">
                                             <label>Stock Filters</label>
                                             <div class="stock-options">
-                                                <asp:CheckBox ID="ChkMinStock" Text="SOH less than Min Stock" AutoPostBack="true" OnCheckedChanged="ChkMinStock_CheckedChanged" runat="server" />
-                                                <asp:CheckBox ID="ChkMaxStock" Text="SOH less than Max Stock" AutoPostBack="true" OnCheckedChanged="ChkMaxStock_CheckedChanged" runat="server" />
+                                                <div class="form-check form-switch stock-toggle">
+                                                    <asp:CheckBox ID="ChkMinStock" Text="" AutoPostBack="true" OnCheckedChanged="ChkMinStock_CheckedChanged" runat="server" />
+                                                    <label class="form-check-label hashoo-switch-label" for="<%= ChkMinStock.ClientID %>">SOH less than Min Stock</label>
+                                                </div>
+                                                <div class="form-check form-switch stock-toggle">
+                                                    <asp:CheckBox ID="ChkMaxStock" Text="" AutoPostBack="true" OnCheckedChanged="ChkMaxStock_CheckedChanged" runat="server" />
+                                                    <label class="form-check-label hashoo-switch-label" for="<%= ChkMaxStock.ClientID %>">SOH less than Max Stock</label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

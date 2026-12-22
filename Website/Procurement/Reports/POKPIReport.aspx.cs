@@ -35,17 +35,25 @@ public partial class Procurement_Reports_POKPIReport : System.Web.UI.Page
     private void LoadStartUpData()
     {
         Result rst = objKPI.GetStartupData(User.Identity.Name);
+        if (rst == null || rst.ResultSet == null || rst.ResultSet.Tables.Count < 3)
+        {
+            LblError.Text = "Unable to load report startup data. Please re-login.";
+            return;
+        }
 
         ddlProperty.DataSource = rst.ResultSet.Tables[0];
         ddlProperty.DataValueField = "Branch_ID";
         ddlProperty.DataTextField = "Branch_Name";
         ddlProperty.DataBind();
         ddlProperty.Items.Insert(0, new ListItem("All", "-1"));
-        ddlProperty.SelectedValue = rst.ResultSet.Tables[2].Rows[0]["C_Branch"].ToString();
+        if (rst.ResultSet.Tables[2].Rows.Count > 0)
+            ddlProperty.SelectedValue = rst.ResultSet.Tables[2].Rows[0]["C_Branch"].ToString();
 
-        txtFromDate.Text = rst.ResultSet.Tables[1].Rows[0]["From_Date"].ToString();
-
-        txtToDate.Text = rst.ResultSet.Tables[1].Rows[0]["To_Date"].ToString();
+        if (rst.ResultSet.Tables[1].Rows.Count > 0)
+        {
+            txtFromDate.Text = rst.ResultSet.Tables[1].Rows[0]["From_Date"].ToString();
+            txtToDate.Text = rst.ResultSet.Tables[1].Rows[0]["To_Date"].ToString();
+        }
     }
 
     private int CalculateTotalPages(double totalrows)

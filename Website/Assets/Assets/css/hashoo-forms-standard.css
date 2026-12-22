@@ -1,0 +1,2635 @@
+/*
+==============================================
+HASHOO ERP - CENTRALIZED STANDARDIZED FORM STYLES
+==============================================
+Version: 2.0 - FORCE OVERRIDE ALL EXISTING STYLES
+Last Updated: October 2025
+Description: Centralized CSS for consistent form styling across ALL pages in the application
+Usage: Just add hashoo- classes to any element, CSS will automatically override all existing styles
+==============================================
+*/
+
+/* ==============================================
+   MAIN CONTENT LAYOUT - MAXIMUM SPECIFICITY OVERRIDE
+   ============================================== */
+html body form div.hashoo-main-content,
+html body .hashoo-main-content,
+body .hashoo-main-content,
+.hashoo-main-content {
+    margin-left: 280px !important;
+    min-height: calc(100vh - 105px) !important;
+    background-color: #f8f9fa !important;
+    padding: 0px !important;
+    position: relative !important;
+    z-index: 1 !important;
+    box-sizing: border-box !important;
+}
+
+html body form div.hashoo-container,
+html body .hashoo-container,
+body .hashoo-container,
+.hashoo-container {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 0 40px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* ==============================================
+   PAGE HEADER - FORCE OVERRIDE
+   ============================================== */
+html body form div.hashoo-page-header,
+html body .hashoo-page-header,
+body .hashoo-page-header,
+.hashoo-page-header {
+    margin: 0 !important;
+    padding: 20px 0 !important;
+}
+
+html body form h1.hashoo-page-title,
+html body form h2.hashoo-page-title,
+html body form h3.hashoo-page-title,
+html body form h4.hashoo-page-title,
+html body .hashoo-page-title,
+body .hashoo-page-title,
+.hashoo-page-title {
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    color: #495057 !important;
+    margin-bottom: 0.5rem !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    line-height: 1.2 !important;
+}
+
+html body form p.hashoo-page-subtitle,
+html body form div.hashoo-page-subtitle,
+html body .hashoo-page-subtitle,
+body .hashoo-page-subtitle,
+.hashoo-page-subtitle {
+    color: #6c757d !important;
+    font-size: 16px !important;
+    margin-bottom: 0 !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+/* ==============================================
+   CARD COMPONENTS - FORCE OVERRIDE
+   ============================================== */
+html body form div.hashoo-card,
+html body .hashoo-card,
+body .hashoo-card,
+.hashoo-card {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+    margin-bottom: 1.5rem !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+html body form div.hashoo-card:hover,
+html body .hashoo-card:hover,
+body .hashoo-card:hover,
+.hashoo-card:hover {
+    box-shadow: 0 0.25rem 2rem 0 rgba(58, 59, 69, 0.2) !important;
+}
+
+html body form div.hashoo-card-body,
+html body .hashoo-card-body,
+body .hashoo-card-body,
+.hashoo-card-body {
+    padding: 40px !important;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* ==============================================
+   FORM SECTION AND GROUP CONTAINERS
+   ============================================== */
+html body form div.hashoo-form-section,
+html body .hashoo-form-section,
+body .hashoo-form-section,
+.hashoo-form-section {
+    padding: 20px 0 !important;
+    width: 100% !important;
+}
+
+html body form div.hashoo-form-group,
+html body .hashoo-form-group,
+body .hashoo-form-group,
+.hashoo-form-group {
+    margin-bottom: 1rem !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+/* ==============================================
+   BOOTSTRAP GRID SUPPORT - UNIVERSAL APPLICATION
+   ============================================== */
+html body form div.row,
+html body .row,
+body .row,
+.hashoo-card-body .row,
+.hashoo-form-section .row,
+.row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    margin-right: -15px !important;
+    margin-left: -15px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+html body form div.row.mb-3,
+html body .row.mb-3,
+body .row.mb-3,
+.row.mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+html body form div[class*="col-"],
+html body [class*="col-"],
+body [class*="col-"],
+.hashoo-card-body [class*="col-"],
+.hashoo-form-section [class*="col-"],
+[class*="col-"] {
+    position: relative !important;
+    width: 100% !important;
+    padding-right: 15px !important;
+    padding-left: 15px !important;
+    box-sizing: border-box !important;
+}
+
+html body form div.col-md-1,
+html body .col-md-1,
+body .col-md-1,
+.col-md-1 {
+    flex: 0 0 8.333333% !important;
+    max-width: 8.333333% !important;
+}
+
+html body form div.col-md-2,
+html body .col-md-2,
+body .col-md-2,
+.col-md-2 {
+    flex: 0 0 16.666667% !important;
+    max-width: 16.666667% !important;
+}
+
+html body form div.col-md-3,
+html body .col-md-3,
+body .col-md-3,
+.col-md-3 {
+    flex: 0 0 25% !important;
+    max-width: 25% !important;
+}
+
+html body form div.col-md-4,
+html body .col-md-4,
+body .col-md-4,
+.col-md-4 {
+    flex: 0 0 33.333333% !important;
+    max-width: 33.333333% !important;
+}
+
+html body form div.col-md-5,
+html body .col-md-5,
+body .col-md-5,
+.col-md-5 {
+    flex: 0 0 41.666667% !important;
+    max-width: 41.666667% !important;
+}
+
+html body form div.col-md-6,
+html body .col-md-6,
+body .col-md-6,
+.col-md-6 {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+}
+
+html body form div.col-md-7,
+html body .col-md-7,
+body .col-md-7,
+.col-md-7 {
+    flex: 0 0 58.333333% !important;
+    max-width: 58.333333% !important;
+}
+
+html body form div.col-md-8,
+html body .col-md-8,
+body .col-md-8,
+.col-md-8 {
+    flex: 0 0 66.666667% !important;
+    max-width: 66.666667% !important;
+}
+
+html body form div.col-md-9,
+html body .col-md-9,
+body .col-md-9,
+.col-md-9 {
+    flex: 0 0 75% !important;
+    max-width: 75% !important;
+}
+
+html body form div.col-md-10,
+html body .col-md-10,
+body .col-md-10,
+.col-md-10 {
+    flex: 0 0 83.333333% !important;
+    max-width: 83.333333% !important;
+}
+
+html body form div.col-md-11,
+html body .col-md-11,
+body .col-md-11,
+.col-md-11 {
+    flex: 0 0 91.666667% !important;
+    max-width: 91.666667% !important;
+}
+
+html body form div.col-md-12,
+html body .col-md-12,
+body .col-md-12,
+.col-md-12,
+.col-12 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+}
+
+/* ==============================================
+   ASP.NET UPDATEPANEL FIX - CRITICAL FOR LAYOUT
+   ============================================== */
+/* UpdatePanels render as divs and break flexbox - make them transparent */
+html body form div.hashoo-form-group div[id*="UpdatePanel"],
+html body .hashoo-form-group div[id*="UpdatePanel"],
+body .hashoo-form-group div[id*="UpdatePanel"],
+.hashoo-form-group div[id*="UpdatePanel"],
+.hashoo-form-group > div[id*="Update"] {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+/* Make sure label and control containers don't break layout */
+.hashoo-form-group > div,
+.hashoo-form-group > div > div {
+    width: 100% !important;
+}
+
+/* Ensure input-group works properly */
+.hashoo-form-group .input-group {
+    display: flex !important;
+    width: 100% !important;
+    position: relative !important;
+}
+
+.hashoo-form-group .input-group .hashoo-form-control {
+    flex: 1 1 auto !important;
+    width: 1% !important;
+}
+
+.hashoo-form-group .input-group .calendar-icon {
+    position: absolute !important;
+    right: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    cursor: pointer !important;
+    z-index: 5 !important;
+}
+
+/* ==============================================
+   CHECKBOX AND RADIO STYLING
+   ============================================== */
+html body form input[type="checkbox"].hashoo-checkbox,
+html body input[type="checkbox"].hashoo-checkbox,
+body input[type="checkbox"].hashoo-checkbox,
+input[type="checkbox"].hashoo-checkbox,
+.hashoo-checkbox input[type="checkbox"] {
+    width: auto !important;
+    height: auto !important;
+    margin-right: 8px !important;
+    vertical-align: middle !important;
+    cursor: pointer !important;
+}
+
+html body form label.hashoo-checkbox,
+html body label.hashoo-checkbox,
+body label.hashoo-checkbox,
+label.hashoo-checkbox,
+.hashoo-form-group label[for*="chk"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    margin-bottom: 0 !important;
+    cursor: pointer !important;
+}
+
+/* Card Header Styling */
+html body form div.hashoo-card-header,
+html body .hashoo-card-header,
+body .hashoo-card-header,
+.hashoo-card-header {
+    padding: 20px 30px !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border-radius: 12px 12px 0 0 !important;
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+}
+
+/* Card Header Title */
+html body form h1.hashoo-card-title,
+html body form h2.hashoo-card-title,
+html body form h3.hashoo-card-title,
+html body form h4.hashoo-card-title,
+html body form h5.hashoo-card-title,
+html body .hashoo-card-title,
+body .hashoo-card-title,
+.hashoo-card-title {
+    color: #ffffff !important;
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 0 !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    line-height: 1.4 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Card Title Icons */
+html body .hashoo-card-title i,
+body .hashoo-card-title i,
+.hashoo-card-title i {
+    margin-right: 10px !important;
+    color: #ffffff !important;
+    font-size: 1.1rem !important;
+}
+
+/* Form layout tables inside card-body should have no borders */
+html body form div.hashoo-card-body table:not(.hashoo-table),
+html body .hashoo-card-body table:not(.hashoo-table),
+body .hashoo-card-body table:not(.hashoo-table),
+.hashoo-card-body table:not(.hashoo-table),
+table:not(.hashoo-table) {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: 0 !important;
+    border-style: none !important;
+    border-width: 0 !important;
+    border-color: transparent !important;
+}
+
+html body form div.hashoo-card-body table:not(.hashoo-table) td,
+html body .hashoo-card-body table:not(.hashoo-table) td,
+body .hashoo-card-body table:not(.hashoo-table) td,
+.hashoo-card-body table:not(.hashoo-table) td,
+table:not(.hashoo-table) td,
+td {
+    border: 0 !important;
+    border-style: none !important;
+    border-width: 0 !important;
+    border-color: transparent !important;
+    padding: 0px !important;
+    vertical-align: middle !important;
+    background-color: transparent !important;
+}
+
+html body form div.hashoo-card-body table:not(.hashoo-table) tr,
+html body .hashoo-card-body table:not(.hashoo-table) tr,
+body .hashoo-card-body table:not(.hashoo-table) tr,
+.hashoo-card-body table:not(.hashoo-table) tr,
+table:not(.hashoo-table) tr,
+tr {
+    border: 0 !important;
+    border-style: none !important;
+    border-width: 0 !important;
+    border-color: transparent !important;
+    background-color: transparent !important;
+}
+
+html body form div.hashoo-card-body table:not(.hashoo-table) tbody,
+html body .hashoo-card-body table:not(.hashoo-table) tbody,
+body .hashoo-card-body table:not(.hashoo-table) tbody,
+.hashoo-card-body table:not(.hashoo-table) tbody,
+table:not(.hashoo-table) tbody {
+    border: 0 !important;
+    border-style: none !important;
+}
+
+html body form div.hashoo-card-compact,
+html body .hashoo-card-compact,
+body .hashoo-card-compact,
+.hashoo-card-compact {
+    padding: 25px !important;
+}
+
+/* ==============================================
+   FORM LAYOUT TABLE LABELS - CONSISTENT STYLING
+   ============================================== */
+/* All labels inside form layout tables should have consistent styling */
+html body form div.hashoo-card-body table:not(.hashoo-table) label,
+html body .hashoo-card-body table:not(.hashoo-table) label,
+body .hashoo-card-body table:not(.hashoo-table) label,
+.hashoo-card-body table:not(.hashoo-table) label,
+.tdRight label,
+.tdLeft label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #495057 !important;
+    margin-bottom: 0 !important;
+    display: inline !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    line-height: 1.4 !important;
+}
+
+/* Required field asterisk */
+html body form span.error,
+html body .error,
+body .error,
+span.error {
+    color: #dc3545 !important;
+    font-size: 1em !important;
+    font-weight: 700 !important;
+    margin-left: 2px !important;
+}
+
+/* ==============================================
+   VALIDATOR VISIBILITY RULES
+   Validators are ALWAYS hidden until the Save button is clicked.
+   The JS validateAndScroll() adds class 'save-attempted' to <body>
+   on Save click. Only then do validators become visible based on
+   ASP.NET's inline display:inline style.
+   ============================================== */
+
+/* Always hide validators - with !important to suppress any state from AutoPostBack postbacks */
+span[id*="rfv"],
+span[id*="rev"],
+span[id*="Required"],
+span[id*="Regular"],
+span[id*="Validator"] {
+    display: none !important;
+    visibility: hidden !important;
+    color: #dc3545;
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* Only after Save is clicked (body.save-attempted), show validators that ASP.NET marked invalid */
+body.save-attempted span[id*="rfv"][style*="display: inline"],
+body.save-attempted span[id*="rfv"][style*="display:inline"],
+body.save-attempted span[id*="rev"][style*="display: inline"],
+body.save-attempted span[id*="rev"][style*="display:inline"],
+body.save-attempted span[id*="Required"][style*="display: inline"],
+body.save-attempted span[id*="Required"][style*="display:inline"],
+body.save-attempted span[id*="Regular"][style*="display: inline"],
+body.save-attempted span[id*="Regular"][style*="display:inline"],
+body.save-attempted span[id*="Validator"][style*="display: inline"],
+body.save-attempted span[id*="Validator"][style*="display:inline"],
+body.save-attempted span[id*="rfv"][style*="visibility: visible"],
+body.save-attempted span[id*="rfv"][style*="visibility:visible"],
+body.save-attempted span[id*="rev"][style*="visibility: visible"],
+body.save-attempted span[id*="rev"][style*="visibility:visible"],
+body.save-attempted span[id*="Validator"][style*="visibility: visible"],
+body.save-attempted span[id*="Validator"][style*="visibility:visible"] {
+    display: inline !important;
+    visibility: visible !important;
+    color: #dc3545 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    background-color: #fff3cd !important;
+    border: 1px solid #ffc107 !important;
+    border-radius: 4px !important;
+    padding: 2px 8px !important;
+    margin-left: 6px !important;
+    white-space: nowrap !important;
+}
+
+/* ValidationSummary - always hidden */
+span[id*="vs"],
+div[id*="vs"] {
+    display: none !important;
+}
+
+/* ==============================================
+   FORM CONTROLS - MAXIMUM SPECIFICITY OVERRIDE
+   ============================================== */
+
+/* Override ALL textboxes, selects, and inputs inside cards */
+.hashoo-card-body input[type="text"],
+.hashoo-card-body input[type="password"],
+.hashoo-card-body input[type="email"],
+.hashoo-card-body input[type="number"],
+.hashoo-card-body select,
+.hashoo-card-body textarea,
+.hashoo-card input[type="text"],
+.hashoo-card input[type="password"],
+.hashoo-card input[type="email"],
+.hashoo-card input[type="number"],
+.hashoo-card select,
+.hashoo-card textarea,
+div.hashoo-card-body input[type="text"],
+div.hashoo-card-body select,
+html body form div.hashoo-card-body input[type="text"],
+html body form div.hashoo-card-body select {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 4px !important;
+    background-color: white !important;
+    /*width: auto !important;*/
+    max-width: 400px !important;
+    min-width: 200px !important;
+    display: inline-block !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    color: #495057 !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+    vertical-align: middle !important;
+}
+
+/* Textarea specific */
+.hashoo-card-body textarea,
+.hashoo-card textarea {
+    height: auto !important;
+    min-height: 80px !important;
+    resize: vertical !important;
+}
+
+/* Read-only fields */
+.hashoo-card-body input[readonly],
+.hashoo-card-body input[type="text"][readonly],
+.hashoo-card input[readonly] {
+    background-color: #e9ecef !important;
+    cursor: not-allowed !important;
+}
+
+/* Focus state */
+.hashoo-card-body input:focus,
+.hashoo-card-body select:focus,
+.hashoo-card-body textarea:focus,
+.hashoo-card input:focus,
+.hashoo-card select:focus {
+    border-color: #80bdff !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+    outline: none !important;
+}
+
+html body form input.hashoo-form-control,
+html body form select.hashoo-form-control,
+html body form span.hashoo-form-control,
+html body .hashoo-form-control,
+body .hashoo-form-control,
+.hashoo-form-control {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 4px !important;
+    background-color: white !important;
+    width: 100% !important;
+    display: block !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    color: #495057 !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+}
+
+/* Separate styling for textarea controls */
+html body form textarea.hashoo-form-control,
+html body textarea.hashoo-form-control,
+body textarea.hashoo-form-control,
+textarea.hashoo-form-control {
+    height: auto !important;
+    min-height: 80px !important;
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 4px !important;
+    background-color: white !important;
+    width: 100% !important;
+    display: block !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    color: #495057 !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+    resize: vertical !important;
+}
+
+html body form input.hashoo-form-control:focus,
+html body form textarea.hashoo-form-control:focus,
+html body form select.hashoo-form-control:focus,
+html body input.hashoo-form-control:focus,
+html body textarea.hashoo-form-control:focus,
+html body select.hashoo-form-control:focus,
+html body .hashoo-form-control:focus,
+body .hashoo-form-control:focus,
+.hashoo-form-control:focus {
+    border-color: #007bff !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+    outline: none !important;
+}
+
+html body form span.hashoo-form-control.readonly,
+html body .hashoo-form-control.readonly,
+body .hashoo-form-control.readonly,
+.hashoo-form-control.readonly {
+    background-color: #e9ecef !important;
+    cursor: not-allowed !important;
+    color: #6c757d !important;
+}
+
+/* Vertical Layout Styling for Approval Sections */
+.hashoo-card-body .row {
+    margin-bottom: 1rem !important;
+}
+
+.hashoo-card-body .mb-4 {
+    margin-bottom: 1.5rem !important;
+}
+
+.hashoo-card-body .col-md-4,
+.hashoo-card-body .col-md-6 {
+    padding: 0 15px !important;
+}
+
+.hashoo-form-label {
+    display: block !important;
+    margin-bottom: 0.5rem !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+    font-size: 14px !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+.hashoo-status-label {
+    display: inline-block !important;
+    margin-left: 10px !important;
+    font-weight: 600 !important;
+    color: #28a745 !important;
+    font-size: 14px !important;
+}
+
+/* Hide all old table layouts completely */
+.hashoo-card-body > table,
+.hashoo-card-body table {
+    border: 0 !important;
+    border-style: none !important;
+    border-width: 0 !important;
+    border-collapse: collapse !important;
+}
+
+.hashoo-card-body > table tr,
+.hashoo-card-body table tr {
+    border: 0 !important;
+    border-style: none !important;
+}
+
+.hashoo-card-body > table td,
+.hashoo-card-body table td {
+    border: 0 !important;
+    border-style: none !important;
+    padding: 8px !important;
+}
+
+/* Labels displayed as readonly form controls */
+.hashoo-form-control.readonly {
+    background-color: #f8f9fa !important;
+    border: 1px solid #e9ecef !important;
+    cursor: not-allowed !important;
+    color: #6c757d !important;
+    padding: 8px 12px !important;
+    display: block !important;
+    width: 100% !important;
+    min-height: 38px !important;
+}
+
+/* Calculation Summary Styling */
+.calculation-summary {
+    background: #f8f9fa !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+}
+
+.calculation-summary .row {
+    align-items: center !important;
+}
+
+.calculation-summary .hashoo-form-label {
+    font-size: 14px !important;
+    margin-bottom: 0 !important;
+    line-height: 38px !important;
+    text-align: right !important;
+    padding-right: 15px !important;
+}
+
+.calculation-summary .fw-bold {
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    color: #000 !important;
+}
+
+.calculation-summary .hashoo-form-control.fw-bold {
+    font-weight: 700 !important;
+    background-color: #e7f3ff !important;
+    border-color: #0066cc !important;
+}
+
+/* Position relative for calendar icon */
+.position-relative {
+    position: relative !important;
+}
+
+/* GridView in card body */
+.hashoo-grid-container {
+    width: 100% !important;
+    overflow-x: auto !important;
+    margin: 15px 0 !important;
+}
+
+/* ==============================================
+   LABELS - FORCE OVERRIDE
+   ============================================== */
+html body form label.hashoo-form-label,
+html body .hashoo-form-label,
+body .hashoo-form-label,
+.hashoo-form-label {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #212529 !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    line-height: 1.4 !important;
+}
+
+html body form label.hashoo-form-label.required::after,
+html body .hashoo-form-label.required::after,
+body .hashoo-form-label.required::after,
+.hashoo-form-label.required::after {
+    content: " *" !important;
+    color: #dc3545 !important;
+    font-weight: 700 !important;
+}
+
+/* ==============================================
+   BUTTONS - MAXIMUM SPECIFICITY OVERRIDE
+   ============================================== */
+html body form input.hashoo-btn,
+html body form button.hashoo-btn,
+html body form a.hashoo-btn,
+html body .hashoo-btn,
+body .hashoo-btn,
+.hashoo-btn {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 8px 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    border-radius: 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+    transition: all 0.3s ease !important;
+    margin: 0 5px !important;
+    min-width: 100px !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    vertical-align: middle !important;
+    box-sizing: border-box !important;
+}
+
+html body form input.hashoo-btn:hover,
+html body form button.hashoo-btn:hover,
+html body form a.hashoo-btn:hover,
+html body .hashoo-btn:hover,
+body .hashoo-btn:hover,
+.hashoo-btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+    text-decoration: none !important;
+}
+
+html body form input.hashoo-btn-primary,
+html body form button.hashoo-btn-primary,
+html body form a.hashoo-btn-primary,
+html body .hashoo-btn-primary,
+body .hashoo-btn-primary,
+.hashoo-btn-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    color: white !important;
+    border-color: #007bff !important;
+}
+
+html body form input.hashoo-btn-secondary,
+html body form button.hashoo-btn-secondary,
+html body form a.hashoo-btn-secondary,
+html body .hashoo-btn-secondary,
+body .hashoo-btn-secondary,
+.hashoo-btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%) !important;
+    color: white !important;
+    border-color: #6c757d !important;
+}
+
+html body form input.hashoo-btn-success,
+html body form button.hashoo-btn-success,
+html body form a.hashoo-btn-success,
+html body .hashoo-btn-success,
+body .hashoo-btn-success,
+.hashoo-btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%) !important;
+    color: white !important;
+    border-color: #28a745 !important;
+}
+
+html body form input.hashoo-btn-danger,
+html body form button.hashoo-btn-danger,
+html body form a.hashoo-btn-danger,
+html body .hashoo-btn-danger,
+body .hashoo-btn-danger,
+.hashoo-btn-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%) !important;
+    color: white !important;
+    border-color: #dc3545 !important;
+}
+
+html body form input.hashoo-btn-outline,
+html body form button.hashoo-btn-outline,
+html body form a.hashoo-btn-outline,
+html body .hashoo-btn-outline,
+body .hashoo-btn-outline,
+.hashoo-btn-outline {
+    background: transparent !important;
+    border: 2px solid #007bff !important;
+    color: #007bff !important;
+}
+
+html body form input.hashoo-btn-outline:hover,
+html body form button.hashoo-btn-outline:hover,
+html body form a.hashoo-btn-outline:hover,
+html body .hashoo-btn-outline:hover,
+body .hashoo-btn-outline:hover,
+.hashoo-btn-outline:hover {
+    background: #007bff !important;
+    color: white !important;
+}
+
+/* Small buttons */
+html body form input.hashoo-btn-sm,
+html body form button.hashoo-btn-sm,
+html body form a.hashoo-btn-sm,
+html body .hashoo-btn-sm,
+body .hashoo-btn-sm,
+.hashoo-btn-sm {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 8px 20px !important;
+    font-size: 14px !important;
+    min-width: 100px !important;
+    border-radius: 18px !important;
+}
+
+/* ==============================================
+   SWITCHES/TOGGLES - BOOTSTRAP SWITCH STYLING (FROM DEPARTMENT PAGE)
+   ============================================== */
+/* Enhanced Bootstrap Switch Styling - Exact copy from working Department page */
+
+/* Consolidated switch styling - SINGLE SOURCE */
+.form-check.form-switch .form-check-input,
+.form-check.form-switch input[type="checkbox"],
+input[type="checkbox"][class*="switch"] {
+    width: 50px !important;
+    height: 25px !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e") !important;
+    background-position: left center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    border-radius: 25px !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+    border: 2px solid #dee2e6 !important;
+    background-color: #e9ecef !important;
+    position: relative !important;
+    margin: 0 !important;
+    float: none !important;
+    vertical-align: middle !important;
+}
+
+
+/* Success/Green switch styling (for Profile Active, etc.) */
+.form-check.form-switch .form-check-input.switch-success:checked,
+.form-check.form-switch input[type="checkbox"].switch-success:checked,
+input[type="checkbox"][class*="switch-success"]:checked,
+.form-switch input#ctl00_BodyContentPlaceHolder_chkActive:checked,
+.form-switch input#ctl00_BodyContentPlaceHolder_chkIsActive:checked {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    background-position: right center !important;
+}
+
+.form-check.form-switch .form-check-input.switch-success:focus,
+.form-check.form-switch input[type="checkbox"].switch-success:focus,
+input[type="checkbox"][class*="switch-success"]:focus {
+    box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25) !important;
+    outline: none !important;
+}
+
+/* Primary/Blue switch styling (for Account Locked, HOD, etc.) */
+.form-check.form-switch .form-check-input.switch-primary:checked,
+.form-check.form-switch input[type="checkbox"].switch-primary:checked,
+input[type="checkbox"][class*="switch-primary"]:checked,
+.form-switch input#ctl00_BodyContentPlaceHolder_chkLockedOut:checked,
+.form-switch input#ctl00_BodyContentPlaceHolder_chkhod:checked,
+.form-switch input#ctl00_BodyContentPlaceHolder_chkIsProject:checked {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    background-position: right center !important;
+}
+
+.form-check.form-switch .form-check-input.switch-primary:focus,
+.form-check.form-switch input[type="checkbox"].switch-primary:focus,
+input[type="checkbox"][class*="switch-primary"]:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25) !important;
+    outline: none !important;
+}
+
+
+/* Switch label styling - for our manual labels next to switches */
+.form-check-label.hashoo-switch-label,
+label.hashoo-switch-label,
+.hashoo-switch-label {
+    cursor: pointer !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    margin-left: 0.5rem !important;
+    margin-bottom: 0 !important;
+    color: #212529 !important;
+    user-select: none !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+/* CRITICAL: Hide ASP.NET auto-generated labels inside span wrapper */
+/* ASP.NET renders: <span><input /><label></label></span> */
+/* We want to hide that auto-generated label and use our manual label */
+.form-switch span > label,
+.form-check.form-switch span > label,
+span[id*="chk"] > label {
+    display: none !important;
+    visibility: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* CRITICAL: Make span wrapper completely transparent in layout */
+/* The span should not create any visual box or duplicate rendering */
+.form-switch > span,
+.form-check.form-switch > span {
+    all: revert !important;
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: none !important;
+    background-image: none !important;
+}
+
+/* Remove any pseudo-elements on the span that might create duplicates */
+.form-switch > span::before,
+.form-check.form-switch > span::before,
+.form-switch > span::after,
+.form-check.form-switch > span::after,
+.form-switch span::before,
+.form-switch span::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    background-image: none !important;
+}
+
+
+/* Make sure our manual labels (outside the span) are visible */
+.form-switch > label.form-check-label,
+.form-check.form-switch > label.form-check-label,
+label.hashoo-switch-label {
+    display: inline-block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+
+
+
+
+
+/* ==============================================
+   GRID/TABLE STYLING - FORCE OVERRIDE
+   ============================================== */
+html body form table.hashoo-table,
+html body .hashoo-table,
+body .hashoo-table,
+.hashoo-table {
+    width: 100% !important;
+    margin-bottom: 1rem !important;
+    color: #212529 !important;
+    background-color: transparent !important;
+    border-collapse: collapse !important;
+}
+
+html body form table.hashoo-table th,
+html body .hashoo-table th,
+body .hashoo-table th,
+.hashoo-table th {
+    background-color: #495057 !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 12px 8px !important;
+    border: 1px solid #343a40 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+html body form table.hashoo-table td,
+html body .hashoo-table td,
+body .hashoo-table td,
+.hashoo-table td {
+    padding: 10px 8px !important;
+    border: 1px solid #dee2e6 !important;
+    vertical-align: middle !important;
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+html body form table.hashoo-table tbody tr:nth-child(even) td,
+html body .hashoo-table tbody tr:nth-child(even) td,
+body .hashoo-table tbody tr:nth-child(even) td,
+.hashoo-table tbody tr:nth-child(even) td {
+    background-color: #f8f9fa !important;
+}
+
+html body form table.hashoo-table tbody tr:hover td,
+html body .hashoo-table tbody tr:hover td,
+body .hashoo-table tbody tr:hover td,
+.hashoo-table tbody tr:hover td {
+    background-color: #e9ecef !important;
+}
+
+html body form div.hashoo-table-wrapper,
+html body .hashoo-table-wrapper,
+body .hashoo-table-wrapper,
+.hashoo-table-wrapper {
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    max-height: 400px !important;
+    overflow-y: auto !important;
+    border-radius: 8px !important;
+}
+
+/* ==============================================
+   BADGES/STATUS INDICATORS - FORCE OVERRIDE
+   ============================================== */
+html body form span.hashoo-badge,
+html body .hashoo-badge,
+body .hashoo-badge,
+.hashoo-badge {
+    display: inline-block !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    vertical-align: baseline !important;
+    border-radius: 12px !important;
+    text-transform: uppercase !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+html body form span.hashoo-badge-success,
+html body .hashoo-badge-success,
+body .hashoo-badge-success,
+.hashoo-badge-success {
+    background-color: #28a745 !important;
+    color: #ffffff !important;
+}
+
+html body form span.hashoo-badge-danger,
+html body .hashoo-badge-danger,
+body .hashoo-badge-danger,
+.hashoo-badge-danger {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+html body form span.hashoo-badge-warning,
+html body .hashoo-badge-warning,
+body .hashoo-badge-warning,
+.hashoo-badge-warning {
+    background-color: #ffc107 !important;
+    color: #212529 !important;
+}
+
+html body form span.hashoo-badge-info,
+html body .hashoo-badge-info,
+body .hashoo-badge-info,
+.hashoo-badge-info {
+    background-color: #17a2b8 !important;
+    color: #ffffff !important;
+}
+
+html body form span.hashoo-badge-secondary,
+html body .hashoo-badge-secondary,
+body .hashoo-badge-secondary,
+.hashoo-badge-secondary {
+    background-color: #6c757d !important;
+    color: #ffffff !important;
+}
+
+/* ==============================================
+   ALERT/MESSAGE STYLING - FORCE OVERRIDE
+   ============================================== */
+html body form div.hashoo-alert,
+html body .hashoo-alert,
+body .hashoo-alert,
+.hashoo-alert {
+    padding: 15px 20px !important;
+    margin-bottom: 25px !important;
+    font-size: 16px !important;
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    display: block !important;
+}
+
+html body form div.hashoo-alert-success,
+html body .hashoo-alert-success,
+body .hashoo-alert-success,
+.hashoo-alert-success {
+    background-color: #d1ecf1 !important;
+    border-color: #b3d7ff !important;
+    color: #0c5460 !important;
+}
+
+html body form div.hashoo-alert-danger,
+html body .hashoo-alert-danger,
+body .hashoo-alert-danger,
+.hashoo-alert-danger {
+    background-color: #f8d7da !important;
+    border-color: #f5c6cb !important;
+    color: #721c24 !important;
+}
+
+html body form div.hashoo-alert-warning,
+html body .hashoo-alert-warning,
+body .hashoo-alert-warning,
+.hashoo-alert-warning {
+    background-color: #fff3cd !important;
+    border-color: #ffeaa7 !important;
+    color: #856404 !important;
+}
+
+html body form div.hashoo-alert-info,
+html body .hashoo-alert-info,
+body .hashoo-alert-info,
+.hashoo-alert-info {
+    background-color: #d1ecf1 !important;
+    border-color: #bee5eb !important;
+    color: #0c5460 !important;
+}
+
+/* ==============================================
+   VALIDATION STYLING - FORCE OVERRIDE
+   ============================================== */
+html body form span.hashoo-validation-error,
+html body .hashoo-validation-error,
+body .hashoo-validation-error,
+.hashoo-validation-error {
+    color: #dc3545 !important;
+    font-size: 14px !important;
+    margin-top: 4px !important;
+    display: block !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+html body form div.hashoo-validation-summary,
+html body .hashoo-validation-summary,
+body .hashoo-validation-summary,
+.hashoo-validation-summary {
+    background-color: #f8d7da !important;
+    border: 1px solid #f5c6cb !important;
+    color: #721c24 !important;
+    padding: 15px !important;
+    border-radius: 8px !important;
+    margin-bottom: 20px !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+/* ==============================================
+   PAGINATION - FORCE OVERRIDE
+   ============================================== */
+html body form div.hashoo-pagination,
+html body .hashoo-pagination,
+body .hashoo-pagination,
+.hashoo-pagination {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 20px !important;
+}
+
+html body form div.hashoo-pagination .hashoo-btn,
+html body .hashoo-pagination .hashoo-btn,
+body .hashoo-pagination .hashoo-btn,
+.hashoo-pagination .hashoo-btn {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 8px 16px !important;
+    min-width: auto !important;
+    border-radius: 20px !important;
+    font-size: 14px !important;
+}
+
+html body form span.hashoo-pagination-info,
+html body .hashoo-pagination-info,
+body .hashoo-pagination-info,
+.hashoo-pagination-info {
+    margin-left: 15px !important;
+    font-size: 14px !important;
+    color: #495057 !important;
+    font-weight: 500 !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+/* ==============================================
+   UTILITY CLASSES - MAXIMUM SPECIFICITY OVERRIDE
+   ============================================== */
+html body form div.hashoo-text-center,
+html body form span.hashoo-text-center,
+html body .hashoo-text-center,
+body .hashoo-text-center,
+.hashoo-text-center { 
+    text-align: center !important; 
+}
+
+html body form div.hashoo-text-left,
+html body form span.hashoo-text-left,
+html body .hashoo-text-left,
+body .hashoo-text-left,
+.hashoo-text-left { 
+    text-align: left !important; 
+}
+
+html body form div.hashoo-text-right,
+html body form span.hashoo-text-right,
+html body .hashoo-text-right,
+body .hashoo-text-right,
+.hashoo-text-right { 
+    text-align: right !important; 
+}
+
+/* Margin Bottom */
+html body form div.hashoo-mb-1,
+html body .hashoo-mb-1,
+body .hashoo-mb-1,
+.hashoo-mb-1 { 
+    margin-bottom: 0.25rem !important; 
+}
+
+html body form div.hashoo-mb-2,
+html body .hashoo-mb-2,
+body .hashoo-mb-2,
+.hashoo-mb-2 { 
+    margin-bottom: 0.5rem !important; 
+}
+
+html body form div.hashoo-mb-3,
+html body .hashoo-mb-3,
+body .hashoo-mb-3,
+.hashoo-mb-3 { 
+    margin-bottom: 1rem !important; 
+}
+
+html body form div.hashoo-mb-4,
+html body .hashoo-mb-4,
+body .hashoo-mb-4,
+.hashoo-mb-4 { 
+    margin-bottom: 1.5rem !important; 
+}
+
+html body form div.hashoo-mb-5,
+html body .hashoo-mb-5,
+body .hashoo-mb-5,
+.hashoo-mb-5 { 
+    margin-bottom: 3rem !important; 
+}
+
+/* Margin Top */
+html body form div.hashoo-mt-1,
+html body .hashoo-mt-1,
+body .hashoo-mt-1,
+.hashoo-mt-1 { 
+    margin-top: 0.25rem !important; 
+}
+
+html body form div.hashoo-mt-2,
+html body .hashoo-mt-2,
+body .hashoo-mt-2,
+.hashoo-mt-2 { 
+    margin-top: 0.5rem !important; 
+}
+
+html body form div.hashoo-mt-3,
+html body .hashoo-mt-3,
+body .hashoo-mt-3,
+.hashoo-mt-3 { 
+    margin-top: 1rem !important; 
+}
+
+html body form div.hashoo-mt-4,
+html body .hashoo-mt-4,
+body .hashoo-mt-4,
+.hashoo-mt-4 { 
+    margin-top: 1.5rem !important; 
+}
+
+html body form div.hashoo-mt-5,
+html body .hashoo-mt-5,
+body .hashoo-mt-5,
+.hashoo-mt-5 { 
+    margin-top: 3rem !important; 
+}
+
+/* Padding */
+html body form div.hashoo-p-1,
+html body .hashoo-p-1,
+body .hashoo-p-1,
+.hashoo-p-1 { 
+    padding: 0.25rem !important; 
+}
+
+html body form div.hashoo-p-2,
+html body .hashoo-p-2,
+body .hashoo-p-2,
+.hashoo-p-2 { 
+    padding: 0.5rem !important; 
+}
+
+html body form div.hashoo-p-3,
+html body .hashoo-p-3,
+body .hashoo-p-3,
+.hashoo-p-3 { 
+    padding: 1rem !important; 
+}
+
+html body form div.hashoo-p-4,
+html body .hashoo-p-4,
+body .hashoo-p-4,
+.hashoo-p-4 { 
+    padding: 1.5rem !important; 
+}
+
+html body form div.hashoo-p-5,
+html body .hashoo-p-5,
+body .hashoo-p-5,
+.hashoo-p-5 { 
+    padding: 3rem !important; 
+}
+
+/* Width */
+html body form div.hashoo-w-25,
+html body .hashoo-w-25,
+body .hashoo-w-25,
+.hashoo-w-25 { 
+    width: 25% !important; 
+}
+
+html body form div.hashoo-w-50,
+html body .hashoo-w-50,
+body .hashoo-w-50,
+.hashoo-w-50 { 
+    width: 50% !important; 
+}
+
+html body form div.hashoo-w-75,
+html body .hashoo-w-75,
+body .hashoo-w-75,
+.hashoo-w-75 { 
+    width: 75% !important; 
+}
+
+html body form div.hashoo-w-100,
+html body .hashoo-w-100,
+body .hashoo-w-100,
+.hashoo-w-100 { 
+    width: 100% !important; 
+}
+
+/* Display */
+html body form div.hashoo-d-none,
+html body .hashoo-d-none,
+body .hashoo-d-none,
+.hashoo-d-none { 
+    display: none !important; 
+}
+
+html body form div.hashoo-d-block,
+html body .hashoo-d-block,
+body .hashoo-d-block,
+.hashoo-d-block { 
+    display: block !important; 
+}
+
+html body form div.hashoo-d-inline,
+html body .hashoo-d-inline,
+body .hashoo-d-inline,
+.hashoo-d-inline { 
+    display: inline !important; 
+}
+
+html body form div.hashoo-d-inline-block,
+html body .hashoo-d-inline-block,
+body .hashoo-d-inline-block,
+.hashoo-d-inline-block { 
+    display: inline-block !important; 
+}
+
+html body form div.hashoo-d-flex,
+html body .hashoo-d-flex,
+body .hashoo-d-flex,
+.hashoo-d-flex { 
+    display: flex !important; 
+}
+
+html body form div.hashoo-flex-column,
+html body .hashoo-flex-column,
+body .hashoo-flex-column,
+.hashoo-flex-column { 
+    flex-direction: column !important; 
+}
+
+html body form div.hashoo-flex-row,
+html body .hashoo-flex-row,
+body .hashoo-flex-row,
+.hashoo-flex-row { 
+    flex-direction: row !important; 
+}
+
+html body form div.hashoo-justify-center,
+html body .hashoo-justify-center,
+body .hashoo-justify-center,
+.hashoo-justify-center { 
+    justify-content: center !important; 
+}
+
+html body form div.hashoo-align-center,
+html body .hashoo-align-center,
+body .hashoo-align-center,
+.hashoo-align-center { 
+    align-items: center !important; 
+}
+
+/* Text Colors */
+html body form span.hashoo-text-primary,
+html body .hashoo-text-primary,
+body .hashoo-text-primary,
+.hashoo-text-primary { 
+    color: #007bff !important; 
+}
+
+html body form span.hashoo-text-secondary,
+html body .hashoo-text-secondary,
+body .hashoo-text-secondary,
+.hashoo-text-secondary { 
+    color: #6c757d !important; 
+}
+
+html body form span.hashoo-text-success,
+html body .hashoo-text-success,
+body .hashoo-text-success,
+.hashoo-text-success { 
+    color: #28a745 !important; 
+}
+
+html body form span.hashoo-text-danger,
+html body .hashoo-text-danger,
+body .hashoo-text-danger,
+.hashoo-text-danger { 
+    color: #dc3545 !important; 
+}
+
+html body form span.hashoo-text-warning,
+html body .hashoo-text-warning,
+body .hashoo-text-warning,
+.hashoo-text-warning { 
+    color: #ffc107 !important; 
+}
+
+html body form span.hashoo-text-info,
+html body .hashoo-text-info,
+body .hashoo-text-info,
+.hashoo-text-info { 
+    color: #17a2b8 !important; 
+}
+
+html body form span.hashoo-text-dark,
+html body .hashoo-text-dark,
+body .hashoo-text-dark,
+.hashoo-text-dark { 
+    color: #212529 !important; 
+}
+
+html body form span.hashoo-text-muted,
+html body .hashoo-text-muted,
+body .hashoo-text-muted,
+.hashoo-text-muted { 
+    color: #6c757d !important; 
+}
+
+/* ==============================================
+   BOOTSTRAP GRID OVERRIDES - FORCE COMPATIBILITY
+   ============================================== */
+html body form div.row,
+html body .row,
+body .row,
+.row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+
+html body form div.col-12,
+html body .col-12,
+body .col-12,
+.col-12 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+html body form div.col-lg-8,
+html body .col-lg-8,
+body .col-lg-8,
+.col-lg-8 {
+    flex: 0 0 66.666667% !important;
+    max-width: 66.666667% !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+html body form div.col-xl-6,
+html body .col-xl-6,
+body .col-xl-6,
+.col-xl-6 {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+html body form div.mx-auto,
+html body .mx-auto,
+body .mx-auto,
+.mx-auto {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* ==============================================
+   RESPONSIVE DESIGN - MOBILE FIRST
+   ============================================== */
+@media (max-width: 768px) {
+    html body form div.hashoo-main-content,
+    html body .hashoo-main-content,
+    body .hashoo-main-content,
+    .hashoo-main-content {
+        margin-left: 0 !important;
+        padding-top: 60px !important;
+    }
+    
+    html body form div.hashoo-container,
+    html body .hashoo-container,
+    body .hashoo-container,
+    .hashoo-container {
+        padding: 0 20px !important;
+    }
+    
+    html body form div.hashoo-card-body,
+    html body .hashoo-card-body,
+    body .hashoo-card-body,
+    .hashoo-card-body {
+        padding: 20px !important;
+    }
+    
+    html body form input.hashoo-btn,
+    html body form button.hashoo-btn,
+    html body .hashoo-btn,
+    body .hashoo-btn,
+    .hashoo-btn {
+        width: 100% !important;
+        margin: 4px 0 !important;
+    }
+    
+    html body form input.hashoo-form-control,
+    html body form textarea.hashoo-form-control,
+    html body input.hashoo-form-control,
+    html body textarea.hashoo-form-control,
+    html body .hashoo-form-control,
+    body .hashoo-form-control,
+    .hashoo-form-control {
+        font-size: 16px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        padding: 10px 12px !important;
+    }
+    
+    html body form textarea.hashoo-form-control,
+    html body textarea.hashoo-form-control,
+    body textarea.hashoo-form-control,
+    textarea.hashoo-form-control {
+        height: auto !important;
+        min-height: 100px !important;
+    }
+    
+    html body form h4.hashoo-page-title,
+    html body .hashoo-page-title,
+    body .hashoo-page-title,
+    .hashoo-page-title {
+        font-size: 1.5rem !important;
+    }
+    
+    html body form div.col-lg-8,
+    html body .col-lg-8,
+    body .col-lg-8,
+    .col-lg-8 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+    
+    html body form div.col-xl-6,
+    html body .col-xl-6,
+    body .col-xl-6,
+    .col-xl-6 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+@media (min-width: 769px) {
+    html body form div.hashoo-main-content,
+    html body .hashoo-main-content,
+    body .hashoo-main-content,
+    .hashoo-main-content {
+        margin-left: 280px !important;
+    }
+}
+
+/* ==============================================
+   LEGACY STYLES SUPPRESSION - FORCE HIDE OLD ELEMENTS
+   ============================================== */
+.content-header {
+    display: none !important;
+}
+
+.tbl-content {
+    display: none !important;
+}
+
+table.tbl-content {
+    display: none !important;
+}
+
+/* ==============================================
+   FORCE VISIBILITY AND OVERRIDE CONFLICTS
+   ============================================== */
+.hashoo-main-content * {
+    visibility: visible !important;
+}
+
+/* Override any existing theme button styles */
+html body form input[type="submit"],
+html body form input[type="button"],
+html body form button {
+    font-family: inherit !important;
+}
+
+/* Force override of any existing form styles with IDs */
+html body form input[id*="txt"],
+html body form input[id*="btn"],
+html body form textarea[id*="txt"],
+html body form select[id*="ddl"] {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+/* ==============================================
+   END OF CENTRALIZED HASHOO FORMS CSS
+   ============================================== */
+
+/* ==============================================
+   PAGE HEADER - FORCE OVERRIDE
+   ============================================== */
+html body form div.hashoo-page-header,
+html body .hashoo-page-header,
+body .hashoo-page-header,
+.hashoo-page-header {
+    margin: 0 !important;
+    padding: 20px 0 !important;
+}
+
+html body form h1.hashoo-page-title,
+html body form h2.hashoo-page-title,
+html body form h3.hashoo-page-title,
+html body form h4.hashoo-page-title,
+html body .hashoo-page-title,
+body .hashoo-page-title,
+.hashoo-page-title {
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    color: #495057 !important;
+    margin-bottom: 0.5rem !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    line-height: 1.2 !important;
+}
+
+html body form p.hashoo-page-subtitle,
+html body form div.hashoo-page-subtitle,
+html body .hashoo-page-subtitle,
+body .hashoo-page-subtitle,
+.hashoo-page-subtitle {
+    color: #6c757d !important;
+    font-size: 16px !important;
+    margin-bottom: 0 !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+/* ==============================================
+   CARD COMPONENTS
+   ============================================== */
+.hashoo-card {
+    background: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
+    margin-bottom: 1.5rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.hashoo-card:hover {
+    box-shadow: 0 0.25rem 2rem 0 rgba(58, 59, 69, 0.2) !important;
+}
+
+.hashoo-card-body {
+    padding: 40px !important;
+    background: #ffffff !important;
+}
+
+.hashoo-card-compact {
+    padding: 25px !important;
+}
+
+/* ==============================================
+   FORM CONTROLS
+   ============================================== */
+.hashoo-form-control,
+.hashoo-textbox {
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 6px !important;
+    background-color: white !important;
+    width: 100% !important;
+    transition: all 0.3s ease !important;
+}
+
+.hashoo-form-control:focus,
+.hashoo-textbox:focus {
+    border-color: #007bff !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+    outline: none !important;
+}
+
+.hashoo-form-control.readonly,
+.hashoo-textbox.readonly {
+    background-color: #e9ecef !important;
+    cursor: not-allowed !important;
+}
+
+/* ==============================================
+   LABELS
+   ============================================== */
+.hashoo-form-label {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #212529 !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+.hashoo-form-label.required::after {
+    content: " *" !important;
+    color: #dc3545 !important;
+}
+
+/* ==============================================
+   BUTTONS
+   ============================================== */
+.hashoo-btn {
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 14px 32px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    border-radius: 28px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+    transition: all 0.3s ease !important;
+    margin: 0 8px !important;
+    min-width: 140px !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+}
+
+.hashoo-btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+    text-decoration: none !important;
+}
+
+.hashoo-btn-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+    color: white !important;
+    border-color: #007bff !important;
+}
+
+.hashoo-btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%) !important;
+    color: white !important;
+    border-color: #6c757d !important;
+}
+
+.hashoo-btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%) !important;
+    color: white !important;
+    border-color: #28a745 !important;
+}
+
+.hashoo-btn-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%) !important;
+    color: white !important;
+    border-color: #dc3545 !important;
+}
+
+.hashoo-btn-outline {
+    background: transparent !important;
+    border: 2px solid #007bff !important;
+    color: #007bff !important;
+}
+
+.hashoo-btn-outline:hover {
+    background: #007bff !important;
+    color: white !important;
+}
+
+/* Small buttons */
+.hashoo-btn-sm {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 8px 20px !important;
+    font-size: 14px !important;
+    min-width: 100px !important;
+    border-radius: 18px !important;
+}
+
+/* ==============================================
+   SWITCHES/TOGGLES
+   ============================================== */
+.hashoo-switch {
+    width: 50px !important;
+    height: 25px !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    border-radius: 25px !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+    border: 2px solid #dee2e6 !important;
+    background-color: #e9ecef !important;
+    position: relative !important;
+    margin: 0 12px 0 0 !important;
+    float: none !important;
+    vertical-align: middle !important;
+}
+
+.hashoo-switch::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 2px !important;
+    left: 2px !important;
+    width: 19px !important;
+    height: 19px !important;
+    background: white !important;
+    border-radius: 50% !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+}
+
+.hashoo-switch:checked::before {
+    transform: translateX(25px) !important;
+}
+
+.hashoo-switch.switch-primary:checked {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+}
+
+.hashoo-switch.switch-success:checked {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+}
+
+.hashoo-switch-label {
+    cursor: pointer !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    margin-left: 8px !important;
+    margin-bottom: 0 !important;
+    color: #212529 !important;
+}
+
+/* ==============================================
+   GRID/TABLE STYLING
+   ============================================== */
+.hashoo-table {
+    width: 100% !important;
+    margin-bottom: 1rem !important;
+    color: #212529 !important;
+    background-color: transparent !important;
+    border-collapse: collapse !important;
+}
+
+.hashoo-table th {
+    background-color: #495057 !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    padding: 12px 8px !important;
+    border: 1px solid #343a40 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+.hashoo-table td {
+    padding: 10px 8px !important;
+    border: 1px solid #dee2e6 !important;
+    vertical-align: middle !important;
+    background-color: #ffffff !important;
+    color: #212529 !important;
+}
+
+.hashoo-table tbody tr:nth-child(even) td {
+    background-color: #f8f9fa !important;
+}
+
+.hashoo-table tbody tr:hover td {
+    background-color: #e9ecef !important;
+}
+
+.hashoo-table-wrapper {
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    max-height: 400px !important;
+    overflow-y: auto !important;
+    border-radius: 8px !important;
+}
+
+/* ==============================================
+   BADGES/STATUS INDICATORS
+   ============================================== */
+.hashoo-badge {
+    display: inline-block !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    vertical-align: baseline !important;
+    border-radius: 12px !important;
+    text-transform: uppercase !important;
+}
+
+.hashoo-badge-success {
+    background-color: #28a745 !important;
+    color: #ffffff !important;
+}
+
+.hashoo-badge-danger {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+.hashoo-badge-warning {
+    background-color: #ffc107 !important;
+    color: #212529 !important;
+}
+
+.hashoo-badge-info {
+    background-color: #17a2b8 !important;
+    color: #ffffff !important;
+}
+
+.hashoo-badge-secondary {
+    background-color: #6c757d !important;
+    color: #ffffff !important;
+}
+
+/* ==============================================
+   ALERT/MESSAGE STYLING
+   ============================================== */
+.hashoo-alert {
+    padding: 15px 20px !important;
+    margin-bottom: 25px !important;
+    font-size: 16px !important;
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+}
+
+.hashoo-alert-success {
+    background-color: #d1ecf1 !important;
+    border-color: #b3d7ff !important;
+    color: #0c5460 !important;
+}
+
+.hashoo-alert-danger {
+    background-color: #f8d7da !important;
+    border-color: #f5c6cb !important;
+    color: #721c24 !important;
+}
+
+.hashoo-alert-warning {
+    background-color: #fff3cd !important;
+    border-color: #ffeaa7 !important;
+    color: #856404 !important;
+}
+
+.hashoo-alert-info {
+    background-color: #d1ecf1 !important;
+    border-color: #bee5eb !important;
+    color: #0c5460 !important;
+}
+
+/* ==============================================
+   VALIDATION STYLING
+   ============================================== */
+.hashoo-validation-error {
+    color: #dc3545 !important;
+    font-size: 14px !important;
+    margin-top: 4px !important;
+    display: block !important;
+}
+
+.hashoo-validation-summary {
+    background-color: #f8d7da !important;
+    border: 1px solid #f5c6cb !important;
+    color: #721c24 !important;
+    padding: 15px !important;
+    border-radius: 8px !important;
+    margin-bottom: 20px !important;
+}
+
+/* ==============================================
+   PAGINATION
+   ============================================== */
+.hashoo-pagination {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 20px !important;
+}
+
+.hashoo-pagination .hashoo-btn {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 8px 16px !important;
+    min-width: auto !important;
+    border-radius: 20px !important;
+    font-size: 14px !important;
+}
+
+.hashoo-pagination-info {
+    margin-left: 15px !important;
+    font-size: 14px !important;
+    color: #495057 !important;
+    font-weight: 500 !important;
+}
+
+/* ==============================================
+   RESPONSIVE DESIGN
+   ============================================== */
+@media (max-width: 768px) {
+    .hashoo-main-content {
+        margin-left: 0 !important;
+        padding-top: 60px !important;
+    }
+    
+    .hashoo-container {
+        padding: 0 20px !important;
+    }
+    
+    .hashoo-card-body {
+        padding: 20px !important;
+    }
+    
+    .hashoo-btn {
+        width: 100% !important;
+        margin: 4px 0 !important;
+    }
+    
+    .hashoo-form-control,
+    .hashoo-textbox {
+        font-size: 14px !important;
+    }
+    
+    .hashoo-page-title {
+        font-size: 1.5rem !important;
+    }
+}
+
+@media (min-width: 769px) {
+    .hashoo-main-content {
+        margin-left: 280px !important;
+    }
+}
+
+/* ==============================================
+   UTILITY CLASSES
+   ============================================== */
+.hashoo-text-center { text-align: center !important; }
+.hashoo-text-left { text-align: left !important; }
+.hashoo-text-right { text-align: right !important; }
+
+.hashoo-mb-1 { margin-bottom: 0.25rem !important; }
+.hashoo-mb-2 { margin-bottom: 0.5rem !important; }
+.hashoo-mb-3 { margin-bottom: 1rem !important; }
+.hashoo-mb-4 { margin-bottom: 1.5rem !important; }
+.hashoo-mb-5 { margin-bottom: 3rem !important; }
+
+.hashoo-mt-1 { margin-top: 0.25rem !important; }
+.hashoo-mt-2 { margin-top: 0.5rem !important; }
+.hashoo-mt-3 { margin-top: 1rem !important; }
+.hashoo-mt-4 { margin-top: 1.5rem !important; }
+.hashoo-mt-5 { margin-top: 3rem !important; }
+
+.hashoo-p-1 { padding: 0.25rem !important; }
+.hashoo-p-2 { padding: 0.5rem !important; }
+.hashoo-p-3 { padding: 1rem !important; }
+.hashoo-p-4 { padding: 1.5rem !important; }
+.hashoo-p-5 { padding: 3rem !important; }
+
+.hashoo-w-25 { width: 25% !important; }
+.hashoo-w-50 { width: 50% !important; }
+.hashoo-w-75 { width: 75% !important; }
+.hashoo-w-100 { width: 100% !important; }
+
+.hashoo-d-none { display: none !important; }
+.hashoo-d-block { display: block !important; }
+.hashoo-d-inline { display: inline !important; }
+.hashoo-d-inline-block { display: inline-block !important; }
+.hashoo-d-flex { display: flex !important; }
+
+.hashoo-flex-column { flex-direction: column !important; }
+.hashoo-flex-row { flex-direction: row !important; }
+.hashoo-justify-center { justify-content: center !important; }
+.hashoo-align-center { align-items: center !important; }
+
+.hashoo-text-primary { color: #007bff !important; }
+.hashoo-text-secondary { color: #6c757d !important; }
+.hashoo-text-success { color: #28a745 !important; }
+.hashoo-text-danger { color: #dc3545 !important; }
+.hashoo-text-warning { color: #ffc107 !important; }
+.hashoo-text-info { color: #17a2b8 !important; }
+.hashoo-text-dark { color: #212529 !important; }
+.hashoo-text-muted { color: #6c757d !important; }
+
+/* ==============================================
+   OVERRIDE LEGACY STYLES
+   ============================================== */
+/* Force override of existing table styles */
+body .hashoo-table th,
+body .hashoo-table td,
+html body .hashoo-table th,
+html body .hashoo-table td {
+    background-color: inherit !important;
+    color: inherit !important;
+}
+
+/* Force override of existing form styles */
+body .hashoo-form-control,
+body .hashoo-textbox,
+html body .hashoo-form-control,
+html body .hashoo-textbox {
+    height: 56px !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 6px !important;
+}
+
+/* Force override of existing button styles */
+body .hashoo-btn,
+html body .hashoo-btn {
+    height: 56px !important;
+    padding: 14px 32px !important;
+    font-size: 16px !important;
+    border-radius: 28px !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+}
+
+/* ==============================================
+   CRITICAL: FORCE REMOVE ALL TABLE BORDERS IN CARDS (EXCEPT GRIDVIEW)
+   ============================================== */
+.hashoo-card-body table:not(.hashoo-grid),
+.hashoo-card-body table:not(.hashoo-grid) tr,
+.hashoo-card-body table:not(.hashoo-grid) td,
+.hashoo-card-body table:not(.hashoo-grid) th,
+.hashoo-card-body table:not(.hashoo-grid) tbody,
+.hashoo-card-body table:not(.hashoo-grid) thead,
+div.hashoo-card-body table:not(.hashoo-grid),
+div.hashoo-card-body table:not(.hashoo-grid) tr,
+div.hashoo-card-body table:not(.hashoo-grid) td,
+div.hashoo-card-body table:not(.hashoo-grid) th,
+.hashoo-card table:not(.hashoo-grid),
+.hashoo-card table:not(.hashoo-grid) tr,
+.hashoo-card table:not(.hashoo-grid) td,
+.hashoo-card table:not(.hashoo-grid) th {
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+}
+
+/* Remove any possible border-spacing */
+.hashoo-card-body table,
+div.hashoo-card-body table,
+.hashoo-card table {
+    border-spacing: 0 !important;
+    border-collapse: collapse !important;
+}
+
+/* Also ensure .tdRight and .tdLeft classes have no borders */
+.tdRight,
+.tdLeft,
+.tdCenter,
+td.tdRight,
+td.tdLeft,
+td.tdCenter {
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Extra aggressive: Remove borders from all elements inside card-body */
+.hashoo-card-body *:not(input):not(select):not(textarea):not(button):not(.hashoo-btn) {
+    border-top-width: 0 !important;
+    border-bottom-width: 0 !important;
+    border-left-width: 0 !important;
+    border-right-width: 0 !important;
+}
+
+/* Ensure table cells inside cards have no visual separation */
+.hashoo-card table td,
+.hashoo-card table th,
+.hashoo-card-body table td,
+.hashoo-card-body table th {
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* ==============================================
+   GRIDVIEW MODERN STYLING
+   ============================================== */
+.hashoo-grid {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    background-color: white !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+}
+
+.hashoo-grid-header {
+    background: linear-gradient(135deg, #2C97B8 0%, #3BAEC7 100%) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    padding: 12px 8px !important;
+    border: none !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+}
+
+.hashoo-grid-header th {
+    background: linear-gradient(135deg, #2C97B8 0%, #3BAEC7 100%) !important;
+    color: white !important;
+    border-right: 1px solid rgba(255,255,255,0.2) !important;
+    padding: 12px 8px !important;
+}
+
+.hashoo-grid-header th:last-child {
+    border-right: none !important;
+}
+
+.hashoo-grid-row {
+    background-color: #ffffff !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.hashoo-grid-row:hover {
+    background-color: #f0f8ff !important;
+}
+
+.hashoo-grid-row td {
+    padding: 10px 8px !important;
+    border-bottom: 1px solid #e9ecef !important;
+    border-right: 1px solid #e9ecef !important;
+    font-size: 13px !important;
+    vertical-align: middle !important;
+}
+
+.hashoo-grid-row td:last-child {
+    border-right: none !important;
+}
+
+.hashoo-grid-alt-row {
+    background-color: #f8f9fa !important;
+}
+
+.hashoo-grid-alt-row:hover {
+    background-color: #f0f8ff !important;
+}
+
+.hashoo-grid-alt-row td {
+    padding: 10px 8px !important;
+    border-bottom: 1px solid #e9ecef !important;
+    border-right: 1px solid #e9ecef !important;
+    font-size: 13px !important;
+}
+
+.hashoo-grid-alt-row td:last-child {
+    border-right: none !important;
+}
+
+/* Empty data styling */
+.hashoo-grid td[align="center"][colspan] {
+    padding: 40px 20px !important;
+    color: #6c757d !important;
+    font-style: italic !important;
+    font-size: 14px !important;
+}
+
+/* Responsive table wrapper */
+.table-responsive {
+    border-radius: 4px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+}
+
+/* CRITICAL: Override border removal for GridView tables - GridView MUST have borders */
+.hashoo-grid,
+.hashoo-grid *,
+.hashoo-grid table,
+.hashoo-grid tbody,
+.hashoo-grid thead,
+.hashoo-grid tr,
+.hashoo-grid th,
+.hashoo-grid td,
+table.hashoo-grid,
+table.hashoo-grid *,
+table.hashoo-grid tbody,
+table.hashoo-grid thead,
+table.hashoo-grid tr,
+table.hashoo-grid th,
+table.hashoo-grid td {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+/* Force GridView header styles to override everything */
+.hashoo-grid thead,
+.hashoo-grid thead tr,
+.hashoo-grid thead th,
+table.hashoo-grid thead,
+table.hashoo-grid thead tr,
+table.hashoo-grid thead th,
+.hashoo-grid .hashoo-grid-header,
+.hashoo-grid .hashoo-grid-header th {
+    background: linear-gradient(135deg, #2C97B8 0%, #3BAEC7 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-width: 0 !important;
+}
+
+/* Force GridView row borders */
+.hashoo-grid tbody tr td,
+table.hashoo-grid tbody tr td,
+.hashoo-grid .hashoo-grid-row td,
+.hashoo-grid .hashoo-grid-alt-row td {
+    border-bottom: 1px solid #e9ecef !important;
+    border-right: 1px solid #e9ecef !important;
+    border-top: 0 !important;
+    border-left: 0 !important;
+}
+
+/* ==============================================
+   OVERRIDE BOOTSTRAP .thead-dark WITH MODERN TEAL GRADIENT
+   ============================================== */
+.table thead.thead-dark th,
+.table .thead-dark th,
+thead.thead-dark th,
+.thead-dark th,
+table thead.thead-dark th,
+table .thead-dark th {
+    background: linear-gradient(135deg, #2C97B8 0%, #3BAEC7 100%) !important;
+    background-color: #2C97B8 !important;
+    color: white !important;
+    border-color: rgba(255,255,255,0.2) !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    padding: 12px 8px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+}
+
+/* Override Bootstrap default table header borders */
+.table thead th,
+.table thead.thead-dark th {
+    border-bottom: none !important;
+    border-right: 1px solid rgba(255,255,255,0.2) !important;
+}
+
+.table thead th:last-child,
+.table thead.thead-dark th:last-child {
+    border-right: none !important;
+}
+
+/* ==============================================
+   BOOTSTRAP 5 TABLE BORDER OVERRIDES
+   Bootstrap 5 resolves --bs-table-border-color on the .table element and
+   applies borders via > :not(caption) > * (border-top) and
+   > :not(caption) > * > * (border-bottom-width).
+   CSS custom properties do NOT honour !important on child elements;
+   they must be redeclared on the element that owns them.
+   ============================================== */
+
+/* 1. Reset the Bootstrap 5 CSS variables at the table root */
+.hashoo-card-body .table,
+.hashoo-card-body table.table,
+html body form .hashoo-card-body .table,
+html body form .hashoo-card-body table.table {
+    --bs-table-border-color: transparent;
+    --bs-border-width: 0px;
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: transparent;
+    --bs-table-active-bg: transparent;
+    --bs-table-hover-bg: transparent;
+    --bs-table-color: inherit;
+    border: 0 !important;
+}
+
+/* 2. Bootstrap 5 applies border-top on tbody/thead rows */
+.hashoo-card-body .table > :not(caption) > * {
+    border-top: 0 !important;
+    border-top-width: 0 !important;
+    box-shadow: none !important;
+}
+
+/* 3. Bootstrap 5 applies border-bottom-width on td/th */
+.hashoo-card-body .table > :not(caption) > * > * {
+    border-bottom: 0 !important;
+    border-bottom-width: 0 !important;
+    border-top: 0 !important;
+    border-top-width: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    box-shadow: none !important;
+}
+
+/* 4. Catch-all for table-borderless variant */
+.hashoo-card-body .table-borderless > :not(caption) > * > *,
+.hashoo-card-body .table-borderless > :not(caption) > * {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* hashoo-card-header: hover + collapsed chevron arrow */
+.hashoo-card-header:hover {
+    background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%) !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15) !important;
+}
+
+.hashoo-card-header h2 {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+.hashoo-card-header::after {
+    content: '' !important;
+    position: absolute !important;
+    right: 25px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 7px solid transparent !important;
+    border-right: 7px solid transparent !important;
+    border-top: 10px solid #ffffff !important;
+    transition: transform 0.3s ease !important;
+}
+
+.hashoo-card-header.collapsed::after {
+    border-top: none !important;
+    border-left: 10px solid #ffffff !important;
+    border-top: 7px solid transparent !important;
+    border-bottom: 7px solid transparent !important;
+    transform: translateY(-50%) !important;
+}
+
+/* Hide Font Awesome chevron icons inside card headers (arrow handled by ::after) */
+.hashoo-card-header i.fa-chevron-down,
+.hashoo-card-header i.fa-chevron-right {
+    display: none !important;
+}
+
+/* Prevent horizontal scrollbar on main content and container */
+.hashoo-main-content,
+.hashoo-container,
+.hashoo-card-body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+}

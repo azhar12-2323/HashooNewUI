@@ -1415,7 +1415,7 @@
                                                             <ItemTemplate>
                                                                 <tr>
                                                                     <td>
-                                                                        <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequestBS.aspx?OperationMode=Edit&SentTo=" + Page.User.Identity.Name + "&AMRID=" + Eval("AMRID") %>' target="_blank" style="color:#3498db; font-weight:600;">
+                                                                        <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequest.aspx?OperationMode=Edit&SentTo=" + Page.User.Identity.Name + "&AMRID=" + Eval("AMRID") %>' target="_blank" style="color:#3498db; font-weight:600;">
                                                                             <%# Eval("TransactionID") %>
                                                                         </a>
                                                                     </td>
@@ -1461,7 +1461,7 @@
                                                             <ItemTemplate>
                                                                 <tr>
                                                                     <td>
-                                                                        <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequestBS.aspx?OperationMode=Edit&AMRTransactionID=" + Eval("TransactionID") %>' target="_blank" style="color:#3498db; font-weight:600;">
+                                                                        <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequest.aspx?OperationMode=Edit&AMRTransactionID=" + Eval("TransactionID") %>' target="_blank" style="color:#3498db; font-weight:600;">
                                                                             <%# Eval("TransactionID") %>
                                                                         </a>
                                                                     </td>
@@ -1504,7 +1504,7 @@
                                                             <ItemTemplate>
                                                                 <tr>
                                                                     <td>
-                                                                        <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequestBS.aspx?OperationMode=Edit&AMRTransactionID=" + Eval("TransactionID") %>' target="_blank" style="color:#3498db; font-weight:600;">
+                                                                        <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequest.aspx?OperationMode=Edit&AMRTransactionID=" + Eval("TransactionID") %>' target="_blank" style="color:#3498db; font-weight:600;">
                                                                             <%# Eval("TransactionID") %>
                                                                         </a>
                                                                     </td>
@@ -1671,15 +1671,15 @@
                                                     <tr>
                                                         <td><%# Eval("PRType") %></td>
                                                         <td>
-                                                            <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequestBS.aspx?OperationMode=Edit&SentTo=" + Page.User.Identity.Name + "&AMRID=" + Eval("AMRID") %>' target="_blank" style="color:#3498db;font-weight:600;">
+                                                            <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequest.aspx?OperationMode=Edit&SentTo=" + Page.User.Identity.Name + "&AMRID=" + Eval("AMRID") %>' target="_blank" style="color:#3498db;font-weight:600;">
                                                                 <%# Eval("TransactionID") %>
                                                             </a>
                                                         </td>
                                                         <td><%# Eval("PreparedBy") %></td>
                                                         <td><%# Eval("ReceivedOn") %></td>
                                                         <td style="white-space:nowrap;">
-                                                            <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequestBS.aspx?OperationMode=Edit&SentTo=" + Page.User.Identity.Name + "&AMRID=" + Eval("AMRID") + "&Action=Approve" %>' target="_blank" class="pa-btn pa-btn-approve"><i class="fas fa-check me-1"></i>Approve</a>
-                                                            <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequestBS.aspx?OperationMode=Edit&SentTo=" + Page.User.Identity.Name + "&AMRID=" + Eval("AMRID") + "&Action=Reject" %>'  target="_blank" class="pa-btn pa-btn-reject"><i class="fas fa-times me-1"></i>Reject</a>
+                                                            <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequest.aspx?OperationMode=Edit&SentTo=" + Page.User.Identity.Name + "&AMRID=" + Eval("AMRID") + "&Action=Approve" %>' target="_blank" class="pa-btn pa-btn-approve"><i class="fas fa-check me-1"></i>Approve</a>
+                                                            <a href='<%# "Procurement/Transaction/AdministrativeMaterialRequest.aspx?OperationMode=Edit&SentTo=" + Page.User.Identity.Name + "&AMRID=" + Eval("AMRID") + "&Action=Reject" %>'  target="_blank" class="pa-btn pa-btn-reject"><i class="fas fa-times me-1"></i>Reject</a>
                                                         </td>
                                                     </tr>
                                                 </ItemTemplate>

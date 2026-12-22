@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Data.EntityClient;
+using System.Data.Entity.Core.EntityClient;
 using System.Globalization;
-using System.Data.Objects;
+using System.Data.Entity.Core.Objects;
 using Modules.Common;
 
 namespace HRMS.Data.DLL
@@ -483,7 +483,7 @@ namespace HRMS.Data.DLL
         //    int result = 0;
         //    try
         //    {
-        //        dataContext.Entry(LeaveApplication).State = System.Data.EntityState.Modified;
+        //        dataContext.Entry(LeaveApplication).State = System.Data.Entity.EntityState.Modified;
         //        result = dataContext.SaveChanges();
         //    }
         //    catch (System.Data.Entity.Validation.DbEntityValidationException dex)
@@ -544,7 +544,7 @@ namespace HRMS.Data.DLL
         //    int result = 0;
         //    try
         //    {
-        //        dataContext.Entry(LeaveApplicationDetail).State = System.Data.EntityState.Modified;
+        //        dataContext.Entry(LeaveApplicationDetail).State = System.Data.Entity.EntityState.Modified;
         //        result = dataContext.SaveChanges();
         //    }
         //    catch (System.Data.Entity.Validation.DbEntityValidationException dex)

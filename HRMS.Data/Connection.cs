@@ -1,5 +1,5 @@
-﻿using System;
-using System.Data.EntityClient;
+using System;
+using System.Data.Entity.Core.EntityClient;
 
 namespace HRMS.Data
 {

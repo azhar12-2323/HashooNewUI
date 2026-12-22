@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -150,7 +150,7 @@ namespace HRMS.Data.DLL
             int result = 0;
             try
             {
-                dbContext.Entry(HolidayDetailRecord).State = System.Data.EntityState.Modified;
+                dbContext.Entry(HolidayDetailRecord).State = System.Data.Entity.EntityState.Modified;
                 result = dbContext.SaveChanges();
             }
             catch (System.Data.Entity.Validation.DbEntityValidationException dex)

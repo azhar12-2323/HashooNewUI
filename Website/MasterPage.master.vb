@@ -1,13 +1,14 @@
-﻿Imports System.Xml
+Imports System.Xml
 Imports System.Drawing
 Imports System.Data
 Imports System.Text
 Imports System.Collections.Generic
+Imports System.Configuration
 Imports Modules.Common
 Imports Security.SecurityBOL
 Imports SecurityCS.BAL
 Imports System.Globalization
-Imports System.Text
+Imports System.Web.Security
 
 
 Partial Class MasterHome
@@ -26,6 +27,10 @@ Partial Class MasterHome
 
     Protected Overrides Sub OnInit(e As EventArgs)
         MyBase.OnInit(e)
+        ' Content Page_Load runs before Master Page_Load. Pages such as
+        ' ItemGroupMappingWIthCOA Convert.ToInt32(SelectedCompanyID) there,
+        ' so company/session context must be restored during Init.
+        EnsureSessionContext()
         ' Set the SiteMapProvider for our menu
         If MainMenuDataSource IsNot Nothing Then
             MainMenuDataSource.SiteMapProvider = "WebsitemapProvider"
@@ -37,7 +42,6 @@ Partial Class MasterHome
     End Sub
 #End Region
     Private _currentPath As String = ""
-#End Region
 
 #Region "Sidebar Menu"
     ' Builds the sidebar HTML just before the page is rendered
@@ -52,6 +56,24 @@ Partial Class MasterHome
 
         Dim provider As SiteMapProvider = SiteMap.Providers("WebsitemapProvider")
         If provider Is Nothing OrElse provider.RootNode Is Nothing Then Return ""
+
+        EnsureSessionContext()
+        EnsureUserRights()
+        _currentPath = Request.Url.AbsolutePath
+
+        Dim sb As New StringBuilder()
+        sb.AppendLine("<div class=""p2p-sidebar"">")
+        sb.AppendLine("<ul class=""p2p-menu"">")
+
+        For Each node As SiteMapNode In GetVisibleChildren(provider.RootNode)
+            Dim hasActive As Boolean = False
+            sb.Append(BuildNodeHtml(node, 0, hasActive))
+        Next
+
+        sb.AppendLine("</ul>")
+        sb.AppendLine("</div>")
+        Return sb.ToString()
+    End Function
 
 #Region "Menu Helper Functions"
     Protected Function HasChildren(ByVal dataItem As Object) As Boolean
@@ -204,22 +226,6 @@ Partial Class MasterHome
             Case Else
                 Return "fa fa-angle-right"
         End Select
-        EnsureUserRights()
-        _currentPath = Request.Url.AbsolutePath
-
-        Dim sb As New StringBuilder()
-        sb.AppendLine("<div class=""p2p-sidebar"">")
-        sb.AppendLine("<ul class=""p2p-menu"">")
-
-        ' Same as ShowStartingNode="false": start from the children of the root node
-        For Each node As SiteMapNode In GetVisibleChildren(provider.RootNode)
-            Dim hasActive As Boolean = False
-            sb.Append(BuildNodeHtml(node, 0, hasActive))
-        Next
-
-        sb.AppendLine("</ul>")
-        sb.AppendLine("</div>")
-        Return sb.ToString()
     End Function
 
     ' level 0 = top categories (Dashboard, Transaction, Report, Settings)
@@ -273,6 +279,15 @@ Partial Class MasterHome
                 html.AppendLine("</ul>")
             End If
             html.AppendLine("</li>")
+
+        ElseIf String.Equals(title, "Catalogue", StringComparison.OrdinalIgnoreCase) Then
+            ' Opens catalogue popup via MasterPage.master script (href="#")
+            html.AppendLine("<li class=""" & topClass & """>")
+            html.AppendLine("<a href=""#"" class=""p2p-catalogue"" onclick=""return ShowConfirmPopup();"">")
+            html.AppendLine("<i class=""" & icon & " p2p-ico""></i>")
+            html.AppendLine("<span>" & safeTitle & "</span>")
+            html.AppendLine("</a>")
+            html.AppendLine("</li>")
         End If
 
         Return html.ToString()
@@ -314,6 +329,8 @@ Partial Class MasterHome
     ' A node is shown if the user has rights to it AND (it has a page, or at least one visible child)
     Private Function IsNodeVisible(node As SiteMapNode) As Boolean
         If Not IsNodeAllowed(node) Then Return False
+        ' Top-level Catalogue opens the popup (no sitemap URL/children)
+        If String.Equals(GetPlainTitle(node.Title), "Catalogue", StringComparison.OrdinalIgnoreCase) Then Return True
         If node.HasChildNodes Then
             For Each child As SiteMapNode In node.ChildNodes
                 If IsNodeVisible(child) Then Return True
@@ -324,7 +341,10 @@ Partial Class MasterHome
 
     ' Same rights check the old LoggedInMenu_MenuItemDataBound used
     Private Function IsNodeAllowed(node As SiteMapNode) As Boolean
+        ' Sitemap uses FormID / formID / formid — try common casings
         Dim formid As String = node("formid")
+        If String.IsNullOrWhiteSpace(formid) Then formid = node("FormID")
+        If String.IsNullOrWhiteSpace(formid) Then formid = node("formID")
         If String.IsNullOrWhiteSpace(formid) Then Return True
 
         Dim userType As String = Convert.ToString(Session("UserType"))
@@ -336,13 +356,56 @@ Partial Class MasterHome
         Return True
     End Function
 
+    ' Report BAL/DAL uses Connections.Procurement = UserProfileInfo.GetProfile.ConnectionString.
+    ' After MasterPage UI work, company/connection context can be missing even though
+    ' the old .cs report logic is unchanged — restore it here before content Page_Load.
+    Private Sub EnsureSessionContext()
+        If Not Context.User.Identity.IsAuthenticated Then Return
+
+        Try
+            Dim companyId As Integer = 0
+            Integer.TryParse(Convert.ToString(AppUtility.SelectedCompanyID), companyId)
+
+            If companyId <= 0 Then
+                Try
+                    companyId = UserProfileInfo.GetProfile.CompanyID
+                Catch
+                End Try
+            End If
+
+            If companyId <= 0 Then
+                Dim membershipCs As String = ConfigurationManager.ConnectionStrings("MembershipConnectionString").ConnectionString
+                Dim cubo As New CompanyUserBusinessObject(membershipCs)
+                Dim rstCo As Result = cubo.GetUserCompaniesData(Context.User.Identity.Name)
+                If rstCo IsNot Nothing AndAlso rstCo.IsSuccessful AndAlso rstCo.ResultSet IsNot Nothing _
+                    AndAlso rstCo.ResultSet.Tables.Count > 0 AndAlso rstCo.ResultSet.Tables(0).Rows.Count > 0 Then
+                    Integer.TryParse(rstCo.ResultSet.Tables(0).Rows(0)(0).ToString(), companyId)
+                End If
+            End If
+
+            If companyId > 0 Then
+                AppUtility.SelectedCompanyID = companyId.ToString()
+                UserProfileInfo.GetProfile.CompanyID = companyId
+                ' Always rebind DB connection for this request (KPI/Register startup SPs need it)
+                UserProfileInfo.GetProfile.SetConnectionStringByCompanyID(companyId)
+            End If
+
+            Dim unusedEmp As String = AppUtility.GetEmployeeID
+        Catch
+            ' Never break page render for session restore
+        End Try
+    End Sub
+
     Private Sub EnsureUserRights()
-        If Session("UserType") IsNot Nothing Then Return
+        ' Menu filtering needs SecurityUserRights. UserType alone is not enough —
+        ' if rights were never loaded (or were dropped), reload both.
+        If Session("SecurityUserRights") IsNot Nothing AndAlso Session("UserType") IsNot Nothing Then Return
 
         Dim userBO As New LoginBusinessObject()
         Dim rst As Result = userBO.GetUserRightsNew(Context.User.Identity.Name)
         If rst.IsSuccessful Then
             If rst.ResultSet.Tables(0).Rows.Count > 0 Then
+                Session("SecurityUserRights") = rst.ResultSet.Tables(0)
                 Session("UserRights") = rst.ResultSet.Tables(0)
                 Session("UserType") = rst.ResultSet.Tables(1).Rows(0)("UserType")
             End If
@@ -456,181 +519,7 @@ Partial Class MasterHome
         Return String.Equals(p, _currentPath, StringComparison.OrdinalIgnoreCase)
     End Function
 
-    Protected Function GetMenuIcon(ByVal title As String) As String
-        ' Icon mapping for Font Awesome 4.x
-        If title Is Nothing Then Return "fa fa-circle-o"
-        Select Case title.ToLower().Trim()
-            Case "dashboard"
-                Return "fa fa-tachometer"
-            Case "catalogue"
-                Return "fa fa-book"
-            Case "transaction"
-                Return "fa fa-exchange"
-            Case "report"
-                Return "fa fa-bar-chart"
-            Case "settings"
-                Return "fa fa-cog"
-            Case "purchase request"
-                Return "fa fa-shopping-cart"
-            Case "purchase order"
-                Return "fa fa-file-text"
-            Case "master catalogue"
-                Return "fa fa-book"
-            Case "supplier management", "supplier"
-                Return "fa fa-building"
-            Case "invoice management", "invoicing"
-                Return "fa fa-file-text-o"
-            Case "inventory management", "inventory"
-                Return "fa fa-cubes"
-            Case "gate pass"
-                Return "fa fa-unlock-alt"
-            Case "article request"
-                Return "fa fa-clipboard"
-            Case "catalogue report"
-                Return "fa fa-file-text-o"
-            Case "transaction reports"
-                Return "fa fa-line-chart"
-            Case "inventory report"
-                Return "fa fa-cubes"
-            Case "financial reports"
-                Return "fa fa-usd"
-            Case "reports"
-                Return "fa fa-bar-chart"
-            Case Else
-                Return "fa fa-circle-o" ' Default icon
-        End Select
-    End Function
-
-    Protected Function GetCleanTitle(ByVal title As String) As String
-        ' Remove HTML tags from title (like the FA icon spans)
-        If String.IsNullOrEmpty(title) Then Return ""
-
-        ' If this is an icon group (contains FA icon HTML), return a generic name based on position
-        If title.Contains("fa-clone") Then
-            Return "Purchase Management"
-        ElseIf title.Contains("fa-file-text-o") Then
-            Return "Order Management"
-        ElseIf title.Contains("fa-list-alt") Then
-            Return "Catalogue Management"
-        ElseIf title.Contains("fa-") Then
-            Return "Operations"
-        End If
-
-        Return title
-    End Function
-
-    Protected Function GetSubMenuIcon(level As Integer, title As String) As String
-        ' First check if we can get a specific icon for this menu item
-        Dim specificIcon As String = GetSpecificMenuIcon(title)
-        If Not String.IsNullOrEmpty(specificIcon) Then
-            Return specificIcon
-        End If
-
-        ' Fallback to level-based icons (Font Awesome 4.x)
-        Select Case level
-            Case 1
-                Return "fa fa-folder"
-            Case 2
-                Return "fa fa-circle-o"
-            Case 3
-                Return "fa fa-circle"
-            Case Else
-                Return "fa fa-angle-right"
-        End Select
-    End Function
-
-    Protected Function GetSpecificMenuIcon(title As String) As String
-        If String.IsNullOrEmpty(title) Then Return ""
-
-        Dim lowerTitle As String = title.ToLower().Trim()
-
-        ' Transaction submenu icons (Font Awesome 4.x)
-        If lowerTitle.Contains("purchase request") Then
-            Return "fa fa-shopping-cart"
-        ElseIf lowerTitle.Contains("purchase order") Then
-            Return "fa fa-file-text"
-        ElseIf lowerTitle.Contains("master catalogue") Or lowerTitle.Contains("master catalog") Then
-            Return "fa fa-book"
-        ElseIf lowerTitle.Contains("supplier management") Or (lowerTitle.Contains("supplier") And Not lowerTitle.Contains("report")) Then
-            Return "fa fa-building"
-        ElseIf lowerTitle.Contains("invoice management") Or (lowerTitle.Contains("invoice") And Not lowerTitle.Contains("report")) Then
-            Return "fa fa-file-text-o"
-        ElseIf lowerTitle.Contains("inventory management") Or (lowerTitle.Contains("inventory") And Not lowerTitle.Contains("report")) Then
-            Return "fa fa-cubes"
-        ElseIf lowerTitle.Contains("gate pass") Then
-            Return "fa fa-unlock-alt"
-        ElseIf lowerTitle.Contains("article request") Then
-            Return "fa fa-clipboard"
-
-            ' Report submenu icons (Font Awesome 4.x)
-        ElseIf lowerTitle.Contains("catalogue report") Or lowerTitle.Contains("catalog report") Then
-            Return "fa fa-file-text-o"
-        ElseIf lowerTitle.Contains("transaction report") Then
-            Return "fa fa-line-chart"
-        ElseIf lowerTitle.Contains("inventory report") Then
-            Return "fa fa-cubes"
-        ElseIf lowerTitle.Contains("financial report") Then
-            Return "fa fa-usd"
-
-            ' Setup category icons (Font Awesome 4.x)
-        ElseIf lowerTitle.Contains("password") Then
-            Return "fa fa-key"
-        ElseIf lowerTitle.Contains("currency") Then
-            Return "fa fa-usd"
-        ElseIf lowerTitle.Contains("credit") Then
-            Return "fa fa-credit-card"
-        ElseIf lowerTitle.Contains("department") Then
-            Return "fa fa-building"
-        ElseIf lowerTitle.Contains("employee") Then
-            Return "fa fa-users"
-        ElseIf lowerTitle.Contains("expense") Or lowerTitle.Contains("budget") Then
-            Return "fa fa-calculator"
-        ElseIf lowerTitle.Contains("company") Or lowerTitle.Contains("hashoo") Then
-            Return "fa fa-industry"
-        ElseIf lowerTitle.Contains("property") Or lowerTitle.Contains("branch") Then
-            Return "fa fa-map-marker"
-        ElseIf lowerTitle.Contains("store") Then
-            Return "fa fa-home"
-        ElseIf lowerTitle.Contains("measurement") Or lowerTitle.Contains("units") Then
-            Return "fa fa-balance-scale"
-        ElseIf lowerTitle.Contains("financial") Or lowerTitle.Contains("balance") Then
-            Return "fa fa-line-chart"
-        ElseIf lowerTitle.Contains("designation") Then
-            Return "fa fa-user"
-        ElseIf lowerTitle.Contains("transaction") And Not lowerTitle.Contains("report") Then
-            Return "fa fa-exchange"
-        ElseIf lowerTitle.Contains("category") Then
-            Return "fa fa-tags"
-        ElseIf lowerTitle.Contains("item") Or lowerTitle.Contains("article") Then
-            Return "fa fa-cube"
-        ElseIf lowerTitle.Contains("catalogue") Or lowerTitle.Contains("catalog") Then
-            Return "fa fa-book"
-        ElseIf lowerTitle.Contains("stock") Or lowerTitle.Contains("level") Then
-            Return "fa fa-cubes"
-        ElseIf lowerTitle.Contains("workflow") Then
-            Return "fa fa-sitemap"
-        ElseIf lowerTitle.Contains("routing") Then
-            Return "fa fa-road"
-        ElseIf lowerTitle.Contains("role") Then
-            Return "fa fa-user-secret"
-        ElseIf lowerTitle.Contains("rights") Then
-            Return "fa fa-lock"
-        ElseIf lowerTitle.Contains("assignment") Then
-            Return "fa fa-check"
-        ElseIf lowerTitle.Contains("user") Or lowerTitle.Contains("management") Then
-            Return "fa fa-users"
-        ElseIf lowerTitle.Contains("gate") Or lowerTitle.Contains("pass") Then
-            Return "fa fa-unlock-alt"
-        ElseIf lowerTitle.Contains("integration") Then
-            Return "fa fa-link"
-        ElseIf lowerTitle.Contains("mapping") Then
-            Return "fa fa-sitemap"
-        ElseIf lowerTitle.Contains("general") Or lowerTitle.Contains("terms") Then
-            Return "fa fa-cog"
-        Else
-            Return ""
-        End If
-    End Function
+#End Region
 #End Region
 
 #Region "Procedure"
@@ -639,14 +528,16 @@ Partial Class MasterHome
     End Function
 
     Private Sub loadStatupdata()
+        If CVBO Is Nothing Then CVBO = New CatalogViewBO()
         Dim rst As New Result()
         rst = CVBO.CatalogViewStartUpData()
-
-        'ddlList.DataSource = rst.ResultSet.Tables(0)
-        'ddlList.DataTextField = "Category_Name"
-        'ddlList.DataValueField = "Category_ID"
-        'ddlList.DataBind()
-        'ddlList.Items.Insert(0, New ListItem("---Select---", "0"))
+        If rst IsNot Nothing AndAlso rst.IsSuccessful AndAlso rst.ResultSet IsNot Nothing AndAlso rst.ResultSet.Tables.Count > 0 Then
+            ddlList.DataSource = rst.ResultSet.Tables(0)
+            ddlList.DataTextField = "Category_Name"
+            ddlList.DataValueField = "Category_ID"
+            ddlList.DataBind()
+            ddlList.Items.Insert(0, New ListItem("---Select---", "0"))
+        End If
     End Sub
 #End Region
 
@@ -764,6 +655,21 @@ Partial Class MasterHome
     End Sub
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        ' Must run before content Page_Load (reports Convert.ToInt32 CompanyID/EmployeeID)
+        EnsureSessionContext()
+        EnsureUserRights()
+
+        If Not IsPostBack AndAlso Context.User.Identity.IsAuthenticated Then
+            Try
+                CVBO = New CatalogViewBO()
+                loadStatupdata()
+            Catch
+                ' Catalogue dropdown is optional — never break page load
+            End Try
+        ElseIf Context.User.Identity.IsAuthenticated Then
+            If CVBO Is Nothing Then CVBO = New CatalogViewBO()
+        End If
+
         'Try
         '    If AppUtility.SelectedCompanyID = 1 Then
         '        HyperLink1.Visible = True
@@ -962,10 +868,18 @@ Partial Class MasterHome
     End Sub
 
     Protected Sub FillCatalogView()
-        'Dim value As Integer = ddlList.SelectedValue.Trim()
-        'Dim employee_id As Integer = AppUtility.GetEmployeeID
-        'rptddllist.DataSource = CVBO.CatalogViewGETITEMS(value, employee_id).ResultSet.Tables(0)
-        'rptddllist.DataBind()
+        If CVBO Is Nothing Then CVBO = New CatalogViewBO()
+        Dim value As Integer = 0
+        Integer.TryParse(ddlList.SelectedValue, value)
+        Dim employee_id As Integer = AppUtility.GetEmployeeID
+        Dim rst = CVBO.CatalogViewGETITEMS(value, employee_id)
+        If rst IsNot Nothing AndAlso rst.IsSuccessful AndAlso rst.ResultSet IsNot Nothing AndAlso rst.ResultSet.Tables.Count > 0 Then
+            rptddllist.DataSource = rst.ResultSet.Tables(0)
+            rptddllist.DataBind()
+        Else
+            rptddllist.DataSource = Nothing
+            rptddllist.DataBind()
+        End If
     End Sub
 
     Protected Sub ddlCompany_SelectedIndexChanged(sender As Object, e As System.EventArgs)

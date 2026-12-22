@@ -1745,6 +1745,26 @@ table.tbl-content {
     visibility: visible !important;
 }
 
+/* AjaxControlToolkit calendar: do not force month/year overlays visible
+   (that covered the day grid and made the popup look blank/white). */
+.hashoo-main-content .MyCalendar .ajax__calendar_months[style*="visibility: hidden"],
+.hashoo-main-content .MyCalendar .ajax__calendar_months[style*="visibility:hidden"],
+.hashoo-main-content .MyCalendar .ajax__calendar_years[style*="visibility: hidden"],
+.hashoo-main-content .MyCalendar .ajax__calendar_years[style*="visibility:hidden"],
+.hashoo-main-content .ajax__calendar_months[style*="visibility: hidden"],
+.hashoo-main-content .ajax__calendar_months[style*="visibility:hidden"],
+.hashoo-main-content .ajax__calendar_years[style*="visibility: hidden"],
+.hashoo-main-content .ajax__calendar_years[style*="visibility:hidden"] {
+    visibility: hidden !important;
+}
+
+.hashoo-main-content .MyCalendar .ajax__calendar_days,
+.hashoo-main-content .MyCalendar .ajax__calendar_day,
+.hashoo-main-content .MyCalendar .ajax__calendar_title,
+.hashoo-main-content .MyCalendar .ajax__calendar_dayname {
+    visibility: visible !important;
+}
+
 /* Override any existing theme button styles */
 html body form input[type="submit"],
 html body form input[type="button"],

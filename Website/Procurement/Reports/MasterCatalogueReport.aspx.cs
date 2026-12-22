@@ -35,7 +35,19 @@ public partial class MasterCatalogueReport : System.Web.UI.Page
     }
     private void LoadStartUpData()
     {
-        Result rst = BPO_BAL.GetStartUpReportData(Convert.ToInt32(AppUtility.GetEmployeeID));
+        int employeeId;
+        if (!int.TryParse(Convert.ToString(AppUtility.GetEmployeeID), out employeeId))
+        {
+            LblError.Text = "Unable to resolve employee. Please re-login.";
+            return;
+        }
+
+        Result rst = BPO_BAL.GetStartUpReportData(employeeId);
+        if (rst == null || rst.ResultSet == null || rst.ResultSet.Tables.Count < 8)
+        {
+            LblError.Text = "Unable to load report startup data. Please re-login.";
+            return;
+        }
 
         HttpContext.Current.Session["Employees"] = rst.ResultSet.Tables[0];
         HttpContext.Current.Session["Items"] = rst.ResultSet.Tables[3];
@@ -48,8 +60,11 @@ public partial class MasterCatalogueReport : System.Web.UI.Page
         ddlProperty.DataBind();
         ddlProperty.Items.Insert(0, new ListItem("All", "-1"));
 
-        int Property_ID = Convert.ToInt16(rst.ResultSet.Tables[6].Rows[0][0]);
-        ddlProperty.SelectedValue = Property_ID.ToString();
+        if (rst.ResultSet.Tables[6].Rows.Count > 0)
+        {
+            int Property_ID = Convert.ToInt16(rst.ResultSet.Tables[6].Rows[0][0]);
+            ddlProperty.SelectedValue = Property_ID.ToString();
+        }
 
         ddlPendingAction.DataSource = rst.ResultSet.Tables[2];
         ddlPendingAction.DataValueField = "Reason_ID";
@@ -63,7 +78,21 @@ public partial class MasterCatalogueReport : System.Web.UI.Page
         ddlSupplier.DataBind();
         ddlSupplier.Items.Insert(0, new ListItem("All", "-1"));
 
-        Result rstBranchList = BPO_BAL.GetddlBranches(Convert.ToInt32(AppUtility.SelectedCompanyID), Convert.ToInt32(AppUtility.GetEmployeeID), Session["UserType"].ToString());
+        int companyId;
+        if (!int.TryParse(Convert.ToString(AppUtility.SelectedCompanyID), out companyId))
+        {
+            LblError.Text = "Company is not selected. Please re-login or select a company.";
+            return;
+        }
+        if (Session["UserType"] == null || string.IsNullOrWhiteSpace(Convert.ToString(Session["UserType"])))
+        {
+            LblError.Text = "User type missing. Please re-login.";
+            return;
+        }
+
+        Result rstBranchList = BPO_BAL.GetddlBranches(companyId, employeeId, Session["UserType"].ToString());
+        if (rstBranchList == null || rstBranchList.ResultSet == null || rstBranchList.ResultSet.Tables.Count == 0)
+            return;
 
         cblBranch.DataSource = rstBranchList.ResultSet.Tables[0];
         cblBranch.DataValueField = "Branch_ID";
@@ -427,7 +456,14 @@ public partial class MasterCatalogueReport : System.Web.UI.Page
             ViewState["startRowIndex"] = 0;
             ViewState["currentPageNumber"] = 0;
 
-            LoadStartUpData();
+            try
+            {
+                LoadStartUpData();
+            }
+            catch (Exception ex)
+            {
+                LblError.Text = ex.Message;
+            }
         }
     }
     protected void btnSearch_Click(object sender, EventArgs e)

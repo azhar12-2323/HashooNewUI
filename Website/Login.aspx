@@ -33,7 +33,7 @@
         /* Left Side - Welcome Section with Background Image */
         .left-welcome-section {
             flex: 1;
-            background: url('./App_Themes/Main/SliderImages/mager4.jpg') center/cover;
+            background: url('./App_Themes/Main/SliderImages/PC_Hotel.jpg') center/cover;
             position: relative;
             display: flex;
             align-items: center;
@@ -267,7 +267,7 @@
             <!-- Left Welcome Section -->
             <div class="left-welcome-section">
                 <div class="welcome-content">
-                    <h1><span class="welcome-text">Welcome to</span> <span class="highlight">HHL P2P</span></h1>
+                    <h1><span class="welcome-text">Welcome to</span> <span class="highlight">PSL P2P</span></h1>
                     <ul>
                         <li>Contribute positively to the communities we operate in.</li>
                         <li>Customer First & Honesty of Purpose.</li>

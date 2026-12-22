@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Data.EntityClient;
+using System.Data.Entity.Core.EntityClient;
 using Modules.Common;
 using System.Globalization;
 
@@ -25,7 +25,7 @@ namespace HRMS.Data.DLL
         public int UpdatePersonalSkillRating(HR_Setup_Personal_Skill_Rating_Master PersonalSkill)
         {
             int result;
-            dbContext.Entry(PersonalSkill).State = System.Data.EntityState.Modified;
+            dbContext.Entry(PersonalSkill).State = System.Data.Entity.EntityState.Modified;
             return result = dbContext.SaveChanges();
         }
         public HR_Setup_Personal_Skill_Rating_Master GetPersoanlSkillRatingById(long PersonalSkillId)

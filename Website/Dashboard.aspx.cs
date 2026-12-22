@@ -154,6 +154,26 @@ public partial class Dashboard : System.Web.UI.Page
                 ? "~/Inventory/Transactions/GatePassList.aspx?Status=NextLevelAction"
                 : "~/Inventory/Transactions/GatePassList.aspx";
         }
+        if (txnName.Contains("receipt note") || txnName == "RN")
+        {
+            return actionType == "nextlevel"
+                ? "~/Inventory/Transactions/ReceiptList.aspx?Status=NextLevelAction"
+                : "~/Inventory/Transactions/ReceiptList.aspx";
+        }
+        if (txnName.Contains("Issue Request") || txnName == "IR")
+        {
+            return actionType == "nextlevel"
+                ? "~/Inventory/Transactions/mrrList.aspx?Status=NextLevelAction"
+                : "~/Inventory/Transactions/mrrList.aspx";
+        }
+        if (txnName.Contains("Issue Note") || txnName == "IN")
+        {
+            return actionType == "nextlevel"
+                ? "~/Inventory/Transactions/IssueList.aspx?Status=NextLevelAction"
+                : "~/Inventory/Transactions/IssueList.aspx";
+        }
+
+
         return "#";
     }
 

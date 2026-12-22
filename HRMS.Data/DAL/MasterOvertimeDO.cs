@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Data.EntityClient;
+using System.Data.Entity.Core.EntityClient;
 using Modules.Common;
 using System.Globalization;
 
@@ -51,7 +51,7 @@ namespace HRMS.Data.DLL
              int result = 0;
              try
              {
-                 dbContext.Entry(overtimeRecord).State = System.Data.EntityState.Modified;
+                 dbContext.Entry(overtimeRecord).State = System.Data.Entity.EntityState.Modified;
                  result = dbContext.SaveChanges();
              }
              catch (System.Data.Entity.Validation.DbEntityValidationException dex)

@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Data.EntityClient;
-using System.Data.Objects;
+using System.Data.Entity.Core.EntityClient;
+using System.Data.Entity.Core.Objects;
 using System.Globalization;
 using Modules.Common;
 
@@ -54,7 +54,7 @@ namespace HRMS.Data.DLL
             int result = 0;
             try
             {
-                dataContext.Entry(PersonnelRecruitment).State = System.Data.EntityState.Modified;
+                dataContext.Entry(PersonnelRecruitment).State = System.Data.Entity.EntityState.Modified;
                 result = dataContext.SaveChanges();
             }
             catch (System.Data.Entity.Validation.DbEntityValidationException dex)
@@ -351,7 +351,7 @@ namespace HRMS.Data.DLL
             int result = 0;
             try
             {
-                dataContext.Entry(PersonnelRecruitmentDetail).State = System.Data.EntityState.Modified;
+                dataContext.Entry(PersonnelRecruitmentDetail).State = System.Data.Entity.EntityState.Modified;
                 result = dataContext.SaveChanges();
             }
             catch (System.Data.Entity.Validation.DbEntityValidationException dex)
@@ -449,7 +449,7 @@ namespace HRMS.Data.DLL
             int result = 0;
             try
             {
-                dataContext.Entry(functionalGoal).State = System.Data.EntityState.Modified;
+                dataContext.Entry(functionalGoal).State = System.Data.Entity.EntityState.Modified;
                 result = dataContext.SaveChanges();
             }
             catch (System.Data.Entity.Validation.DbEntityValidationException dex)

@@ -1,5 +1,6 @@
 ﻿.MyCalendar {
-    z-index: 9999 !important;
+    z-index: 200000 !important;
+    position: absolute !important;
 }
 
 .MyCalendar .ajax__calendar_container
@@ -14,6 +15,8 @@
     -moz-box-shadow: 0 0 010px#999;
     -webkit-box-shadow: 0 0 010px#999;
     box-shadow: 0 0 010px#999;
+    position: relative;
+    z-index: 200001 !important;
 }
 
 .MyCalendar .ajax__calendar_header
@@ -142,6 +145,33 @@
     cursor: pointer;
     font-weight: bold;
     text-align: center;
+    color: #FFF !important;
+    display: block !important;
+    visibility: visible !important;
+    line-height: 25px;
+    overflow: hidden;
+}
+
+.MyCalendar .ajax__calendar_day,
+.MyCalendar .ajax__calendar_month,
+.MyCalendar .ajax__calendar_year
+{
+    color: #53539E !important;
+    visibility: visible !important;
+}
+
+.MyCalendar .ajax__calendar_days
+{
+    visibility: visible !important;
+}
+
+/* Inactive views must stay hidden (hashoo visibility overrides used to force these open) */
+.MyCalendar .ajax__calendar_months[style*="visibility: hidden"],
+.MyCalendar .ajax__calendar_months[style*="visibility:hidden"],
+.MyCalendar .ajax__calendar_years[style*="visibility: hidden"],
+.MyCalendar .ajax__calendar_years[style*="visibility:hidden"]
+{
+    visibility: hidden !important;
 }
 
 .MyCalendar .ajax__calendar_today

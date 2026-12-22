@@ -489,8 +489,8 @@ public partial class PurchaseRequestReport : System.Web.UI.Page
             ViewState["startRowIndex"] = 0;
             ViewState["currentPageNumber"] = 0;
 
-            //ViewState["startRowIndexPopup"] = 0;
-            //ViewState["currentPageNumberPopup"] = 0;
+            ViewState["startRowIndexPopup"] = 0;
+            ViewState["currentPageNumberPopup"] = 0;
 
             ViewState["Items"] = string.Empty;
 
@@ -650,36 +650,32 @@ public partial class PurchaseRequestReport : System.Web.UI.Page
 
     protected void btnPopup_Click(object sender, EventArgs e)
     {
-        Result rst = CBO.ItemPopup(ViewState["Items"].ToString(), PurchaseRequestFormID, Convert.ToInt32(ViewState["startRowIndexPopup"]), Convert.ToInt32(ddlProperty.SelectedValue));
-        if ((bool)rst.IsSuccessful)
+        if (ViewState["Items"] == null) ViewState["Items"] = string.Empty;
+        if (ViewState["startRowIndexPopup"] == null) ViewState["startRowIndexPopup"] = 0;
+
+        int propertyId;
+        if (!int.TryParse(ddlProperty.SelectedValue, out propertyId)) propertyId = -1;
+
+        Result rst = CBO.ItemPopup(ViewState["Items"].ToString(), PurchaseRequestFormID, Convert.ToInt32(ViewState["startRowIndexPopup"]), propertyId);
+        if (rst != null && (bool)rst.IsSuccessful && rst.ResultSet != null && rst.ResultSet.Tables.Count > 0)
         {
             txtItem.Text = string.Empty;
             hdnItems.Value = string.Empty;
             txtItem.Enabled = false;
 
-            //ViewState["startRowIndexPopup"] = 0;
-            //ViewState["currentPageNumberPopup"] = 0;
-
-            //ViewState["TotalRowsPopup"] = rst.ResultSet.Tables[1].Rows[0][0];
-            //ViewState["PagePopup"] = rst.ResultSet.Tables[2].Rows[0][0];
-
-            //pageSize = Convert.ToInt32(rst.ResultSet.Tables[2].Rows[0][0]);
-
-            //if (Convert.ToInt32(ViewState["currentPageNumber"]) == 0)
-            //{
-            //    ViewState["currentPageNumber"] = 1;
-            //}
-
-            //setPagesPopup();
-
             MultiItemsPopup.DataSource = rst.ResultSet.Tables[0];
             MultiItemsPopup.DataBind();
-
             HttpContext.Current.Session["Items_Popup"] = rst.ResultSet.Tables[0];
-
-            //Panl1.Visible = true;
-            mp1.Show();
         }
+        else
+        {
+            MultiItemsPopup.DataSource = null;
+            MultiItemsPopup.DataBind();
+        }
+
+        mp1.Show();
+        ScriptManager.RegisterStartupScript(this, GetType(), "showItemPopup",
+            "window._prrForcePopup=true; setTimeout(function(){ try { var m=$find('modalbehavior'); if(m) m.show(); } catch(e){} if(typeof ensureItemPopupVisible==='function') ensureItemPopupVisible(); }, 50);", true);
     }
 
     protected void btnPopupSearch_Click(object sender, EventArgs e)

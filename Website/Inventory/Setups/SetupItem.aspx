@@ -115,25 +115,27 @@
         }
 
         .item-image-box img {
-            height: 120px;
-            width: 120px;
+            height: 150px !important;
+            width: 150px !important;
+            max-width: 150px !important;
             border: 1px solid #dee2e6;
-            border-radius: 6px;
+            border-radius: 8px;
             object-fit: cover;
             background: #fff;
         }
 
         .item-upload-wrap {
             position: relative;
-            width: 120px;
-            margin: 10px auto 0;
-            height: 32px;
+            width: 150px;
+            margin: 12px auto 0;
+            height: 36px;
+            overflow: visible;
         }
 
         .item-upload-wrap input[type="file"] {
             position: absolute;
-            width: 120px;
-            height: 32px;
+            width: 150px;
+            height: 36px;
             opacity: 0;
             z-index: 2;
             cursor: pointer;
@@ -141,13 +143,25 @@
             top: 0;
         }
 
+        html body form .item-upload-wrap input.item-choose-btn,
         .item-upload-wrap .item-choose-btn {
-            position: absolute;
-            width: 120px;
-            left: 0;
-            top: 0;
+            position: absolute !important;
+            width: 150px !important;
+            min-width: 150px !important;
+            max-width: 150px !important;
+            left: 0 !important;
+            top: 0 !important;
             z-index: 0;
-            height: 32px;
+            height: 36px !important;
+            min-height: 36px !important;
+            margin: 0 !important;
+            padding: 0 10px !important;
+            font-size: 13px !important;
+            line-height: 36px !important;
+            white-space: nowrap !important;
+            overflow: visible !important;
+            pointer-events: none;
+            box-sizing: border-box !important;
         }
 
         .item-grid-wrap,
@@ -321,7 +335,7 @@
                                                 <asp:Image ID="imgItem" ClientIDMode="Static"
                                                     ImageUrl="~/Images/CatalogImgs/default.png"
                                                     OnClick="imbClearImage_Click"
-                                                    Style="height: 120px; width: 120px; border-width: 0px;"
+                                                    Style="height: 150px; width: 150px; border-width: 0px;"
                                                     runat="server" />
                                             </asp:HyperLink>
                                             <asp:Panel ID="PnPOPUPMain" runat="server" CssClass="item-upload-wrap">

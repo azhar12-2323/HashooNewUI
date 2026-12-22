@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -68,7 +68,7 @@ namespace HRMS.Data.DLL
             int result = 0;
             try
             {
-                dataContext.Entry(EmpSupervisor).State = System.Data.EntityState.Modified;
+                dataContext.Entry(EmpSupervisor).State = System.Data.Entity.EntityState.Modified;
                 result = dataContext.SaveChanges();
             }
             catch (System.Data.Entity.Validation.DbEntityValidationException dex)
@@ -95,7 +95,7 @@ namespace HRMS.Data.DLL
             int result = 0;
             try
             {
-                dataContext.Entry(EmpSupervisorDetail).State = System.Data.EntityState.Modified;
+                dataContext.Entry(EmpSupervisorDetail).State = System.Data.Entity.EntityState.Modified;
                 result = dataContext.SaveChanges();
             }
             catch (System.Data.Entity.Validation.DbEntityValidationException dex)

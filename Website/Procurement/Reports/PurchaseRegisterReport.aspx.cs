@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -36,31 +36,34 @@ public partial class Procurement_Reports_PurchaseRegisterReport : System.Web.UI.
     private void LoadStartUpData()
     {
         Result rst = objPRegister.GetStartupData(User.Identity.Name);
+        if (rst == null || rst.ResultSet == null || rst.ResultSet.Tables.Count < 4)
+        {
+            LblError.Text = "Unable to load report startup data. Please re-login.";
+            return;
+        }
+
         HttpContext.Current.Session["Supplier"] = rst.ResultSet.Tables[0];
         HttpContext.Current.Session["Store"] = rst.ResultSet.Tables[2];
-       // HttpContext.Current.Session["Property"] = rst.ResultSet.Tables[3];
-
 
         ddlProperty.DataSource = rst.ResultSet.Tables[3];
         ddlProperty.DataValueField = "BranchId";
         ddlProperty.DataTextField = "BranchName";
         ddlProperty.DataBind();
         ddlProperty.Items.Insert(0, new ListItem("All", ""));
-        ddlProperty.SelectedValue = rst.ResultSet.Tables[3].Rows[0]["BranchId"].ToString();
+        if (rst.ResultSet.Tables[3].Rows.Count > 0)
+            ddlProperty.SelectedValue = rst.ResultSet.Tables[3].Rows[0]["BranchId"].ToString();
 
         ddlStore.DataSource = rst.ResultSet.Tables[2];
         ddlStore.DataValueField = "Warehouse_ID";
         ddlStore.DataTextField = "Warehouse_Name";
         ddlStore.DataBind();
         ddlStore.Items.Insert(0, new ListItem("All", ""));
-       // ddlProperty.SelectedValue = rst.ResultSet.Tables[3].Rows[0]["BranchId"].ToString();
 
-
-        
-
-        txtFromDate.Text = rst.ResultSet.Tables[1].Rows[0]["From_Date"].ToString();
-
-        txtToDate.Text = rst.ResultSet.Tables[1].Rows[0]["To_Date"].ToString();
+        if (rst.ResultSet.Tables[1].Rows.Count > 0)
+        {
+            txtFromDate.Text = rst.ResultSet.Tables[1].Rows[0]["From_Date"].ToString();
+            txtToDate.Text = rst.ResultSet.Tables[1].Rows[0]["To_Date"].ToString();
+        }
     }
     #endregion
 

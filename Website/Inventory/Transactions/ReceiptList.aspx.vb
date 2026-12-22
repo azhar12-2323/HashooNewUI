@@ -67,7 +67,11 @@ Partial Class Inventory_Transactions_ReceiptList
             ddlFormID.DataTextField = "Name"
             ddlFormID.DataValueField = "Form_ID"
             ddlFormID.DataBind()
-            ddlFormID.SelectedValue = 1
+            If ddlFormID.Items.FindByValue("1") IsNot Nothing Then
+                ddlFormID.SelectedValue = 1
+            ElseIf ddlFormID.Items.Count > 0 Then
+                ddlFormID.SelectedIndex = 0
+            End If
             'Me.ddlFormID.Items.Insert(0, New ListItem("< All >", "0"))
             'Me.ddlFormID.Items.Insert(0, New ListItem("All", "0")) 'Changes by Owais'
 
@@ -89,7 +93,11 @@ Partial Class Inventory_Transactions_ReceiptList
             ddlOriginType.DataTextField = "Name"
             ddlOriginType.DataValueField = "id"
             ddlOriginType.DataBind()
-            ddlOriginType.SelectedValue = "S"
+            If ddlOriginType.Items.FindByValue("S") IsNot Nothing Then
+                ddlOriginType.SelectedValue = "S"
+            ElseIf ddlOriginType.Items.Count > 0 Then
+                ddlOriginType.SelectedIndex = 0
+            End If
             'Me.ddlOriginType.Items.Insert(0, New ListItem("< All >", "0"))
             'Me.ddlOriginType.Items.Insert(0, New ListItem("All", "0")) 'Changes by Owais'
 
@@ -207,13 +215,15 @@ Partial Class Inventory_Transactions_ReceiptList
             Session("currentPageNumber") = ViewState("currentPageNumber")
 
             If Request.QueryString("Status") = "NextLevelAction" Then
-                ddlStatus.SelectedItem.Selected = False
-                ddlStatus.Items.FindByText("Pending Next Level Action").Selected = True
-                ddlStatus.Enabled = False
-                ddlStatus.SelectedValue = 2
-                Status = 2
-                If ddlStatus.Items.IndexOf(ddlStatus.Items.FindByValue(User.Identity.Name)) Then
-                    'ddlPreparedBy.SelectedValue = User.Identity.Name
+                Dim nextLevelItem As ListItem = ddlStatus.Items.FindByText("Pending Next Level Action")
+                If nextLevelItem Is Nothing Then
+                    nextLevelItem = ddlStatus.Items.FindByValue("2")
+                End If
+                If nextLevelItem IsNot Nothing Then
+                    ddlStatus.ClearSelection()
+                    nextLevelItem.Selected = True
+                    ddlStatus.Enabled = False
+                    Status = nextLevelItem.Value
                 End If
             End If
 
@@ -265,16 +275,32 @@ Partial Class Inventory_Transactions_ReceiptList
             End If
 
             If Me.txtItem.Text.Length > 0 Then
-                hdnitemCode.Value = Me.txtItem.Text.Substring(Me.txtItem.Text.IndexOf("-- ") + 2).Trim
+                Dim itemText As String = Me.txtItem.Text.Trim()
+                If itemText.Contains("---") Then
+                    hdnitemCode.Value = itemText.Substring(itemText.LastIndexOf("---") + 3).Trim()
+                ElseIf itemText.IndexOf("-- ") >= 0 Then
+                    hdnitemCode.Value = itemText.Substring(itemText.IndexOf("-- ") + 3).Trim()
+                Else
+                    hdnitemCode.Value = itemText
+                End If
             Else
                 hdnitemCode.Value = Nothing
             End If
 
             rst = Me.TSBO.GetReceiptTransactionData(Status, Me.txtTransactionID.Text.Trim, Me.ddlOriginType.SelectedValue, OriginID, From_Site_ID, "", ddlPreperedBy.SelectedValue, Document_ID, Warehouse_ID, "", User.Identity.Name, Me.hdnitemCode.Value, FromDate, ToDate, POID, ViewState("startRowIndex"), pageSize, "Receipt_Master")
+            If rst Is Nothing OrElse rst.ResultSet Is Nothing OrElse rst.ResultSet.Tables.Count = 0 Then
+                ViewState("TotalRows") = 0
+                GridView1.DataSource = Nothing
+                GridView1.DataBind()
+                GridView2.DataSource = Nothing
+                GridView2.DataBind()
+                setPages()
+                Return
+            End If
             _myDs = rst.ResultSet
 
             'ViewState("TotalRows") = _myDs.Tables(1).Rows(0)(0)
-            If rst.ResultSet.Tables(0).Rows.Count > 0 Then
+            If rst.ResultSet.Tables(0).Rows.Count > 0 AndAlso rst.ResultSet.Tables(0).Columns.Contains("SNO") Then
                 ViewState("TotalRows") = _myDs.Tables(0).Rows(0)("SNO") 'Changes by Owais
             Else
                 ViewState("TotalRows") = 0

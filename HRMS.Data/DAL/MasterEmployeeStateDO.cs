@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Data.EntityClient;
+using System.Data.Entity.Core.EntityClient;
 
 namespace HRMS.Data.DLL
 {
@@ -80,7 +80,7 @@ namespace HRMS.Data.DLL
             int result = 0;
             try
             {
-                datacontext.Entry(EmpStateMaster).State = System.Data.EntityState.Modified;
+                datacontext.Entry(EmpStateMaster).State = System.Data.Entity.EntityState.Modified;
                 result = datacontext.SaveChanges();
             }
             catch (System.Data.Entity.Validation.DbEntityValidationException dex)
