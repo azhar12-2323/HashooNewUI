@@ -51,7 +51,7 @@ public partial class Procurement_Setups_ApproverSubstitution : System.Web.UI.Pag
         ddlSearchProperty.DataBind();
         ddlSearchProperty.Items.Insert(0, new ListItem("--Select---", "-1"));
 
-        if (UserRole != Roles.Administrator && UserRole != Roles.CustomerSupport)
+        if (UserRole != P2PRoles.Administrator && UserRole != P2PRoles.CustomerSupport)
         {
             ddlProperty.Enabled = false;
             ddlSearchProperty.Enabled = false;
@@ -80,7 +80,7 @@ public partial class Procurement_Setups_ApproverSubstitution : System.Web.UI.Pag
         this.txtUserTo.Text = "";
         this.chkIsResigned.Checked = false;
 
-        if (!(UserRole != Roles.Administrator && UserRole != Roles.CustomerSupport))
+        if (!(UserRole != P2PRoles.Administrator && UserRole != P2PRoles.CustomerSupport))
         {
             this.ddlProperty.SelectedValue = "0";
             this.ddlSearchProperty.SelectedValue = "-1";
@@ -116,7 +116,7 @@ public partial class Procurement_Setups_ApproverSubstitution : System.Web.UI.Pag
                 {
                     if (rst.ResultSet.Tables[0].Rows.Count > 0)
                     {
-                        UserRole=(Roles)rst.ResultSet.Tables[0].Rows[0]["Role_ID"];
+                        UserRole=(P2PRoles)rst.ResultSet.Tables[0].Rows[0]["Role_ID"];
                         HttpContext.Current.Session["UserRole"] = UserRole;
                         UserRights = rst.ResultSet.Tables[0];
                     }
@@ -144,7 +144,7 @@ public partial class Procurement_Setups_ApproverSubstitution : System.Web.UI.Pag
         }
         else
         {
-            UserRole = (Roles)HttpContext.Current.Session["UserRole"];
+            UserRole = (P2PRoles)HttpContext.Current.Session["UserRole"];
         }
     }
     protected void btnSave_Click(object sender, EventArgs e)
@@ -192,7 +192,7 @@ public partial class Procurement_Setups_ApproverSubstitution : System.Web.UI.Pag
                         Result rstgv = BPO.GetData(
                             Convert.ToInt32(this.ddlSearchProperty.SelectedValue),
                             this.txtSearchDate.Text,
-                            ((UserRole != Roles.Administrator && UserRole != Roles.CustomerSupport) ? Convert.ToInt32(this.hdnFrom.Value) : -1));
+                            ((UserRole != P2PRoles.Administrator && UserRole != P2PRoles.CustomerSupport) ? Convert.ToInt32(this.hdnFrom.Value) : -1));
                         this.gv_ApproverSubstitution.Visible = true;
                         this.gv_ApproverSubstitution.DataSource = rstgv.ResultSet.Tables[0];
                         this.gv_ApproverSubstitution.DataBind();
@@ -248,7 +248,7 @@ public partial class Procurement_Setups_ApproverSubstitution : System.Web.UI.Pag
                             Result rstgv = BPO.GetData(
                             Convert.ToInt32(this.ddlSearchProperty.SelectedValue),
                             this.txtSearchDate.Text,
-                            ((UserRole != Roles.Administrator && UserRole != Roles.CustomerSupport) ? Convert.ToInt32(this.hdnFrom.Value) : -1));
+                            ((UserRole != P2PRoles.Administrator && UserRole != P2PRoles.CustomerSupport) ? Convert.ToInt32(this.hdnFrom.Value) : -1));
                             this.gv_ApproverSubstitution.Visible = true;
                             this.gv_ApproverSubstitution.DataSource = rstgv.ResultSet.Tables[0];
                             this.gv_ApproverSubstitution.DataBind();
@@ -280,7 +280,7 @@ public partial class Procurement_Setups_ApproverSubstitution : System.Web.UI.Pag
         Result rstgv = BPO.GetData(
                         Convert.ToInt32(this.ddlSearchProperty.SelectedValue),
                         this.txtSearchDate.Text,
-                        ((UserRole != Roles.Administrator && UserRole != Roles.CustomerSupport) ? Convert.ToInt32(this.hdnFrom.Value) : -1));
+                        ((UserRole != P2PRoles.Administrator && UserRole != P2PRoles.CustomerSupport) ? Convert.ToInt32(this.hdnFrom.Value) : -1));
         this.gv_ApproverSubstitution.Visible = true;
         this.gv_ApproverSubstitution.DataSource = rstgv.ResultSet.Tables[0];
         this.gv_ApproverSubstitution.DataBind();
@@ -327,7 +327,7 @@ public partial class Procurement_Setups_ApproverSubstitution : System.Web.UI.Pag
         ddlIsImmediate.Enabled = status;
         txtUserTo.Enabled = status;
         chkIsActive.Enabled = !status;
-        if (!(UserRole != Roles.Administrator && UserRole != Roles.CustomerSupport))
+        if (!(UserRole != P2PRoles.Administrator && UserRole != P2PRoles.CustomerSupport))
         {
             chkIsResigned.Enabled = status;
             ddlProperty.Enabled = status;

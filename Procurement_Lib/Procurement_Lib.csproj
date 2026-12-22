@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BAL\ApproverSubstitutionBAL.cs" />
     <Compile Include="BAL\BPO_BAL.cs" />
     <Compile Include="BAL\ContractBAL.cs" />
     <Compile Include="BAL\ContractFormBO.cs" />
@@ -51,7 +52,6 @@
     <Compile Include="BAL\PRApproval2ndLevelCategoryBAL.cs" />
     <Compile Include="BAL\POApprovalHierarchyBAL.cs" />
     <Compile Include="BAL\POKIPIBO.cs" />
-    <Compile Include="BAL\ApproverSubstitutionBAL.cs" />
     <Compile Include="BAL\PRegisterBO.cs" />
     <Compile Include="BAL\SupplierIDSCOAMappingBAL.cs" />
     <Compile Include="BAL\SupplierApprovalWorkflowBAL.cs" />
@@ -61,6 +61,7 @@
     <Compile Include="BAL\ProcurementLifecycleBAL.cs" />
     <Compile Include="BAL\SetupTransactionModificationBAL.cs" />
     <Compile Include="BAL\TrackingScreenBAL.cs" />
+    <Compile Include="DAL\ApproverSubstitutionDAL.cs" />
     <Compile Include="DAL\BPO_DAL.cs" />
     <Compile Include="DAL\ContractFormDO.cs" />
     <Compile Include="DAL\ContractDAL.cs" />
@@ -71,7 +72,6 @@
     <Compile Include="DAL\PRApproval2ndLevelCategoryDAL.cs" />
     <Compile Include="DAL\POApprovalHierarchyDAL.cs" />
     <Compile Include="DAL\POKIPIDAL.cs" />
-    <Compile Include="DAL\ApproverSubstitutionDAL.cs" />
     <Compile Include="DAL\PRegisterDAL.cs" />
     <Compile Include="DAL\SupplierIDSCOAMappingDAL.cs" />
     <Compile Include="DAL\SupplierApprovalWorkflowDAL.cs" />

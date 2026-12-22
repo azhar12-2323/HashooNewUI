@@ -303,9 +303,9 @@
                                 OnCommand="ChangePageOpenToallSupplier" Visible="False" />
                             <asp:Button ID="btnPreviousOpenToallSupplier" runat="server" Text="<" CssClass="hashoo-btn hashoo-btn-secondary" CommandName="Previous"
                                 OnCommand="ChangePageOpenToallSupplier" Visible="False" />
-                            <asp:Button ID="btnNextOpenToallSupplier" runat="server" CssClass="hashoo-btn hashoo-btn-secondary" Text=">" CssClass="button" CommandName="Next"
+                            <asp:Button ID="btnNextOpenToallSupplier" runat="server" CssClass="hashoo-btn hashoo-btn-secondary" Text=">" CommandName="Next"
                                 OnCommand="ChangePageOpenToallSupplier" Visible="False" />
-                            <asp:Button ID="btnLastOpenToallSupplier" runat="server" CssClass="hashoo-btn hashoo-btn-secondary" Text=">>" CssClass="button" CommandName="Last"
+                            <asp:Button ID="btnLastOpenToallSupplier" runat="server" CssClass="hashoo-btn hashoo-btn-secondary" Text=">>" CommandName="Last"
                                 OnCommand="ChangePageOpenToallSupplier" Visible="False" />
                             <br />
                             <asp:Label ID="lblPageText1OpenToallSupplier" runat="server" CssClass="label" Visible="False" BackColor="Transparent"

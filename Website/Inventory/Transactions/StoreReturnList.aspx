@@ -9,7 +9,7 @@
 
         <ContentTemplate>
 <div class="row mb-3"><div class="col-lg-11 col-xl-10 mx-auto"><div class="hashoo-card"><div class="hashoo-card-body">
-<asp:Label ID="lblerror" runat="server" CssClass="error" Style="color: Red;">
+<asp:Label ID="lblerror" runat="server" CssClass="error" Style="color: Red;"></asp:Label>
 <div class="row mb-4">
 <div class="col-md-6"><label class="form-label fw-bold text-dark" style="margin-bottom: 10px; font-size: 16px; display: block;">Status</label>
 <asp:UpdatePanel ID="Ajaxpanel2" runat="server">
