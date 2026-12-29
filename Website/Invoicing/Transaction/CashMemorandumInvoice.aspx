@@ -2,7 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
 
-    <div class="content-header">
+    <div class="content-header hashoo-transaction">
         <%--<p>Sales Tax Invoice</p>--%>
         <p>Cash Memorandum Invoice</p>
     </div>
@@ -16,7 +16,7 @@
         </tr>
     </table>
 
-    <div class="tbl-content" style="padding: 0px;">
+    <div class="tbl-content hashoo-transaction" style="padding: 0px;">
         <table class="tbl-content-cms">
 
             <%-- <div id="divMaster">

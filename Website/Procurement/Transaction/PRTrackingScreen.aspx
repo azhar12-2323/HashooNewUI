@@ -3,7 +3,7 @@
 <asp:Content ID="Content5" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
     <asp:UpdatePanel ID="updtMeasurment" runat="server">
         <ContentTemplate>
-            <div class="content-header">
+            <div class="content-header hashoo-transaction">
                 <p>
                     PR Issue Tracking
                 </p>
@@ -15,7 +15,7 @@
                     </td>
                 </tr>
             </table>
-            <table class="tbl-content">
+            <table class="tbl-content hashoo-transaction">
                 <tr>
                     <td colspan="4">
                         <asp:Label ID="lblError" runat="server" CssClass="error"></asp:Label>

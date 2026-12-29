@@ -2,7 +2,7 @@
 
 <%--Theme="InvoicingMain"--%>
 <asp:Content ID="Content1" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
-    <div class="content-header">
+    <div class="content-header hashoo-transaction">
         <%--<p>
             Sales Tax Invoice List
         </p>--%>
@@ -15,7 +15,7 @@
             <asp:Label ID="lblerror" runat="server" CssClass="error"></asp:Label>
         </ContentTemplate>
     </asp:UpdatePanel>
-    <div class="tbl-content" id="dvSearchList" runat="server">
+    <div class="tbl-content hashoo-transaction" id="dvSearchList" runat="server">
         <table class="tbl-content-cms" style="position: relative; top: -9px;">
             <%--style="width: 100%; position: relative; top: 22px;"--%>
             <tr>

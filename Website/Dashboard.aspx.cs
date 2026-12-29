@@ -2,6 +2,8 @@
 using Security.SecurityBOL;
 using SecurityCS.BAL;
 using System;
+using System.Diagnostics;
+using System.Globalization;
 using System.Data;
 using System.Web;
 using System.Web.UI;
@@ -11,10 +13,20 @@ using Procurement.ProcurementBOL;
 public partial class Dashboard : System.Web.UI.Page
 {
     private DashboardBO DBBO;
+    private Result pendingPRResult;
+    private bool emitServerTiming;
+    private Stopwatch dashboardLifecycleTimer;
+
+    protected override void OnInit(EventArgs e)
+    {
+        dashboardLifecycleTimer = Stopwatch.StartNew();
+        base.OnInit(e);
+    }
 
     protected void Page_Load(object sender, EventArgs e)
     {
         DBBO = new DashboardBO();
+        emitServerTiming = User.Identity.IsAuthenticated && string.Equals(Request.QueryString["perftrace"], "1", StringComparison.Ordinal);
         if (!IsPostBack)
         {
             LoadSpendData();
@@ -25,7 +37,7 @@ public partial class Dashboard : System.Web.UI.Page
 
     private void LoadSpendData()
     {
-        Result rst1 = this.DBBO.DashBoardSpendCount(User.Identity.Name);
+        Result rst1 = MeasureDashboardQuery("dashboard-spend", () => this.DBBO.DashBoardSpendCount(User.Identity.Name));
         if ((bool)rst1.IsSuccessful && rst1.ResultSet.Tables.Count > 4)
         {
             DataRow dr = rst1.ResultSet.Tables[0].Rows.Count > 0 ? rst1.ResultSet.Tables[0].Rows[0] : null;
@@ -80,7 +92,7 @@ public partial class Dashboard : System.Web.UI.Page
 
     private void LoadTransactions()
     {
-        Result rst5 = this.DBBO.Get_AMR_List_PENDING_COUNT(User.Identity.Name, Convert.ToInt32(AppUtility.SelectedCompanyID));
+        Result rst5 = MeasureDashboardQuery("pending-count", () => this.DBBO.Get_AMR_List_PENDING_COUNT(User.Identity.Name, Convert.ToInt32(AppUtility.SelectedCompanyID)));
         if (rst5 != null && (bool)rst5.IsSuccessful && rst5.ResultSet.Tables.Count > 1
             && rst5.ResultSet.Tables[1] != null && rst5.ResultSet.Tables[1].Rows.Count > 0)
         {
@@ -98,7 +110,7 @@ public partial class Dashboard : System.Web.UI.Page
 
     private void LoadPendingApprovals()
     {
-        Result rst = this.DBBO.Get_AMR_PENDING_List(0, 7, "Pending Your Action", User.Identity.Name);
+        Result rst = GetPendingPRResult();
 
         DataTable dtPending = new DataTable();
         dtPending.Columns.Add("AMRID");
@@ -126,6 +138,56 @@ public partial class Dashboard : System.Web.UI.Page
         litPendingCount.Text = dtPending.Rows.Count.ToString();
         rptPendingApprovals.DataSource = dtPending.Rows.Count > 0 ? (object)dtPending : null;
         rptPendingApprovals.DataBind();
+    }
+
+    private Result GetPendingPRResult()
+    {
+        if (pendingPRResult == null)
+        {
+            pendingPRResult = MeasureDashboardQuery("pending-pr-list", () => this.DBBO.Get_AMR_PENDING_List(0, 7, "Pending Your Action", User.Identity.Name));
+        }
+
+        return pendingPRResult;
+    }
+
+    private Result MeasureDashboardQuery(string metricName, Func<Result> query)
+    {
+        var timer = Stopwatch.StartNew();
+        try
+        {
+            return query();
+        }
+        finally
+        {
+            timer.Stop();
+            AppendServerTiming(metricName, timer.Elapsed.TotalMilliseconds);
+        }
+    }
+
+    private void AppendServerTiming(string metricName, double elapsedMilliseconds)
+    {
+        if (emitServerTiming)
+        {
+            Response.AppendHeader("Server-Timing", metricName + ";dur=" + elapsedMilliseconds.ToString("0.0", CultureInfo.InvariantCulture));
+        }
+    }
+
+    protected override void OnPreRenderComplete(EventArgs e)
+    {
+        base.OnPreRenderComplete(e);
+        if (dashboardLifecycleTimer != null)
+        {
+            dashboardLifecycleTimer.Stop();
+            AppendServerTiming("dashboard-lifecycle", dashboardLifecycleTimer.Elapsed.TotalMilliseconds);
+        }
+    }
+
+    protected override void Render(System.Web.UI.HtmlTextWriter writer)
+    {
+        var renderTimer = Stopwatch.StartNew();
+        base.Render(writer);
+        renderTimer.Stop();
+        AppendServerTiming("dashboard-render", renderTimer.Elapsed.TotalMilliseconds);
     }
 
     private string SafeVal(DataRow dr, string col)
@@ -205,7 +267,7 @@ public partial class Dashboard : System.Web.UI.Page
             dtPR.Columns.Add("PendingAction");
             dtPR.Columns.Add("ReceivedOn");
 
-            Result rst = this.DBBO.Get_AMR_PENDING_List(0, 7, "Pending Your Action", User.Identity.Name);
+            Result rst = GetPendingPRResult();
             if ((bool)rst.IsSuccessful && rst.ResultSet.Tables[0] != null && rst.ResultSet.Tables[0].Rows.Count > 0)
             {
                 foreach (DataRow dr in rst.ResultSet.Tables[0].Rows)

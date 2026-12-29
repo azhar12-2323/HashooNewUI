@@ -103,6 +103,8 @@
                             <asp:Label ID="lblError" runat="server" CssClass="hashoo-text-danger"></asp:Label>
                         </div>
 
+                        <div class="hashoo-section-title">Search Filters</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= ddlCompany.ClientID %>">Company</label>
@@ -157,6 +159,7 @@
 
                 <div class="hashoo-card">
                     <div class="hashoo-card-body">
+                        <div class="hashoo-section-title">User Accounts</div>
                         <asp:Label ID="lblMessage" runat="server" Text="" CssClass="hashoo-text-danger"></asp:Label>
                         <div class="hashoo-table-wrapper wf-grid-wrap hashoo-mt-2">
                             <asp:ListView ID="ListView1" runat="server" DataKeyNames="Employee_ID" DataSourceID="ODSEmployees">

@@ -178,6 +178,8 @@
                             runat="server" MaxLength="5" Visible="false"></asp:TextBox>
                         <asp:UpdatePanel ID="Ajaxpanel2" runat="server" Visible="false"><ContentTemplate></ContentTemplate></asp:UpdatePanel>
 
+                        <div class="hashoo-section-title">Store Details</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= txtCategory1.ClientID %>">
@@ -253,6 +255,8 @@
                                 </asp:UpdatePanel>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Address &amp; Contact</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">

@@ -3,12 +3,12 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
 
-    <div class="content-header">
+    <div class="content-header hashoo-transaction">
         <p>
             Inspection Report
         </p>
     </div>
-    <div class="tbl-content" style="padding: 0px; width: auto;">
+    <div class="tbl-content hashoo-transaction" style="padding: 0px; width: auto;">
         <table style="width: 100%; position: relative; top: -18px;">
             <tr>
                 <td class="req-msg" colspan="10" align="right">

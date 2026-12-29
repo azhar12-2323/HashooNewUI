@@ -245,6 +245,8 @@
                             <asp:Label ID="lblerror" runat="server" CssClass="hashoo-text-danger"></asp:Label>
                         </div>
 
+                        <div class="hashoo-section-title">Item Details</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-8">
                                 <div class="row hashoo-mb-4">
@@ -366,6 +368,8 @@
                             </div>
                         </div>
 
+                        <div class="hashoo-section-title">Procurement &amp; Stock Settings</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= ddlMeasurementType.ClientID %>">
@@ -473,6 +477,8 @@
                                 </asp:UpdatePanel>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Item Flags &amp; Status</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-4">

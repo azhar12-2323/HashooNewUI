@@ -160,8 +160,8 @@ var HashooForms = (function() {
         var buttons = document.querySelectorAll('input[type="submit"], input[type="button"], button, .btn, a[id*="btn"]');
         
         buttons.forEach(function(button) {
-            // Add base hashoo-btn class if not already present
-            if (!button.classList.contains('hashoo-btn') && !button.classList.contains('no-hashoo-style')) {
+            // Add base hashoo-btn class if not already present (skip dropdown actions and tabs)
+            if (!button.classList.contains('hashoo-btn') && !button.classList.contains('no-hashoo-style') && !button.classList.contains('dropdown-item') && !button.classList.contains('nav-link')) {
                 button.classList.add('hashoo-btn');
                 
                 // Determine button type based on existing classes or attributes

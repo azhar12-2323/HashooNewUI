@@ -13,7 +13,7 @@
         .rfq-project-list .project-scroll td { padding:8px; vertical-align:middle; }
         .rfq-project-list .project-pagination { text-align:center; margin-top:20px; margin-bottom:10px; }
     </style>
-    <div class="hashoo-main-content rfq-project-list">
+    <div class="hashoo-main-content hashoo-transaction rfq-project-list">
         <div class="hashoo-container">
             <div class="hashoo-page-header">
                 <h4 class="hashoo-page-title">Project List</h4>

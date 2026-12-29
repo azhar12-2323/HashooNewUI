@@ -3,7 +3,7 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
 
 <link href="../../Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" />
-<div class="hashoo-main-content"><div class="hashoo-container"><div class="hashoo-page-header"><h4 class="hashoo-page-title">Unconsumed Departmental Stock List</h4><p class="hashoo-page-subtitle">Search and manage departmental stock</p></div>
+<div class="hashoo-main-content hashoo-transaction"><div class="hashoo-container"><div class="hashoo-page-header"><h4 class="hashoo-page-title">Unconsumed Departmental Stock List</h4><p class="hashoo-page-subtitle">Search and manage departmental stock</p></div>
     <asp:UpdatePanel ID="updtMrrList" runat="server">
         <ContentTemplate>
 

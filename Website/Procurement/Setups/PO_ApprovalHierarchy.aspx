@@ -211,6 +211,8 @@
 
                         <asp:HiddenField ID="hdnPOApprovalId_Code" runat="server" />
 
+                        <div class="hashoo-section-title">Approval Limits</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= txtValueFrom.ClientID %>">Value From <span class="hashoo-text-danger">*</span></label>
@@ -249,6 +251,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Approval Routing</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">

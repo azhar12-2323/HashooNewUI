@@ -3,11 +3,11 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
 
-    <div class="content-header">
+    <div class="content-header hashoo-transaction">
         <%--<p>Sales Tax Invoice</p>--%>
         <p>Payment Advice</p>
     </div>
-    <div class="tbl-content" style="padding: 0px;">
+    <div class="tbl-content hashoo-transaction" style="padding: 0px;">
         <table style="width: 100%; position: relative; top: -20px;">
             <%--Changes by Owais--%>
             <tr>

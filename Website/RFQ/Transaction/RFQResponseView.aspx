@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="RFQResponseView.aspx.cs" Inherits="RFQ_Transaction_RFQSupplierResponse" %>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
+    <div class="hashoo-transaction">
     <style>
            #headerdata {
             border-radius: 1.4rem;
@@ -293,5 +294,6 @@
             </div>
         </ContentTemplate>
     </asp:UpdatePanel>
+    </div>
 </asp:Content>
 

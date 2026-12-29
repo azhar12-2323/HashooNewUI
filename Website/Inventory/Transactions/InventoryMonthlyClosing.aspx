@@ -122,7 +122,7 @@
         }
     </style>
 
-    <div class="hashoo-container">
+    <div class="hashoo-container hashoo-transaction">
         <div class="row hashoo-mb-3">
             <div class="col-12">
                 <h4 class="hashoo-page-title">Stock Closing Month</h4>

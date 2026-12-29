@@ -57,7 +57,7 @@
         }
     </style>
 
-    <div class="hashoo-main-content">
+    <div class="hashoo-main-content hashoo-transaction">
         <div class="hashoo-container">
             <div class="hashoo-page-header">
                 <h4 class="hashoo-page-title">Receipt List</h4>

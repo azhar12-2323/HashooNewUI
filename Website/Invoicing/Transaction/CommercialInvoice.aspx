@@ -2,11 +2,11 @@
     CodeFile="CommercialInvoice.aspx.vb" Inherits="CommercialInvoice" Theme="Main" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
-    <div class="content-header">
+    <div class="content-header hashoo-transaction">
         <p>
             Commercial Invoice</p>
     </div>
-    <div class="tbl-content" style="padding: 0px;">
+    <div class="tbl-content hashoo-transaction" style="padding: 0px;">
         <asp:UpdatePanel ID="UpdtCommercialInvoice" runat="server">
             <ContentTemplate>
                 <table id="ErrorLine" style="width: 100%; position: relative; top: 0px;">

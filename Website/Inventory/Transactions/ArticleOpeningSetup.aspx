@@ -47,7 +47,7 @@
             height: auto !important;
         }
     </style>
-    <div class="hashoo-main-content article-opening">
+    <div class="hashoo-main-content hashoo-transaction article-opening">
       <div class="hashoo-container">
         <div class="hashoo-page-header">
             <h4 class="hashoo-page-title">Article Opening Request</h4>

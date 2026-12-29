@@ -4,6 +4,7 @@ Imports System.Data
 Imports System.Text
 Imports System.Collections.Generic
 Imports System.Configuration
+Imports System.Diagnostics
 Imports Modules.Common
 Imports Security.SecurityBOL
 Imports SecurityCS.BAL
@@ -24,6 +25,7 @@ Partial Class MasterHome
     Private level1Counter As Integer = 0
     Private level2Counter As Integer = 0
     Private level3Counter As Integer = 0
+    Private sessionContextCompanyId As Integer = 0
 
     Protected Overrides Sub OnInit(e As EventArgs)
         MyBase.OnInit(e)
@@ -57,12 +59,13 @@ Partial Class MasterHome
         Dim provider As SiteMapProvider = SiteMap.Providers("WebsitemapProvider")
         If provider Is Nothing OrElse provider.RootNode Is Nothing Then Return ""
 
+        Dim sidebarTimer As Stopwatch = Stopwatch.StartNew()
         EnsureSessionContext()
         EnsureUserRights()
         _currentPath = Request.Url.AbsolutePath
 
         Dim sb As New StringBuilder()
-        sb.AppendLine("<div class=""p2p-sidebar"">")
+        sb.AppendLine("<div class=""p2p-sidebar"" id=""p2pSidebar"" role=""navigation"" aria-label=""Main navigation"">")
         sb.AppendLine("<ul class=""p2p-menu"">")
 
         For Each node As SiteMapNode In GetVisibleChildren(provider.RootNode)
@@ -72,7 +75,10 @@ Partial Class MasterHome
 
         sb.AppendLine("</ul>")
         sb.AppendLine("</div>")
-        Return sb.ToString()
+        Dim sidebarHtml As String = sb.ToString()
+        sidebarTimer.Stop()
+        AddServerTiming("sidebar-render", sidebarTimer.Elapsed.TotalMilliseconds)
+        Return sidebarHtml
     End Function
 
 #Region "Menu Helper Functions"
@@ -209,6 +215,11 @@ Partial Class MasterHome
     End Function
 
     Protected Function GetSubMenuIcon(level As Integer, title As String) As String
+        ' Known group headings get a dedicated icon
+        Dim groupIcon As String = GetGroupMenuIcon(title)
+        If Not String.IsNullOrEmpty(groupIcon) Then
+            Return groupIcon
+        End If
         ' First check if we can get a specific icon for this menu item
         Dim specificIcon As String = GetSpecificMenuIcon(title)
         If Not String.IsNullOrEmpty(specificIcon) Then
@@ -226,6 +237,56 @@ Partial Class MasterHome
             Case Else
                 Return "fa fa-angle-right"
         End Select
+    End Function
+
+    Private Function GetGroupMenuIcon(title As String) As String
+        Select Case title.Trim().ToLower()
+            Case "setup"
+                Return "fa fa-sliders"
+            Case "item management"
+                Return "fa fa-cubes"
+            Case "workflow routing"
+                Return "fa fa-road"
+            Case "workflow management"
+                Return "fa fa-sitemap"
+            Case "general settings"
+                Return "fa fa-cog"
+            Case "user management"
+                Return "fa fa-users"
+            Case "gate pass settings"
+                Return "fa fa-ticket"
+            Case "financial integration", "financial integration report"
+                Return "fa fa-link"
+            Case "catalogue report"
+                Return "fa fa-file-text-o"
+            Case "pr / po report"
+                Return "fa fa-bar-chart"
+            Case "inventory report"
+                Return "fa fa-cubes"
+            Case "payment advice report"
+                Return "fa fa-money"
+            Case "gate pass report"
+                Return "fa fa-ticket"
+            Case "purchase request"
+                Return "fa fa-shopping-cart"
+            Case "purchase order"
+                Return "fa fa-file-text"
+            Case "master catalogue"
+                Return "fa fa-book"
+            Case "supplier"
+                Return "fa fa-building"
+            Case "invoice"
+                Return "fa fa-file-text-o"
+            Case "inventory"
+                Return "fa fa-cubes"
+            Case "gate pass"
+                Return "fa fa-ticket"
+            Case "article request"
+                Return "fa fa-clipboard"
+            Case "recipe costing"
+                Return "fa fa-cutlery"
+        End Select
+        Return ""
     End Function
 
     ' level 0 = top categories (Dashboard, Transaction, Report, Settings)
@@ -249,16 +310,17 @@ Partial Class MasterHome
 
         Dim safeTitle As String = HttpUtility.HtmlEncode(title)
         Dim html As New StringBuilder()
-        Dim topClass As String = If(level = 0, "p2p-top", "")
+        Dim topClass As String = If(level = 0, "p2p-top", "p2p-leaf")
+        Dim activeClass As String = If(selfActive OrElse childActive, " has-active", "")
 
         If kids.Count > 0 AndAlso Not hasUrl Then
             ' Collapsible group (no page of its own)
-            Dim liClass As String = (topClass & If(childActive, " open", "")).Trim()
+            Dim liClass As String = (topClass & If(childActive, " open", "") & activeClass).Trim()
             html.AppendLine("<li class=""" & liClass & """>")
-            html.AppendLine("<a href=""#"" class=""p2p-toggle"">")
-            html.AppendLine("<i class=""" & icon & " p2p-ico""></i>")
+            html.AppendLine("<a href=""#"" class=""p2p-toggle"" aria-expanded=""" & If(childActive, "true", "false") & """>")
+            html.AppendLine("<i class=""" & icon & " p2p-ico"" aria-hidden=""true""></i>")
             html.AppendLine("<span>" & safeTitle & "</span>")
-            html.AppendLine("<i class=""fa fa-chevron-down p2p-chev""></i>")
+            html.AppendLine("<i class=""fa fa-chevron-down p2p-chev"" aria-hidden=""true""></i>")
             html.AppendLine("</a>")
             html.AppendLine("<ul class=""p2p-sub"">")
             html.Append(childHtml.ToString())
@@ -267,10 +329,10 @@ Partial Class MasterHome
 
         ElseIf hasUrl Then
             ' Normal link; if it also has children, they are always shown underneath
-            Dim aClass As String = If(selfActive, " class=""active""", "")
-            html.AppendLine("<li class=""" & topClass & """>")
+            Dim aClass As String = If(selfActive, " class=""active"" aria-current=""page""", "")
+            html.AppendLine("<li class=""" & (topClass & activeClass).Trim() & """>")
             html.AppendLine("<a href=""" & HttpUtility.HtmlAttributeEncode(ResolveUrl(node.Url)) & """" & aClass & ">")
-            html.AppendLine("<i class=""" & icon & " p2p-ico""></i>")
+            html.AppendLine("<i class=""" & icon & " p2p-ico"" aria-hidden=""true""></i>")
             html.AppendLine("<span>" & safeTitle & "</span>")
             html.AppendLine("</a>")
             If kids.Count > 0 Then
@@ -284,7 +346,7 @@ Partial Class MasterHome
             ' Opens catalogue popup via MasterPage.master script (href="#")
             html.AppendLine("<li class=""" & topClass & """>")
             html.AppendLine("<a href=""#"" class=""p2p-catalogue"" onclick=""return ShowConfirmPopup();"">")
-            html.AppendLine("<i class=""" & icon & " p2p-ico""></i>")
+            html.AppendLine("<i class=""" & icon & " p2p-ico"" aria-hidden=""true""></i>")
             html.AppendLine("<span>" & safeTitle & "</span>")
             html.AppendLine("</a>")
             html.AppendLine("</li>")
@@ -386,8 +448,13 @@ Partial Class MasterHome
             If companyId > 0 Then
                 AppUtility.SelectedCompanyID = companyId.ToString()
                 UserProfileInfo.GetProfile.CompanyID = companyId
-                ' Always rebind DB connection for this request (KPI/Register startup SPs need it)
-                UserProfileInfo.GetProfile.SetConnectionStringByCompanyID(companyId)
+                If sessionContextCompanyId <> companyId Then
+                    Dim connectionTimer As Stopwatch = Stopwatch.StartNew()
+                    UserProfileInfo.GetProfile.SetConnectionStringByCompanyID(companyId)
+                    connectionTimer.Stop()
+                    AddServerTiming("company-context", connectionTimer.Elapsed.TotalMilliseconds)
+                    sessionContextCompanyId = companyId
+                End If
             End If
 
             Dim unusedEmp As String = AppUtility.GetEmployeeID
@@ -402,7 +469,10 @@ Partial Class MasterHome
         If Session("SecurityUserRights") IsNot Nothing AndAlso Session("UserType") IsNot Nothing Then Return
 
         Dim userBO As New LoginBusinessObject()
+        Dim rightsTimer As Stopwatch = Stopwatch.StartNew()
         Dim rst As Result = userBO.GetUserRightsNew(Context.User.Identity.Name)
+        rightsTimer.Stop()
+        AddServerTiming("user-rights", rightsTimer.Elapsed.TotalMilliseconds)
         If rst.IsSuccessful Then
             If rst.ResultSet.Tables(0).Rows.Count > 0 Then
                 Session("SecurityUserRights") = rst.ResultSet.Tables(0)
@@ -513,10 +583,34 @@ Partial Class MasterHome
         End If
     End Function
     Private Function IsCurrentPage(url As String) As Boolean
+        If String.IsNullOrEmpty(url) Then Return False
         Dim p As String = ResolveUrl(url)
-        Dim q As Integer = p.IndexOfAny(New Char() {"?"c, "#"c})
-        If q >= 0 Then p = p.Substring(0, q)
-        Return String.Equals(p, _currentPath, StringComparison.OrdinalIgnoreCase)
+        Dim q As Integer = p.IndexOf("?"c)
+        Dim nodePath As String = If(q >= 0, p.Substring(0, q), p)
+        If Not String.Equals(nodePath, _currentPath, StringComparison.OrdinalIgnoreCase) Then
+            Return False
+        End If
+
+        Dim requestStatus As String = If(Request.QueryString("Status"), "")
+        If q < 0 Then
+            ' The same page can back several menu entries (e.g. Pending PO vs Check PO Status).
+            ' The entry without a Status filter only matches when no Status was requested.
+            Return String.IsNullOrEmpty(requestStatus)
+        End If
+
+        Dim nodeStatus As String = ""
+        For Each part As String In p.Substring(q + 1).Split("&"c)
+            Dim kv() As String = part.Split("="c)
+            If kv.Length = 2 AndAlso String.Equals(kv(0), "Status", StringComparison.OrdinalIgnoreCase) Then
+                nodeStatus = kv(1)
+            End If
+        Next
+
+        If nodeStatus <> "" Then
+            Return String.Equals(nodeStatus, requestStatus, StringComparison.OrdinalIgnoreCase)
+        End If
+        ' Other query values (e.g. OperationMode=Add) do not change the active menu entry.
+        Return True
     End Function
 
 #End Region
@@ -530,7 +624,10 @@ Partial Class MasterHome
     Private Sub loadStatupdata()
         If CVBO Is Nothing Then CVBO = New CatalogViewBO()
         Dim rst As New Result()
+        Dim catalogTimer As Stopwatch = Stopwatch.StartNew()
         rst = CVBO.CatalogViewStartUpData()
+        catalogTimer.Stop()
+        AddServerTiming("catalog-startup", catalogTimer.Elapsed.TotalMilliseconds)
         If rst IsNot Nothing AndAlso rst.IsSuccessful AndAlso rst.ResultSet IsNot Nothing AndAlso rst.ResultSet.Tables.Count > 0 Then
             ddlList.DataSource = rst.ResultSet.Tables(0)
             ddlList.DataTextField = "Category_Name"
@@ -539,41 +636,18 @@ Partial Class MasterHome
             ddlList.Items.Insert(0, New ListItem("---Select---", "0"))
         End If
     End Sub
+
+    Private Sub AddServerTiming(metricName As String, elapsedMilliseconds As Double)
+        If Context.User.Identity.IsAuthenticated AndAlso Request.QueryString("perftrace") = "1" Then
+            Response.AppendHeader("Server-Timing", metricName & ";dur=" & elapsedMilliseconds.ToString("0.0", CultureInfo.InvariantCulture))
+        End If
+    End Sub
 #End Region
 
 #Region "Events"
     Sub LoginStatus_LoggingOut(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.LoginCancelEventArgs)
-        Dim currentuser As MembershipUser = Membership.GetUser(Context.User.Identity.Name)
-
-        If UserIsAuthentic = True Then
-            Dim LoginBO As New LoginBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name))
-            Dim UserSessionId As String = Request.Cookies("UserSessionId").Value
-            Dim rst2 As Result = LoginBO.ValidateIsUserLoggedIn(Context.User.Identity.Name, UserSessionId, True)
-        End If
-
-
-        'Dim currentuser As MembershipUser = Membership.GetUser(Context.User.Identity.Name)
-        currentuser.Comment = String.Empty
-        Membership.UpdateUser(currentuser)
-        Dim LogoutBO As New LogoutBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name))
-        LogoutBO.UserID = Context.User.Identity.Name
-        LogoutBO.LogoutDate = Now
-        Dim rst As Result = LogoutBO.UpdateUserLogDetailRecord()
-        Session.Clear()
-        Session.Abandon()
-        Session.RemoveAll()
-        Response.Cookies("UserSessionId").Expires = DateTime.Now.AddMonths(-20)
-        Response.Cookies("ERPSystem.ASPXAUTH").Expires = DateTime.Now.AddMonths(-20)
-        Response.Cookies(AntiXsrfTokenKey).Value = String.Empty
-        Response.Cookies(AntiXsrfTokenKey).Expires = DateTime.Now.AddMonths(-20)
-
-        If Request.Cookies("ASP.NET_SessionId") IsNot Nothing Then
-            Response.Cookies("ASP.NET_SessionId").Value = String.Empty
-            Response.Cookies("ASP.NET_SessionId").Expires = DateTime.Now.AddMonths(-20)
-
-        End If
-
-
+        HashooLogoutHelper.SignOutAndRedirect(Context, AntiXsrfTokenKey)
+        e.Cancel = True
         Response.Redirect("~/login.aspx")
     End Sub
 
@@ -582,7 +656,10 @@ Partial Class MasterHome
 
     Protected Sub Page_Init(ByVal sender As Object, ByVal e As EventArgs)
         Try
+            Dim membershipTimer As Stopwatch = Stopwatch.StartNew()
             currentuser = Membership.GetUser(Context.User.Identity.Name)
+            membershipTimer.Stop()
+            AddServerTiming("membership-user", membershipTimer.Elapsed.TotalMilliseconds)
 
             'First, check for the existence of the Anti-XSS cookie
             Dim requestCookie = Request.Cookies(AntiXsrfTokenKey)
@@ -884,8 +961,13 @@ Partial Class MasterHome
 
     Protected Sub ddlCompany_SelectedIndexChanged(sender As Object, e As System.EventArgs)
         Dim ddlCompany As DropDownList = CType(sender, DropDownList)
-        UserProfileInfo.GetProfile.SetConnectionStringByCompanyID(ddlCompany.SelectedValue)
-        AppUtility.SelectedCompanyID = ddlCompany.SelectedValue
+        Dim selectedCompanyId As Integer
+        If Integer.TryParse(ddlCompany.SelectedValue, selectedCompanyId) Then
+            UserProfileInfo.GetProfile.SetConnectionStringByCompanyID(selectedCompanyId)
+            AppUtility.SelectedCompanyID = selectedCompanyId.ToString()
+            UserProfileInfo.GetProfile.CompanyID = selectedCompanyId
+            sessionContextCompanyId = selectedCompanyId
+        End If
         Response.Redirect("~/Dashboard.aspx")
     End Sub
 #End Region

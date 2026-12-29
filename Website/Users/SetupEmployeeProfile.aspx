@@ -17,6 +17,8 @@
                             <asp:Label ID="lblError" runat="server" CssClass="hashoo-text-danger"></asp:Label>
                         </div>
 
+                        <div class="hashoo-section-title">Personal Information</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= txtEmployeeID.ClientID %>">Employee ID <span class="hashoo-text-danger">*</span></label>
@@ -107,6 +109,8 @@
                             </div>
                         </div>
 
+                        <div class="hashoo-section-title">Reporting &amp; Assignment</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= txtEmpID.ClientID %>">Supervisor ID <span class="hashoo-text-danger">*</span></label>
@@ -148,6 +152,8 @@
                                     CssClass="hashoo-form-control readonly" placeholder="Secondary supervisor name"></asp:TextBox>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Contact Information</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
@@ -235,6 +241,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Account Status</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">

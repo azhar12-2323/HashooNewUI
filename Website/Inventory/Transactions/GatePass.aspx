@@ -65,7 +65,7 @@
 
 
     <!-- Main Content Container with Sidebar Offset -->
-    <div class="hashoo-main-content">
+    <div class="hashoo-main-content hashoo-transaction">
         <div class="hashoo-container">
             <!-- Page Header -->
             <div class="hashoo-page-header d-flex justify-content-between align-items-center">

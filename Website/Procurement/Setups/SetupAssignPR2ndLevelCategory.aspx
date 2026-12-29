@@ -227,6 +227,8 @@
                         <asp:HiddenField ID="hdnPRApprovalCategory_Code" runat="server" />
                         <asp:HiddenField ID="hdnEmployee_Code" ClientIDMode="Static" runat="server" />
 
+                        <div class="hashoo-section-title">Authority Limits</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= txtValueFrom.ClientID %>">Value From <span class="hashoo-text-danger">*</span></label>
@@ -267,6 +269,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Routing Configuration</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">

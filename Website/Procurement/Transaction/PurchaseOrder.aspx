@@ -39,7 +39,11 @@
             flex-wrap: wrap;
             margin-left: -15px;
             margin-right: -15px;
-            margin-bottom: 1rem;
+            margin-bottom: 8px !important;
+        }
+
+        html body form#form1 .hashoo-transaction .hashoo-form-section .row {
+            margin-bottom: 8px !important;
         }
 
         .hashoo-form-section .row.mb-3 {
@@ -73,7 +77,11 @@
             font-size: 14px;
             font-weight: 600;
             color: #333;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
+        }
+
+        html body form#form1 .hashoo-transaction .hashoo-form-label {
+            margin-bottom: 4px !important;
         }
 
         .hashoo-form-control {
@@ -268,7 +276,7 @@
     </div>
 
     <!-- Main Content Container with Sidebar Offset -->
-    <div class="hashoo-main-content">
+    <div class="hashoo-main-content hashoo-transaction">
         <div class="hashoo-container">
             <!-- Page Header -->
             <div class="hashoo-page-header d-flex justify-content-between align-items-center">

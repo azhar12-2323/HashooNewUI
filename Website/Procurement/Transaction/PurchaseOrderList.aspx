@@ -56,7 +56,7 @@
     </style>
 
 
-    <div class="hashoo-main-content">
+    <div class="hashoo-main-content hashoo-transaction">
         <div class="hashoo-container">
 
             <!-- Page Header -->

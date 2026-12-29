@@ -19,28 +19,7 @@ Partial Class MasterPageHome
 
 #Region "Events"
     Sub LoginStatus_LoggingOut(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.LoginCancelEventArgs)
-        Dim currentuser As MembershipUser = Membership.GetUser(Context.User.Identity.Name)
-        If UserIsAuthentic = True Then
-            Dim LoginBO As New LoginBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name))
-            Dim UserSessionId As String = Request.Cookies("UserSessionId").Value
-            Dim rst2 As Result = LoginBO.ValidateIsUserLoggedIn(Context.User.Identity.Name, UserSessionId, True)
-        End If
-        currentuser.Comment = String.Empty
-        Membership.UpdateUser(currentuser)
-        Dim LogoutBO As New LogoutBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name))
-        LogoutBO.UserID = Context.User.Identity.Name
-        LogoutBO.LogoutDate = Now
-        Dim rst As Result = LogoutBO.UpdateUserLogDetailRecord()
-        Session.Clear()
-        Session.Abandon()
-        Session.RemoveAll()
-        Response.Cookies("UserSessionId").Expires = DateTime.Now.AddMonths(-20)
-        Response.Cookies(AntiXsrfTokenKey).Value = String.Empty
-        Response.Cookies(AntiXsrfTokenKey).Expires = DateTime.Now.AddMonths(-20)
-        If Request.Cookies("ASP.NET_SessionId") IsNot Nothing Then
-            Response.Cookies("ASP.NET_SessionId").Value = String.Empty
-            Response.Cookies("ASP.NET_SessionId").Expires = DateTime.Now.AddMonths(-20)
-        End If
+        HashooLogoutHelper.SignOutAndRedirect(Context, AntiXsrfTokenKey)
     End Sub
 
     Protected Sub LoggedInMenu_MenuItemDataBound(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.MenuEventArgs)
@@ -166,7 +145,8 @@ Partial Class MasterPageHome
             Dim rst1 As Result = LoginBO.GetUserSessionId(Context.User.Identity.Name)
             Dim getusersession As String = rst1.ResultSet.Tables(0).Rows(0)(0).ToString()
             getusersession = CryptorEngine.Decrypt(getusersession, True)
-            Dim UserSessionId As String = Request.Cookies("UserSessionId").Value
+            Dim sessionCookie As HttpCookie = Request.Cookies("UserSessionId")
+            Dim UserSessionId As String = If(sessionCookie IsNot Nothing, sessionCookie.Value, String.Empty)
 
             If getusersession <> UserSessionId Then
                 UserIsAuthentic = False

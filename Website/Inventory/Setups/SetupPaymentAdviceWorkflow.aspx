@@ -146,6 +146,8 @@
 
                         <asp:HiddenField ID="hdnPaymentAdviceWorkflow_Id" runat="server" />
 
+                        <div class="hashoo-section-title">Workflow Configuration</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= ddlProperty.ClientID %>">Property <span class="hashoo-text-danger">*</span></label>

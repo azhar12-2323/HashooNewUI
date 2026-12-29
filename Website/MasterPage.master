@@ -14,10 +14,11 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">--%>
 
     <!-- Bootstrap from local -->
-    <link  href='<%= ResolveUrl("~/App_Themes/Main/NewCSS/bootstrap.min.css") %>' rel="stylesheet" />
+    <link href="~/App_Themes/Main/NewCSS/bootstrap.min.css" rel="stylesheet" runat="server" />
     
     <!-- Font Awesome from local (Font Awesome 4.x) - Try full version -->
-    <link href='<%= ResolveUrl("~/App_Themes/Main/newCssAssets/fonts/css/font-awesome.css") %>' rel="stylesheet" type="text/css" />
+    <link href="~/App_Themes/Main/newCssAssets/fonts/css/font-awesome.css" rel="stylesheet" type="text/css" runat="server" />
+    <link href="~/Assets/css/hashoo-transaction-forms.css" rel="stylesheet" type="text/css" runat="server" />
 
     <style>
         /* CRITICAL: Override Bootstrap bg-dark and text-white classes on sidebar */
@@ -287,81 +288,7 @@
             opacity: 1 !important;
         }
 
-        /* Small screens: sidebar sits above the page content */
-        @media (max-width: 992px) {
-            .p2p-layout {
-                display: block;
-            }
-
-                .sidebar .nav-link i.fas:not(.fa-chevron-down) {
-                    width: 20px;
-                    text-align: center;
-                    margin-right: 8px;
-                    font-size: 14px;
-            .p2p-sidebar {
-                width: auto;
-                margin: 0 0 10px 0;
-            }
-        }
-                    color: inherit !important;
-                }
-
-                .sidebar .nav-link .fa-chevron-down {
-                    font-size: 11px;
-                    transition: transform 0.2s;
-                    color: inherit !important;
-                }
-
-            .sidebar .show .fa-chevron-down {
-                transform: rotate(180deg);
-            }
-            /* Nested menu styling */
-            .sidebar .nav-link + .collapse .nav-link,
-            .sidebar .nav-link + .collapsing .nav-link {
-                padding: 0.5rem 1rem 0.5rem 3rem;
-                font-size: 0.85rem;
-                background: rgba(0, 0, 0, 0.02) !important;
-                color: #495057 !important;
-            }
-
-            .sidebar .nav-link + .collapse .collapse .nav-link,
-            .sidebar .nav-link + .collapsing .collapsing .nav-link {
-                padding: 0.4rem 1rem 0.4rem 3.8rem;
-                font-size: 0.8rem;
-                background: rgba(0, 0, 0, 0.01) !important;
-                color: #6c757d !important;
-            }
-            
-            /* Override Bootstrap text-white on all nav elements */
-            .sidebar.text-white .nav-link,
-            .sidebar.text-white .nav-link span,
-            .sidebar.text-white .nav-item,
-            .sidebar.text-white a {
-                color: #2c3e50 !important;
-            }
-            
-            .sidebar.text-white .nav-link:hover {
-                color: #0d6efd !important;
-            }
-            
-            .sidebar.text-white .nav-link.active {
-                color: #2c3e50 !important;
-                background-color: transparent !important;
-            }
-            
-            /* Force text color for all submenu items */
-            .sidebar .nav-link.text-dark {
-                color: #495057 !important;
-                background-color: transparent !important;
-            }
-
-                .sidebar .nav-link.text-dark:hover {
-                    color: #0d6efd !important;
-                    background-color: rgba(13, 110, 253, 0.05) !important;
-                }
-
-        color: #6c757d;
-        }
+        /* Sidebar responsive styles now live in the "P2P App Shell" block at the end of the page head. */
         /* Margin spacing for nested levels */
         .sidebar .ms-2 {
             margin-left: 1rem !important;
@@ -914,8 +841,8 @@
     </style>
 
     <!-- Hashoo ERP Standardized Styles -->
-    <link href='<%= ResolveUrl("~/Assets/css/hashoo-forms-standard.css") %>' rel="stylesheet" type="text/css" />
-    <link href='<%= ResolveUrl("~/App_Themes/Main/CSS/new-gui.css") %>' rel="stylesheet" type="text/css" />
+    <link href="~/Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" runat="server" />
+    <link href="~/App_Themes/Main/CSS/new-gui.css" rel="stylesheet" type="text/css" runat="server" />
     <style type="text/css">
         .ModalPopupBG {
             background-color: rgba(0, 125, 197, 0.55) !important;
@@ -940,117 +867,271 @@
             </div>
 
 
-    <!-- Backup inline styles to ensure loading -->
+    <!-- ============================================================
+         P2P APP SHELL: responsive layout + modern left sidebar navigation
+         Loaded last so it wins the cascade over theme/Bootstrap defaults.
+         ============================================================ -->
     <style>
-        /* Hashoo Forms - Inline Backup Styles */
-        .hashoo-main-content {
-            margin-left: 280px !important;
-            min-height: calc(100vh - 105px) !important;
-            background-color: #f8f9fa !important;
-            padding: 0px !important;
+        :root {
+            --p2p-sidebar-width: 256px;
+            --p2p-brand: #0d6efd;
+            --p2p-brand-deep: #0b57d0;
+            --p2p-brand-soft: #e8f0fe;
+            --p2p-text: #2c3e50;
+            --p2p-muted: #6c757d;
+            --p2p-border: #e5e9f0;
+            --p2p-hover: #f2f6fc;
+            --p2p-surface: #ffffff;
         }
 
-        .hashoo-container {
-            max-width: 1400px !important;
-            margin: 0 auto !important;
-            padding: 0 40px !important;
+        html, body { height: 100%; }
+        body { min-height: 100vh; }
+        body.bg-light { background-color: #f4f6fa !important; }
+
+        /* ---------- App layout ---------- */
+        .p2p-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            width: 100%;
+            padding: 12px 16px 72px 16px;
+            box-sizing: border-box;
         }
 
-        .hashoo-page-title {
-            font-size: 2rem !important;
-            font-weight: 700 !important;
-            color: #495057 !important;
-            margin-bottom: 0.5rem !important;
+        .p2p-content {
+            flex: 1 1 auto;
+            min-width: 0;
         }
 
-        .hashoo-page-subtitle {
-            color: #6c757d !important;
-            font-size: 16px !important;
-            margin-bottom: 0 !important;
+        /* Pages built for the old fixed 280px sidebar add their own left margin. */
+        .p2p-content .hashoo-main-content,
+        .p2p-content .content-wrapper {
+            margin-left: 0 !important;
+            box-sizing: border-box;
+            max-width: 100%;
         }
 
-        .hashoo-card {
-            background: #ffffff !important;
-            border: 1px solid #dee2e6 !important;
-            border-radius: 12px !important;
-            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15) !important;
-            margin-bottom: 1.5rem !important;
+        /* ---------- Sidebar shell ---------- */
+        .p2p-sidebar {
+            flex: 0 0 var(--p2p-sidebar-width);
+            width: var(--p2p-sidebar-width);
+            box-sizing: border-box;
+            background: var(--p2p-surface);
+            border: 1px solid var(--p2p-border);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(16, 24, 40, .06);
+            padding: 10px 8px 14px;
+            position: sticky;
+            top: 12px;
+            align-self: flex-start;
+            max-height: calc(100vh - 136px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
         }
 
-        .hashoo-card-body {
-            padding: 40px !important;
-            background: #ffffff !important;
-        }
+        .p2p-sidebar::-webkit-scrollbar { width: 6px; }
+        .p2p-sidebar::-webkit-scrollbar-track { background: transparent; }
+        .p2p-sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        .p2p-sidebar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        .hashoo-form-control {
-            height: 56px !important;
-            min-height: 56px !important;
-            padding: 14px 16px !important;
-            font-size: 16px !important;
-            line-height: 1.5 !important;
-            border: 1px solid #ced4da !important;
-            border-radius: 6px !important;
-            background-color: white !important;
-            width: 100% !important;
-            display: block !important;
-        }
+        /* ---------- Sidebar list + links ---------- */
+        .p2p-sidebar ul { list-style: none; margin: 0; padding: 0; }
+        .p2p-sidebar li { margin: 0; padding: 0; list-style: none; }
 
-            .hashoo-form-control.readonly {
-                background-color: #e9ecef !important;
-            }
-
-        .hashoo-form-label {
-            font-size: 16px !important;
-            font-weight: 600 !important;
-            color: #212529 !important;
-            margin-bottom: 8px !important;
-            display: block !important;
-        }
-
-            .hashoo-form-label.required::after {
-                content: " *" !important;
-                color: #dc3545 !important;
-            }
-
-        .hashoo-btn {
-            height: 56px !important;
-            min-height: 56px !important;
-            padding: 14px 32px !important;
-            font-size: 16px !important;
-            font-weight: 600 !important;
-            border-radius: 28px !important;
+        .p2p-sidebar a {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 9px 10px;
+            margin: 1px 0;
             border: none !important;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
-            min-width: 140px !important;
-            cursor: pointer !important;
+            border-radius: 8px;
+            background-color: transparent !important;
+            font-size: 13.5px;
+            line-height: 1.35;
+            font-weight: 500;
+            color: var(--p2p-text) !important;
+            text-decoration: none !important;
+            cursor: pointer;
+            transition: background-color .16s ease, color .16s ease;
         }
 
-        .hashoo-btn-primary {
-            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
-            color: white !important;
+        .p2p-sidebar a:hover {
+            background-color: var(--p2p-hover) !important;
+            color: var(--p2p-brand-deep) !important;
         }
 
-        .hashoo-mb-3 {
-            margin-bottom: 1rem !important;
+        .p2p-sidebar a:focus-visible {
+            outline: 2px solid rgba(13, 110, 253, .45);
+            outline-offset: 1px;
         }
 
-        .hashoo-mb-4 {
-            margin-bottom: 1.5rem !important;
+        .p2p-sidebar a > i.p2p-ico {
+            flex: 0 0 18px;
+            width: 18px;
+            margin-top: 1px;
+            text-align: center;
+            font-size: 14px;
+            color: #7b8794 !important;
+            transition: color .16s ease;
         }
 
-        .hashoo-text-center {
-            text-align: center !important;
+        .p2p-sidebar a:hover > i.p2p-ico { color: var(--p2p-brand) !important; }
+
+        .p2p-sidebar a > span {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
-        .hashoo-text-danger {
-            color: #dc3545 !important;
+        .p2p-sidebar a > i.p2p-chev {
+            flex: 0 0 auto;
+            margin-left: auto;
+            padding-left: 6px;
+            margin-top: 3px;
+            font-size: 10px;
+            color: #98a2b3 !important;
+            transition: transform .2s ease, color .16s ease;
         }
 
-        @media (max-width: 768px) {
-            .hashoo-main-content {
-                margin-left: 0 !important;
-                padding-top: 60px !important;
+        .p2p-sidebar li.p2p-top { margin-bottom: 2px; }
+        .p2p-sidebar li.p2p-top > a { font-weight: 600; }
+
+        /* Active page link */
+        .p2p-sidebar a.active,
+        .p2p-sidebar a.active:hover,
+        .p2p-sidebar a.active:focus {
+            background-color: var(--p2p-brand-soft) !important;
+            color: var(--p2p-brand-deep) !important;
+            font-weight: 600 !important;
+            box-shadow: inset 3px 0 0 var(--p2p-brand);
+        }
+
+        .p2p-sidebar a.active > i.p2p-ico { color: var(--p2p-brand-deep) !important; }
+
+        /* Group that contains the current page */
+        .p2p-sidebar li.has-active > a.p2p-toggle {
+            background-color: #f4f8ff !important;
+            color: var(--p2p-brand-deep) !important;
+        }
+
+        .p2p-sidebar li.has-active > a.p2p-toggle > i.p2p-ico { color: var(--p2p-brand-deep) !important; }
+
+        /* Expand / collapse groups (smooth max-height animation) */
+        .p2p-sidebar li.open > a > i.p2p-chev {
+            transform: rotate(180deg);
+            color: var(--p2p-brand) !important;
+        }
+
+        .p2p-sidebar ul.p2p-sub {
+            display: block;
+            overflow: hidden;
+            max-height: 0;
+            visibility: hidden;
+            margin: 0 0 0 10px;
+            padding: 0 0 0 10px;
+            background-color: transparent !important;
+            border-left: 1px solid var(--p2p-border);
+            transition: max-height .22s ease, visibility .22s ease;
+        }
+
+        .p2p-sidebar li.open > ul.p2p-sub,
+        .p2p-sidebar ul.p2p-sub.p2p-static { max-height: 3000px; visibility: visible; }
+
+        .p2p-sidebar li.open > ul.p2p-sub { padding-bottom: 4px; }
+
+        .p2p-sidebar ul.p2p-sub a {
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        .p2p-sidebar ul.p2p-sub a > i.p2p-ico {
+            flex: 0 0 16px;
+            width: 16px;
+            font-size: 12px;
+        }
+
+        .p2p-sidebar ul.p2p-sub a.active {
+            box-shadow: inset 2px 0 0 var(--p2p-brand);
+        }
+
+        .p2p-sidebar ul.p2p-sub ul.p2p-sub {
+            margin-left: 6px;
+            padding-left: 8px;
+        }
+
+        /* ---------- Mobile drawer ---------- */
+        .p2p-navbar,
+        .p2p-navbar > .container-fluid,
+        .p2p-navbar .dropdown {
+            overflow: visible !important;
+        }
+
+        .p2p-navbar { position: relative; z-index: 1070; }
+        .p2p-navbar .dropdown-menu { z-index: 1080; }
+        #p2pDropdownMenuToggle,
+        #p2pDropdownMenuToggle:hover,
+        #p2pDropdownMenuToggle:focus {
+            display: block !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            min-height: 0 !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: var(--bs-dropdown-item-padding-y) var(--bs-dropdown-item-padding-x) !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            color: var(--bs-dropdown-link-color) !important;
+            box-shadow: none !important;
+            font: inherit !important;
+            text-align: left !important;
+        }
+
+        .p2p-sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, .45);
+            z-index: 1055;
+        }
+
+        .p2p-sidebar-backdrop.show { display: block; }
+
+        @media (max-width: 991.98px) {
+            .p2p-layout { padding: 10px 10px 72px 10px; gap: 0; }
+
+            .p2p-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 284px;
+                max-width: 86vw;
+                height: 100vh;
+                max-height: none;
+                z-index: 1060;
+                margin: 0;
+                border: 0;
+                border-right: 1px solid var(--p2p-border);
+                border-radius: 0;
+                transform: translateX(-102%);
+                transition: transform .24s ease;
+                box-shadow: 0 10px 30px rgba(15, 23, 42, .25);
             }
+
+            .p2p-sidebar.p2p-open { transform: translateX(0); }
+        }
+
+        @media (max-width: 575.98px) {
+            .p2p-layout { padding: 8px 8px 72px 8px; }
         }
     </style>
 
@@ -1063,26 +1144,32 @@
 
     <%-- <div class="d-flex">--%>
     <!-- Side Menu -->
-    <form id="form1" runat="server" style="overflow: hidden; min-height: calc(100vh - 46px);" autocomplete="off">
+    <form id="form1" runat="server" style="overflow-x: clip; overflow-y: visible; min-height: calc(100vh - 46px);" autocomplete="off">
 
         <asp:ToolkitScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true" AsyncPostBackTimeout="360000"></asp:ToolkitScriptManager>
         <asp:SiteMapDataSource ID="MainMenuDataSource" runat="server" ShowStartingNode="false" SiteMapProvider="WebsitemapProvider" />
 
-        <nav class="navbar navbar-expand navbar-dark" style="background-color: #35465C;">
+        <nav class="navbar navbar-expand navbar-dark p2p-navbar" style="background-color: #35465C;">
             <div class="container-fluid px-3">
-                <a class="navbar-brand d-flex align-items-center" href="#">
-                    <img src="../../Images/newImageAssets/layout_01.jpg" alt="Logo" width="30" height="30" class="me-2">
+                <a class="navbar-brand d-flex align-items-center" href='<%= ResolveUrl("~/Dashboard.aspx") %>'>
+                    <img src='<%= ResolveUrl("~/Images/newImageAssets/layout_01.jpg") %>' alt="Logo" width="30" height="30" class="me-2">
                     <span class="d-none d-sm-inline">Procure-To-Pay</span>
                 </a>
 
                 <div class="dropdown ms-auto">
                     <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
                         id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                        <img src="../../App_Themes/Main/img/people.png" alt="Profile" width="32" height="32" class="rounded-circle me-2">
+                        <img src='<%= ResolveUrl("~/App_Themes/Main/img/people.png") %>' alt="Profile" width="32" height="32" class="rounded-circle me-2">
                         <span class="d-none d-sm-inline"><%= Context.User.Identity.Name%></span>
                     </a>
 
                     <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown">
+                        <li class="d-lg-none">
+                            <button type="button" class="dropdown-item" id="p2pDropdownMenuToggle" aria-controls="p2pSidebar" aria-expanded="false">
+                                Open navigation
+                            </button>
+                        </li>
+                        <li class="d-lg-none"><hr class="dropdown-divider" /></li>
                         <li>
                             <asp:LoginStatus ID="LoginStatus1" runat="server"
                                 LogoutText='<i class="fa fa-sign-out me-2"></i> Sign Out'
@@ -1097,6 +1184,7 @@
         <%-- Sidebar (left) + page content (right) --%>
         <div class="p2p-layout">
             <asp:Literal ID="litSidebar" runat="server" EnableViewState="false"></asp:Literal>
+            <div class="p2p-sidebar-backdrop" id="p2pSidebarBackdrop"></div>
             <div class="p2p-content">
                 <asp:ContentPlaceHolder ID="BodyContentPlaceHolder" runat="server">
                 </asp:ContentPlaceHolder>
@@ -1182,7 +1270,7 @@
             </div>
             <div>
                 <span class="text-muted">Powered by </span>
-                <img src="../App_Themes/Main/img/TejariLogo.png" alt="Tejari" height="20">
+                <img src='<%= ResolveUrl("~/App_Themes/Main/img/TejariLogo.png") %>' alt="Tejari" height="20">
             </div>
         </div>
     </footer>
@@ -1301,15 +1389,61 @@
             return false;
         }
 
+        function p2pOpenSidebar() {
+            $('.p2p-sidebar').addClass('p2p-open');
+            $('#p2pSidebarBackdrop').addClass('show');
+            $('#p2pDropdownMenuToggle').attr('aria-expanded', 'true');
+        }
+
+        function p2pCloseSidebar() {
+            $('.p2p-sidebar').removeClass('p2p-open');
+            $('#p2pSidebarBackdrop').removeClass('show');
+            $('#p2pDropdownMenuToggle').attr('aria-expanded', 'false');
+        }
+
         $(document).ready(function () {
 
             // ===== Sidebar: expand / collapse groups =====
             $(document).on('click', '.p2p-sidebar a.p2p-toggle', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
-                $(this).closest('li').toggleClass('open');
+                var $li = $(this).closest('li');
+                $li.toggleClass('open');
+                $(this).attr('aria-expanded', $li.hasClass('open') ? 'true' : 'false');
                 return false;
             });
+
+            // ===== Sidebar: mobile drawer from the profile menu =====
+            $(document).on('click', '#p2pDropdownMenuToggle', function (e) {
+                e.preventDefault();
+                p2pOpenSidebar();
+            });
+
+            $(document).on('click', '#p2pSidebarBackdrop', function (e) {
+                e.preventDefault();
+                p2pCloseSidebar();
+            });
+
+            $(document).on('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    p2pCloseSidebar();
+                }
+            });
+
+            // Close the mobile drawer when a navigation link is followed
+            $(document).on('click', '.p2p-sidebar a:not(.p2p-toggle):not(.p2p-catalogue)', function () {
+                p2pCloseSidebar();
+            });
+
+            // Keep the highlighted menu item visible inside the scrollable sidebar
+            var $activeItem = $('.p2p-sidebar a.active').first();
+            if ($activeItem.length && $('.p2p-sidebar')[0]) {
+                var sidebarEl = $('.p2p-sidebar')[0];
+                var itemTop = $activeItem[0].offsetTop;
+                if (itemTop > sidebarEl.clientHeight - 80) {
+                    sidebarEl.scrollTop = itemTop - Math.round(sidebarEl.clientHeight / 2);
+                }
+            }
 
             // ===== Sidebar: "Catalogue" opens the catalogue popup (same as the old top menu) =====
             $(document).on('click', '.p2p-sidebar a.p2p-catalogue, .p2p-sidebar a', function (e) {

@@ -17,7 +17,9 @@
         .row.mb-4 [class*="col-"] { padding-right: 20px !important; padding-left: 0 !important; }
         .row.mb-4 [class*="col-"]:last-child { padding-right: 0 !important; }
 
-        .mc-label { margin-bottom: 10px; font-size: 16px; font-weight: 700; color: #212529; display: block; }
+        #form1 .hashoo-transaction .row.mb-4 { margin-bottom: 8px !important; }
+        .mc-label { margin-bottom: 4px; font-size: 13px; font-weight: 600; color: #374151; display: block; }
+        #form1 .hashoo-transaction .mc-label { margin-bottom: 4px !important; font-size: 13px !important; }
 
         [id$="ddlSupplier"], [id$="ddlOverGroupCategory"] {
             max-width: 100% !important; width: 100% !important;
@@ -82,7 +84,7 @@
     <asp:UpdatePanel ID="UpdatePanel211" runat="server">
         <ContentTemplate>
 
-            <div class="hashoo-main-content">
+            <div class="hashoo-main-content hashoo-transaction">
                 <div class="hashoo-container">
 
                     <!-- Page Header -->
@@ -187,7 +189,7 @@
 
                     <!-- Main Form Card -->
                     <div class="row mb-3">
-                        <div class="col-lg-11 col-xl-10 mx-auto">
+                        <div class="col-12">
                             <div class="hashoo-card">
                                 <div class="hashoo-card-body">
 

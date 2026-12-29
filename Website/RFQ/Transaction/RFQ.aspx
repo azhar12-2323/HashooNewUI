@@ -103,7 +103,7 @@
         }
     </style>
 
-
+    <div class="hashoo-transaction">
     <div class="content-header">
         <p>
             RFQ (Request For Quotation)
@@ -2669,6 +2669,7 @@
             }
         };
     </script>
+    </div>
 </asp:Content>
 
 

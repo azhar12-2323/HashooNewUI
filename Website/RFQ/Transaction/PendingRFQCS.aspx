@@ -18,7 +18,7 @@
         .pending-rfq .report-pagination {text-align:center;margin:20px 0 10px;}
     </style>
 
-    <div class="hashoo-main-content pending-rfq">
+    <div class="hashoo-main-content hashoo-transaction pending-rfq">
         <div class="hashoo-container">
             <div class="hashoo-page-header">
                 <h4 class="hashoo-page-title">Pending RFQ Comparative Statement</h4>

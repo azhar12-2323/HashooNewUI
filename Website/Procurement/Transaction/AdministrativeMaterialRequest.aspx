@@ -31,7 +31,8 @@
         .pr-ui .mb-0 { margin-bottom: 0 !important; }
         .pr-ui .mb-1 { margin-bottom: 4px !important; }
         .pr-ui .mb-3 { margin-bottom: 16px !important; }
-        .pr-ui .mb-4 { margin-bottom: 24px !important; }
+        .pr-ui .mb-4 { margin-bottom: 8px !important; }
+        #form1 .hashoo-transaction.pr-ui .row.mb-4 { margin-bottom: 8px !important; }
         .pr-ui .mt-4 { margin-top: 24px !important; }
         .pr-ui .me-2 { margin-right: 8px !important; }
         .pr-ui .d-flex { display: flex; }
@@ -55,7 +56,7 @@
         /* ---- cards ---- */
         .pr-ui .hashoo-card { background: #fff; border: 1px solid #e6e9ee; border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); margin-bottom: 16px; }
         .pr-ui .hashoo-card-body { padding: 20px; }
-        .pr-ui .pr-label { margin-bottom: 8px; font-size: 14px; color: #212529 !important; font-weight: 600 !important; display: block; }
+        .pr-ui .pr-label { margin-bottom: 4px; font-size: 14px; color: #212529 !important; font-weight: 600 !important; display: block; }
 
         /* ---- inputs ---- */
         .pr-ui .hashoo-form-control {
@@ -290,7 +291,7 @@
         }
     </style>
 
-    <div class="hashoo-main-content pr-ui">
+    <div class="hashoo-main-content hashoo-transaction pr-ui">
         <div class="hashoo-container">
 
             <asp:UpdatePanel ID="upMain" runat="server">

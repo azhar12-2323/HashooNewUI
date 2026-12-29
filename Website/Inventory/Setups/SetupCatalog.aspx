@@ -211,6 +211,9 @@
                 <asp:TextBox ID="txtCatalogID" runat="server" SkinID="small-textboxNumeric" MaxLength="5"
                     ReadOnly="True" Visible="false"></asp:TextBox>
                 <asp:UpdatePanel ID="UpdatePanel2" runat="server" Visible="false"><ContentTemplate></ContentTemplate></asp:UpdatePanel>
+
+                <div class="hashoo-section-title">Catalogue Details</div>
+
                 <div class="row hashoo-mb-4">
                     <div class="col-md-6">
                         <label class="hashoo-form-label" for="<%= txtBranch.ClientID %>">
@@ -268,6 +271,8 @@
                         </asp:UpdatePanel>
                     </div>
                 </div>
+
+                <div class="hashoo-section-title">Validity &amp; Supplier</div>
 
                 <div class="row hashoo-mb-4">
                     <div class="col-md-6">

@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="RFQProject.aspx.cs" Inherits="RFQ_Setups_RFQProject" %>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="BodyContentPlaceHolder" Runat="Server">
+    <div class="hashoo-transaction">
      <div class="content-header">
         <p>
             RFQ Project
@@ -83,5 +84,6 @@
             </td>
         </tr>
     </table>
+    </div>
 </asp:Content>
 

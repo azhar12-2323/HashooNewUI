@@ -162,7 +162,7 @@
             .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:nth-child(n) { grid-column: 1; grid-row: auto; }
         }
     </style>
-    <div class="hashoo-main-content">
+    <div class="hashoo-main-content hashoo-transaction">
         <div class="hashoo-container hashoo-supplier-page">
 
 

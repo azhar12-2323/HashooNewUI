@@ -10,7 +10,7 @@
         .rfq-basic .rfq-actions { text-align:center; margin-top:12px; }
         .rfq-basic .rfq-page-title { font-size:28px; color:#343a40; }
     </style>
-    <div class="hashoo-main-content rfq-basic">
+    <div class="hashoo-main-content hashoo-transaction rfq-basic">
         <div class="hashoo-container">
             <div class="hashoo-page-header">
                 <h4 class="hashoo-page-title rfq-page-title">RFQ (Request For Quotation)</h4>

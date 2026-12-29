@@ -63,7 +63,7 @@
             height: 30px !important;
         }
     </style>
-    <div class="hashoo-main-content store-return-page">
+    <div class="hashoo-main-content hashoo-transaction store-return-page">
         <div class="hashoo-container">
             <div class="hashoo-page-header">
                 <h4 class="hashoo-page-title mb-1">Store Return</h4>

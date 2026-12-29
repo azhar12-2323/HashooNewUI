@@ -5,10 +5,10 @@
     <asp:UpdatePanel ID="updtMrrList" runat="server">
         <ContentTemplate>
 
-            <div class="content-header">
+            <div class="content-header hashoo-transaction">
                 <p>Recipe List</p>
             </div>
-            <table class="tbl-content" style="position: relative; top: -9px;">
+            <table class="tbl-content hashoo-transaction" style="position: relative; top: -9px;">
                 <tr>
                     <td colspan="4">
                         <asp:UpdatePanel ID="UpdatePanel5" runat="server">

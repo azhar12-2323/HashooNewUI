@@ -138,7 +138,7 @@
         }
     </script>
 
-    <div class="hashoo-main-content pr-ui">
+    <div class="hashoo-main-content hashoo-transaction pr-ui">
         <div class="hashoo-container">
 
             <asp:UpdatePanel ID="updtProcurmentRequestList" runat="server">

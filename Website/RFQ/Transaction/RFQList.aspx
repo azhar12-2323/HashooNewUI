@@ -28,7 +28,7 @@
         @media(max-width:991px) { .rfq-list .rfq-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
         @media(max-width:600px) { .rfq-list .rfq-filters { grid-template-columns:minmax(0,1fr); } }
     </style>
-    <div class="hashoo-main-content rfq-list">
+    <div class="hashoo-main-content hashoo-transaction rfq-list">
       <div class="hashoo-container">
         <div class="hashoo-page-header">
           <h4 class="hashoo-page-title">RFQ List</h4>

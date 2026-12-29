@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="RFQSupplierResponse.aspx.cs" Inherits="RFQ_Transaction_RFQSupplierResponse" %>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
- 
+    <div class="hashoo-transaction">
     <table>
         <tr>
             <td colspan="4">
@@ -206,5 +206,6 @@
                         </asp:GridView>
             </div>
     
+    </div>
 </asp:Content>
 

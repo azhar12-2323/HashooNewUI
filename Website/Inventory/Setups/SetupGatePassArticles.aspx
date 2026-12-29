@@ -141,6 +141,8 @@
                         <asp:HiddenField ID="hdnItemArticle" runat="server" />
                         <asp:HiddenField ID="hdnSubArticleId" runat="server" />
 
+                        <div class="hashoo-section-title">Classification</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= txtProperty.ClientID %>">Property</label>
@@ -188,6 +190,8 @@
                                 </asp:UpdatePanel>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Item Details</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">

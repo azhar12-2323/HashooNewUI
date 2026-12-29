@@ -182,6 +182,8 @@
                             ControlToValidate="txtBranchID" ErrorMessage="Branch ID is required"
                             EnableClientScript="False" Display="Dynamic" Enabled="false">*</asp:RequiredFieldValidator>
 
+                        <div class="hashoo-section-title">Property Details</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <label class="hashoo-form-label" for="<%= txtBranchName.ClientID %>">
@@ -242,6 +244,8 @@
                                 </asp:UpdatePanel>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Contact Information</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">

@@ -18,7 +18,7 @@
         .supplier-coa-page .hashoo-table .hiddencol { display: none !important; }
         @media (max-width: 768px) { .supplier-coa-page .hashoo-card-body { padding: 20px; } }
     </style>
-    <div class="hashoo-main-content supplier-coa-page">
+    <div class="hashoo-main-content hashoo-transaction supplier-coa-page">
         <div class="hashoo-container">
             <div class="hashoo-page-header">
                 <h4 class="hashoo-page-title">Setup Supplier Mapping with COA</h4>

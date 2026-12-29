@@ -2,6 +2,7 @@
     AutoEventWireup="true" CodeFile="ManageRecipe.aspx.cs" Inherits="Recipe_ManageRecipe" Theme="Main" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="bodyContentPlaceHolder" runat="server">
+    <div class="hashoo-transaction">
     <div class="content-header">
         <p>Recipe Costing</p>
     </div>
@@ -695,4 +696,5 @@
     </script>
 
 
+    </div>
 </asp:Content>

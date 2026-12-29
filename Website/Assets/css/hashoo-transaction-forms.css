@@ -1,0 +1,477 @@
+/* Shared presentation layer for operational transaction entry forms. */
+.hashoo-transaction {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.hashoo-transaction,
+.hashoo-transaction * {
+    box-sizing: border-box;
+}
+
+.hashoo-transaction .hashoo-container,
+.hashoo-transaction.hashoo-container {
+    width: 100% !important;
+    max-width: 1540px !important;
+    padding-right: 18px !important;
+    padding-left: 18px !important;
+}
+
+.hashoo-transaction .hashoo-page-header {
+    margin: 0 0 12px !important;
+    padding: 10px 0 !important;
+}
+
+.hashoo-transaction .hashoo-page-title {
+    margin-bottom: 3px !important;
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+}
+
+.hashoo-transaction .hashoo-page-subtitle {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+.hashoo-transaction .hashoo-card {
+    margin-bottom: 12px !important;
+}
+
+.hashoo-transaction .hashoo-card-body {
+    padding: 16px 18px !important;
+}
+
+.hashoo-transaction .hashoo-form-section {
+    padding: 4px 0 !important;
+}
+
+.hashoo-transaction .hashoo-form-section .row,
+.hashoo-transaction .row {
+    margin-bottom: 10px !important;
+}
+
+.hashoo-transaction .hashoo-form-group,
+.hashoo-transaction .form-group {
+    margin-bottom: 8px !important;
+}
+
+.hashoo-transaction .hashoo-form-label,
+.hashoo-transaction label:not(.form-check-label),
+.hashoo-transaction .tdRight {
+    margin-bottom: 4px !important;
+    color: #374151 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+}
+
+.hashoo-transaction .hashoo-form-label.required::after {
+    content: " *";
+    color: #dc3545;
+}
+
+.hashoo-transaction input[type="text"],
+.hashoo-transaction input[type="number"],
+.hashoo-transaction input[type="date"],
+.hashoo-transaction input[type="time"],
+.hashoo-transaction input[type="email"],
+.hashoo-transaction input[type="password"],
+.hashoo-transaction select,
+.hashoo-transaction textarea,
+.hashoo-transaction .hashoo-form-control {
+    width: 100%;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.hashoo-transaction textarea,
+.hashoo-transaction textarea.hashoo-form-control {
+    height: auto !important;
+    min-height: 76px;
+    resize: vertical;
+}
+
+.hashoo-transaction input[type="checkbox"],
+.hashoo-transaction input[type="radio"] {
+    width: auto;
+    min-height: 0;
+    margin-right: 5px;
+}
+
+.hashoo-transaction input:focus,
+.hashoo-transaction select:focus,
+.hashoo-transaction textarea:focus,
+.hashoo-transaction .hashoo-form-control:focus {
+    border-color: #5b9bd5 !important;
+    outline: 0 !important;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, .13) !important;
+}
+
+.hashoo-transaction input[readonly],
+.hashoo-transaction input[disabled],
+.hashoo-transaction select[disabled],
+.hashoo-transaction textarea[readonly],
+.hashoo-transaction .hashoo-form-control[readonly],
+.hashoo-transaction .hashoo-form-control[disabled] {
+    background-color: #f1f5f9 !important;
+    color: #64748b !important;
+}
+
+.hashoo-transaction .tbl-content-cms > tbody > tr > td,
+.hashoo-transaction table.hashoo-form-table > tbody > tr > td {
+    padding: 6px 8px !important;
+    vertical-align: middle;
+}
+
+.hashoo-transaction input[type="submit"],
+.hashoo-transaction input[type="button"],
+.hashoo-transaction button:not(.nav-link),
+.hashoo-transaction .hashoo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    min-width: 84px;
+    min-height: 36px !important;
+    margin: 0 6px 4px 0 !important;
+    padding: 0 14px !important;
+    border: 1px solid #0d6efd !important;
+    border-radius: 5px !important;
+    background: #0d6efd !important;
+    color: #fff !important;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.hashoo-transaction input[type="submit"]:hover,
+.hashoo-transaction input[type="button"]:hover,
+.hashoo-transaction button:not(.nav-link):hover,
+.hashoo-transaction .hashoo-btn:hover {
+    border-color: #0b5ed7 !important;
+    background: #0b5ed7 !important;
+    color: #fff !important;
+}
+
+.hashoo-transaction .hashoo-btn-secondary,
+.hashoo-transaction input[id*="Cancel"],
+.hashoo-transaction input[id*="Reset"],
+.hashoo-transaction input[value="Cancel"],
+.hashoo-transaction input[value="Back"],
+.hashoo-transaction input[value="Reset"] {
+    border-color: #cbd5e1 !important;
+    background: #fff !important;
+    color: #374151 !important;
+}
+
+.hashoo-transaction .hashoo-btn-secondary:hover,
+.hashoo-transaction input[id*="Cancel"]:hover,
+.hashoo-transaction input[id*="Reset"]:hover,
+.hashoo-transaction input[value="Cancel"]:hover,
+.hashoo-transaction input[value="Back"]:hover,
+.hashoo-transaction input[value="Reset"]:hover {
+    border-color: #94a3b8 !important;
+    background: #f1f5f9 !important;
+    color: #1f2937 !important;
+}
+
+.hashoo-transaction .hashoo-btn-success,
+.hashoo-transaction input[id*="Approve"],
+.hashoo-transaction input[id*="Confirm"],
+.hashoo-transaction input[value*="Approve"],
+.hashoo-transaction input[value*="Confirm"] {
+    border-color: #198754 !important;
+    background: #198754 !important;
+    color: #fff !important;
+}
+
+.hashoo-transaction .hashoo-btn-danger,
+.hashoo-transaction input[id*="Delete"],
+.hashoo-transaction input[id*="Reject"],
+.hashoo-transaction input[id*="DisApproved"],
+.hashoo-transaction input[value*="Delete"],
+.hashoo-transaction input[value*="Reject"] {
+    border-color: #dc3545 !important;
+    background: #dc3545 !important;
+    color: #fff !important;
+}
+
+.hashoo-transaction .hashoo-validation-error,
+.hashoo-transaction .error,
+.hashoo-transaction span[id*="rfv"],
+.hashoo-transaction span[id*="rev"],
+.hashoo-transaction span[id*="cv"] {
+    display: block !important;
+    margin-top: 3px;
+    color: #b42318 !important;
+    font-size: 12px !important;
+    line-height: 1.35;
+}
+
+.hashoo-transaction .hashoo-validation-summary {
+    margin: 0 0 10px !important;
+    padding: 9px 12px !important;
+    border: 1px solid #fecdca;
+    border-radius: 5px;
+    background: #fef3f2;
+    color: #b42318;
+    font-size: 13px;
+}
+
+@media (max-width: 767.98px) {
+    .hashoo-transaction .hashoo-container {
+        padding-right: 12px !important;
+        padding-left: 12px !important;
+    }
+
+    .hashoo-transaction .hashoo-card-body {
+        padding: 12px !important;
+    }
+
+    .hashoo-transaction .row > [class*="col-"] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    .hashoo-transaction .tbl-content-cms {
+        max-width: 100%;
+    }
+
+    .hashoo-transaction input[type="submit"],
+    .hashoo-transaction input[type="button"],
+    .hashoo-transaction button:not(.nav-link),
+    .hashoo-transaction .hashoo-btn {
+        min-width: 76px;
+        margin-right: 4px !important;
+    }
+}
+
+/* Keep the shared transaction rules ahead of legacy per-page overrides. */
+#form1 .hashoo-transaction .hashoo-container,
+#form1 .hashoo-transaction.hashoo-container {
+    max-width: 1540px !important;
+    padding-right: 18px !important;
+    padding-left: 18px !important;
+}
+
+#form1 .hashoo-transaction .hashoo-page-header { margin: 0 0 12px !important; padding: 10px 0 !important; }
+#form1 .hashoo-transaction .hashoo-card { margin-bottom: 12px !important; }
+#form1 .hashoo-transaction .hashoo-card-body { padding: 16px 18px !important; }
+#form1 .hashoo-transaction .hashoo-form-section { padding: 4px 0 !important; }
+#form1 .hashoo-transaction .hashoo-form-section .row,
+#form1 .hashoo-transaction .row { margin-bottom: 10px !important; }
+#form1 .hashoo-transaction .hashoo-form-group,
+#form1 .hashoo-transaction .form-group { margin-bottom: 8px !important; }
+
+#form1 .hashoo-transaction .hashoo-form-label,
+#form1 .hashoo-transaction label:not(.form-check-label),
+#form1 .hashoo-transaction .tdRight {
+    margin-bottom: 4px !important;
+    color: #374151 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+#form1 .hashoo-transaction input[type="text"],
+#form1 .hashoo-transaction input[type="number"],
+#form1 .hashoo-transaction input[type="date"],
+#form1 .hashoo-transaction input[type="time"],
+#form1 .hashoo-transaction input[type="email"],
+#form1 .hashoo-transaction input[type="password"],
+#form1 .hashoo-transaction select,
+#form1 .hashoo-transaction textarea,
+#form1 .hashoo-transaction .hashoo-form-control {
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    background-color: #fff !important;
+    color: #1f2937 !important;
+    font-size: 13px !important;
+}
+
+#form1 .hashoo-transaction textarea,
+#form1 .hashoo-transaction textarea.hashoo-form-control {
+    height: auto !important;
+    min-height: 76px !important;
+}
+
+#form1 .hashoo-transaction input[type="submit"],
+#form1 .hashoo-transaction input[type="button"],
+#form1 .hashoo-transaction button:not(.nav-link),
+#form1 .hashoo-transaction .hashoo-btn {
+    min-width: 84px !important;
+    min-height: 36px !important;
+    margin: 0 6px 4px 0 !important;
+    padding: 0 14px !important;
+    border: 1px solid #0d6efd !important;
+    border-radius: 5px !important;
+    background: #0d6efd !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+#form1 .hashoo-transaction input[type="submit"]:focus-visible,
+#form1 .hashoo-transaction input[type="button"]:focus-visible,
+#form1 .hashoo-transaction button:not(.nav-link):focus-visible,
+#form1 .hashoo-transaction .hashoo-btn:focus-visible {
+    outline: 3px solid rgba(13, 110, 253, .35) !important;
+    outline-offset: 2px !important;
+}
+
+#form1 .hashoo-transaction button .fa,
+#form1 .hashoo-transaction .hashoo-btn .fa {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+#form1 .hashoo-transaction .hashoo-btn-secondary,
+#form1 .hashoo-transaction input[id*="Cancel"],
+#form1 .hashoo-transaction input[id*="Reset"],
+#form1 .hashoo-transaction input[value="Cancel"],
+#form1 .hashoo-transaction input[value="Back"],
+#form1 .hashoo-transaction input[value="Reset"] {
+    border-color: #cbd5e1 !important;
+    background: #fff !important;
+    color: #374151 !important;
+}
+
+#form1 .hashoo-transaction .hashoo-btn-outline,
+#form1 .hashoo-transaction input[id*="Edit"],
+#form1 .hashoo-transaction input[id*="View"],
+#form1 .hashoo-transaction input[id*="Print"],
+#form1 .hashoo-transaction input[id*="Export"],
+#form1 .hashoo-transaction input[value*="Edit"],
+#form1 .hashoo-transaction input[value*="View"],
+#form1 .hashoo-transaction input[value*="Print"],
+#form1 .hashoo-transaction input[value*="Export"] {
+    border-color: #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #334155 !important;
+}
+
+#form1 .hashoo-transaction .hashoo-btn-outline:hover,
+#form1 .hashoo-transaction input[id*="Edit"]:hover,
+#form1 .hashoo-transaction input[id*="View"]:hover,
+#form1 .hashoo-transaction input[id*="Print"]:hover,
+#form1 .hashoo-transaction input[id*="Export"]:hover,
+#form1 .hashoo-transaction input[value*="Edit"]:hover,
+#form1 .hashoo-transaction input[value*="View"]:hover,
+#form1 .hashoo-transaction input[value*="Print"]:hover,
+#form1 .hashoo-transaction input[value*="Export"]:hover {
+    border-color: #94a3b8 !important;
+    background: #e2e8f0 !important;
+    color: #1f2937 !important;
+}
+
+#form1 .hashoo-transaction .hashoo-btn-success,
+#form1 .hashoo-transaction input[id*="Approve"],
+#form1 .hashoo-transaction input[id*="Confirm"],
+#form1 .hashoo-transaction input[value*="Approve"],
+#form1 .hashoo-transaction input[value*="Confirm"] {
+    border-color: #198754 !important;
+    background: #198754 !important;
+    color: #fff !important;
+}
+
+#form1 .hashoo-transaction .hashoo-btn-danger,
+#form1 .hashoo-transaction input[id*="Delete"],
+#form1 .hashoo-transaction input[id*="Reject"],
+#form1 .hashoo-transaction input[id*="DisApproved"],
+#form1 .hashoo-transaction input[value*="Delete"],
+#form1 .hashoo-transaction input[value*="Reject"] {
+    border-color: #dc3545 !important;
+    background: #dc3545 !important;
+    color: #fff !important;
+}
+
+#form1 .hashoo-transaction span[id*="rfv"],
+#form1 .hashoo-transaction span[id*="rev"],
+#form1 .hashoo-transaction span[id*="cv"] {
+    display: block !important;
+}
+
+#form1 .hashoo-transaction .content-header,
+#form1 .hashoo-transaction.content-header {
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    text-align: left !important;
+}
+
+#form1 .hashoo-transaction .row > .col-lg-11,
+#form1 .hashoo-transaction .row > .col-xl-10 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+}
+
+#form1 .hashoo-transaction .content-header > p,
+#form1 .hashoo-transaction.content-header > p {
+    margin: 0 !important;
+    color: #1f2937 !important;
+    font-size: 21px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+}
+
+#form1 .hashoo-transaction table.tbl-content,
+#form1 table.hashoo-transaction.tbl-content {
+    position: relative !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 12px !important;
+    padding: 8px 10px !important;
+    border-collapse: separate !important;
+    border-spacing: 0 6px !important;
+}
+
+#form1 .hashoo-transaction div.tbl-content,
+#form1 div.hashoo-transaction.tbl-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 12px !important;
+    padding: 12px 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 6px !important;
+    background: #fff !important;
+}
+
+#form1 .hashoo-transaction .tbl-content-cms > tbody > tr > td {
+    padding: 6px 8px !important;
+    vertical-align: middle !important;
+}
+
+#form1 .hashoo-transaction .tdRight {
+    color: #374151 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+}
+
+@media (max-width: 767.98px) {
+    #form1 .hashoo-transaction .hashoo-container,
+    #form1 .hashoo-transaction.hashoo-container { padding-right: 12px !important; padding-left: 12px !important; }
+    #form1 .hashoo-transaction .hashoo-card-body { padding: 12px !important; }
+    #form1 .hashoo-transaction div.tbl-content,
+    #form1 div.hashoo-transaction.tbl-content { padding: 10px !important; }
+    #form1 .hashoo-transaction .row > [class*="col-"] { flex: 0 0 100% !important; max-width: 100% !important; }
+    #form1 .hashoo-transaction > br { display: none !important; }
+}
+
+#form1 .hashoo-transaction > br { display: none !important; }

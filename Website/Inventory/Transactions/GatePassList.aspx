@@ -6,7 +6,7 @@
     <link href="../../Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" />
 
     <!-- Main Content Container with Sidebar Offset -->
-    <div class="hashoo-main-content">
+    <div class="hashoo-main-content hashoo-transaction">
         <div class="hashoo-container">
 
             <!-- Page Header -->

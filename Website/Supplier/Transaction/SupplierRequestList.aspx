@@ -2,7 +2,7 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
     <link href="../../Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" />
-    <div class="hashoo-main-content supplier-request-list">
+    <div class="hashoo-main-content hashoo-transaction supplier-request-list">
         <div class="hashoo-container">
             <div class="hashoo-page-header">
                 <h4 class="hashoo-page-title">Supplier List</h4>

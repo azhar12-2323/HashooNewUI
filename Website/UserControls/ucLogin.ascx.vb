@@ -36,35 +36,19 @@ Partial Class PublicUserControls_ucLogin
         Return IsValid
     End Function
     Sub LoginStatus_LoggingOut(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.LoginCancelEventArgs)
-        Dim currentuser As MembershipUser = Membership.GetUser(Context.User.Identity.Name)
-
-        If UserIsAuthentic = True Then
-            Dim LoginBO As New LoginBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name))
-            Dim UserSessionId As String = Request.Cookies("UserSessionId").Value
-            Dim rst2 As Result = LoginBO.ValidateIsUserLoggedIn(Context.User.Identity.Name, UserSessionId, True)
-        End If
-
-        'Dim currentuser As MembershipUser = Membership.GetUser(Context.User.Identity.Name)
-        currentuser.Comment = String.Empty
-        Membership.UpdateUser(currentuser)
-        Dim LogoutBO As New LogoutBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name))
-        LogoutBO.UserID = Context.User.Identity.Name
-        LogoutBO.LogoutDate = Now
-        Dim rst As Result = LogoutBO.UpdateUserLogDetailRecord()
-        Session.Clear()
-        Session.Abandon()
-        Session.RemoveAll()
-        Response.Cookies("UserSessionId").Expires = DateTime.Now.AddMonths(-20)
-        Response.Cookies("ERPSystem.ASPXAUTH").Expires = DateTime.Now.AddMonths(-20)
-        Response.Cookies(AntiXsrfTokenKey).Value = String.Empty
-        Response.Cookies(AntiXsrfTokenKey).Expires = DateTime.Now.AddMonths(-20)
-        If Request.Cookies("ASP.NET_SessionId") IsNot Nothing Then
-            Response.Cookies("ASP.NET_SessionId").Value = String.Empty
-            Response.Cookies("ASP.NET_SessionId").Expires = DateTime.Now.AddMonths(-20)
-        End If
+        HashooLogoutHelper.SignOutAndRedirect(Context, AntiXsrfTokenKey)
+        e.Cancel = True
         Response.Redirect("~/login.aspx")
     End Sub
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Dim passwordStatusTimestamp As Object = Session("PasswordStatusValidatedAtLogin")
+        Dim passwordStatusIsFresh As Boolean = False
+        If TypeOf passwordStatusTimestamp Is DateTime Then
+            Dim passwordStatusAge As TimeSpan = DateTime.UtcNow - DirectCast(passwordStatusTimestamp, DateTime)
+            passwordStatusIsFresh = passwordStatusAge.TotalSeconds >= 0 AndAlso passwordStatusAge.TotalSeconds <= 60
+        End If
+        Session.Remove("PasswordStatusValidatedAtLogin")
+
         Try
 
 
@@ -98,9 +82,13 @@ Partial Class PublicUserControls_ucLogin
                             'Dim _ReturnValue As Array
                             Dim _RetVal As String
                             Dim rstPassValidate As Result
-                            rstPassValidate = LoginBO.ValidateIs_Pass_Reset(Context.User.Identity.Name)
-                            _RetVal = IIf(rstPassValidate.ResultSet.Tables(0).Rows(0)(0).ToString() = "False", 0, 1)
-                            HttpContext.Current.Session("forceRouttoChangePassword") = _RetVal
+                            If passwordStatusIsFresh Then
+                                _RetVal = Convert.ToString(Session("forceRouttoChangePassword"))
+                            Else
+                                rstPassValidate = LoginBO.ValidateIs_Pass_Reset(Context.User.Identity.Name)
+                                _RetVal = IIf(rstPassValidate.ResultSet.Tables(0).Rows(0)(0).ToString() = "False", 0, 1)
+                                HttpContext.Current.Session("forceRouttoChangePassword") = _RetVal
+                            End If
                             If _RetVal <> 1 Then
                                 Dim rst1 As Result = Nothing
                                 Dim userBO As New LoginBusinessObject()
@@ -232,9 +220,15 @@ Partial Class PublicUserControls_ucLogin
             End If
 
 
-            If Request.Cookies("UserSessionId") Is Nothing Then
-                Dim cookie As String = System.Guid.NewGuid.ToString("N").Substring(0, 20)
-                Response.Cookies.Add(New HttpCookie("UserSessionId", cookie))
+            Dim UserSessionId As String = String.Empty
+            Dim sessionCookie As HttpCookie = Request.Cookies("UserSessionId")
+            If sessionCookie Is Nothing OrElse String.IsNullOrWhiteSpace(sessionCookie.Value) Then
+                UserSessionId = System.Guid.NewGuid.ToString("N").Substring(0, 20)
+                Dim newSessionCookie As New HttpCookie("UserSessionId", UserSessionId)
+                newSessionCookie.Path = If(String.IsNullOrWhiteSpace(Request.ApplicationPath), "/", Request.ApplicationPath)
+                Response.Cookies.Add(newSessionCookie)
+            Else
+                UserSessionId = sessionCookie.Value
             End If
 
             If Membership.ValidateUser(txtUserName.Text.Trim.ToLower, txtPassword.Text) Then
@@ -243,8 +237,6 @@ Partial Class PublicUserControls_ucLogin
                 Dim LastPassChangeDate As Date = currentuser.LastPasswordChangedDate.Date
                 Dim PasswordExpiry As Integer = (DateTime.Now.Date - LastPassChangeDate).TotalDays
 
-
-                Dim UserSessionId As String = Request.Cookies("UserSessionId").Value
                 UserSessionId = CryptorEngine.Encrypt(UserSessionId, True)
 
                 'Me.Application. CryptorEngine.Encrypt(clearText, true);
@@ -325,11 +317,12 @@ Partial Class PublicUserControls_ucLogin
 
                         Select Case objProfile.Member.User_Type
                             Case "E"
+                                Session("PasswordStatusValidatedAtLogin") = DateTime.UtcNow
                                 Response.Redirect("login.aspx")
                                 Exit Select
 
                             Case "S"
-
+                                Session("PasswordStatusValidatedAtLogin") = DateTime.UtcNow
                                 Response.Redirect("login.aspx")
 
                                 Exit Select

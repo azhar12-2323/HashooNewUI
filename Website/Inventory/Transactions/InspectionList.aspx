@@ -4,10 +4,10 @@
     <asp:UpdatePanel ID="updtInspection" runat="server">
         <ContentTemplate>
            
-            <div class="content-header">
+            <div class="content-header hashoo-transaction">
                 <p>Inspection Report List</p>
             </div>
-            <table class="tbl-content" style="position: relative; top: -9px;">
+            <table class="tbl-content hashoo-transaction" style="position: relative; top: -9px;">
                   <tr>
                 <td colspan="4">
                 

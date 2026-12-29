@@ -159,6 +159,8 @@
                             <asp:Label ID="lblError" runat="server" CssClass="hashoo-text-danger"></asp:Label>
                         </div>
 
+                        <div class="hashoo-section-title">Company Details</div>
+
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
                                 <asp:HiddenField ID="hdnID" runat="server" />
@@ -199,6 +201,8 @@
                                 </asp:DropDownList>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Statutory &amp; Registration</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">
@@ -248,6 +252,8 @@
                                     Display="Dynamic" CssClass="hashoo-validation-error"></asp:RequiredFieldValidator>
                             </div>
                         </div>
+
+                        <div class="hashoo-section-title">Contact &amp; Additional Information</div>
 
                         <div class="row hashoo-mb-4">
                             <div class="col-md-6">

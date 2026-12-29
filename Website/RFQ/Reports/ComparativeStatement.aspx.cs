@@ -1700,27 +1700,8 @@ public partial class RFQ_Reports_ComparativeStatement : System.Web.UI.Page
     }
     protected void linksignout_Click(object sender, System.EventArgs e)
     {
-        MembershipUser currentuser = Membership.GetUser(Context.User.Identity.Name);
-    if ((UserIsAuthentic == true)) {
-        LoginBusinessObject LoginBO = new LoginBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name));
-        string UserSessionId = Request.Cookies["UserSessionId"].Value;
-        Result rst2 = LoginBO.ValidateIsUserLoggedIn(Context.User.Identity.Name, UserSessionId, true);
-    } // Dim currentuser As MembershipUser = Membership.GetUser(Context.User.Identity.Name)
-    currentuser.Comment = String.Empty;
-    Membership.UpdateUser(currentuser);
-    LogoutBusinessObject LogoutBO = new LogoutBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name));
-    LogoutBO.UserID = Context.User.Identity.Name;
-    LogoutBO.LogoutDate = DateTime.Now;
-    Result rst = LogoutBO.UpdateUserLogDetailRecord();
-    Session.Clear();
-    Session.Abandon();
-    Session.RemoveAll();
-    Response.Cookies["UserSessionId"].Expires = DateTime.Now.AddMonths(-20);
-    Response.Cookies["ERPSystem.ASPXAUTH"].Expires = DateTime.Now.AddMonths(-20);
-    Response.Cookies[AntiXsrfTokenKey].Value = String.Empty;
-    Response.Cookies[AntiXsrfTokenKey].Expires = DateTime.Now.AddMonths(-20);
-    Response.Redirect("~/login.aspx");
-
+        HashooLogoutHelper.SignOutAndRedirect(Context, AntiXsrfTokenKey);
+        Response.Redirect("~/login.aspx");
     }
     protected void btnApproved_Click(object sender, System.EventArgs e)
     {

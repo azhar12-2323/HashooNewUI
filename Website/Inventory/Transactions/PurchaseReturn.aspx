@@ -28,7 +28,7 @@
 .hashoo-form-section .row:not(:has(input:not([type="hidden"]), select, textarea, .hashoo-form-label span)) { display:none; }
 </style>
     <!-- Main Content Container with Sidebar Offset -->
-    <div class="hashoo-main-content">
+    <div class="hashoo-main-content hashoo-transaction">
         <div class="hashoo-container">
             <!-- Page Header -->
             <div class="hashoo-page-header d-flex justify-content-between align-items-center">

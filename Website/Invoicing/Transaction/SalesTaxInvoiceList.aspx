@@ -56,7 +56,7 @@
         }
     </script>--%>
     <link href="../../Assets/css/hashoo-forms-standard.css" rel="stylesheet" type="text/css" />
-    <div class="hashoo-main-content">
+    <div class="hashoo-main-content hashoo-transaction">
         <div class="hashoo-container">
             <div class="hashoo-page-header">
         <%--<p>
