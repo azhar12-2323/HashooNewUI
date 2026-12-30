@@ -1052,6 +1052,27 @@
                 padding-top: 60px !important;
             }
         }
+
+
+        .navbar,
+.navbar .hashoo-container,
+.navbar .container-fluid,
+.navbar .dropdown {
+    overflow: visible !important;
+}
+
+.navbar {
+    position: relative;
+    z-index: 1050 !important;
+}
+
+.navbar .dropdown-menu {
+    position: absolute !important;
+    z-index: 9999 !important;
+    right: 0 !important;
+    left: auto !important;
+}
+
     </style>
 
     <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>

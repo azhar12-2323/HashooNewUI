@@ -1,6 +1,5 @@
 <%@ Page Language="VB" MasterPageFile="~/MasterPage.master" AutoEventWireup="false" EnableViewStateMac="true"
     CodeFile="AdministrativeMaterialRequestList.aspx.vb" Inherits="AdministrativeMaterialRequestList" %>
-
 <asp:Content ID="Content1" ContentPlaceHolderID="BodyContentPlaceHolder" runat="Server">
 
     <!-- Self-contained styling: no external CSS / Bootstrap needed. Everything is scoped under .pr-ui -->
@@ -81,17 +80,24 @@
             color: #ffffff !important;
             border: none !important;
             border-radius: 20px !important;
-            padding: 7px 22px !important;
-            min-width: 62px;
+            padding: 0 12px !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            min-width: 100px !important;
             font-family: inherit !important;
-            font-size: 12px !important;
+            font-size: 13px !important;
             font-weight: 700 !important;
-            line-height: 1.4 !important;
+            line-height: 18px !important;
             text-decoration: none !important;
             text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
             box-shadow: 0 2px 4px rgba(0, 88, 194, 0.25) !important;
-            height: auto !important;
-            width: auto !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            max-height: 36px !important;
+            box-sizing: border-box !important;
+            max-width: 100px !important;
+            flex-shrink: 0 !important;
+            width: 100px !important;
             opacity: 1 !important;
             cursor: pointer;
             transition: background 0.15s ease, box-shadow 0.15s ease;
@@ -109,6 +115,8 @@
             box-shadow: 0 3px 6px rgba(0, 88, 194, 0.35) !important;
             filter: none;
         }
+
+        .pr-ui .row.mb-3 > .col-12.text-center:has(input[id$="btnSearch"]) { display: flex !important; justify-content: center !important; align-items: center !important; gap: 26px !important; }
 
         /* ---- Advance Search bar ---- */
         .pr-ui .pr-adv-header { cursor: pointer; padding: 10px 14px; background: #f8f9fa; border-radius: 5px; margin-bottom: 10px; }
@@ -354,7 +362,7 @@
                                     <!-- Action buttons -->
                                     <div class="row mb-3">
                                         <div class="col-12 text-center">
-                                            <asp:Button ID="btnSearch" runat="server" Text="Search" OnClick="btnSearch_Click" CssClass="hashoo-btn hashoo-btn-primary me-2"></asp:Button>
+                                            <asp:Button ID="btnSearch" runat="server" Text="Search" OnClick="btnSearch_Click" CssClass="hashoo-btn hashoo-btn-primary"></asp:Button>
                                             <asp:Button ID="btnCreate" runat="server" Text="New" OnClick="btnCreate_Click" CssClass="hashoo-btn hashoo-btn-primary"></asp:Button>
                                         </div>
                                     </div>

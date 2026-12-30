@@ -54,7 +54,7 @@
 
                                     <asp:HiddenField ID="hdnPendingAt" ClientIDMode="Static" runat="server" />
                                     <asp:TextBox ID="txtPendingAt" CssClass="form-control hashoo-form-control filter-input" runat="server"></asp:TextBox>
-                                    <asp:AutoCompleteExtender ID="aceProject" TargetControlID="txtPendingAt" CssClass="form-control hashoo-form-control filter-input" ServiceMethod="GetUserList"
+                                    <asp:AutoCompleteExtender ID="aceProject" TargetControlID="txtPendingAt"  ServiceMethod="GetUserList"
                                         CompletionListElementID="AutoCompleteMyElement" CompletionInterval="0" EnableCaching="true"
                                         MinimumPrefixLength="1" FirstRowSelected="true" CompletionListHighlightedItemCssClass="CompletionListHighlightedItemCssClass"
                                         CompletionListItemCssClass="CompletionListItemCssClass" CompletionListCssClass="CompletionListCssClass" OnClientItemSelected="IAmSelected"

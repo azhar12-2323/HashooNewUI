@@ -35,34 +35,80 @@ Partial Class PublicUserControls_ucLogin
         Next
         Return IsValid
     End Function
-    Sub LoginStatus_LoggingOut(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.LoginCancelEventArgs)
-        Dim currentuser As MembershipUser = Membership.GetUser(Context.User.Identity.Name)
+    Sub LoginStatus_LoggingOut(ByVal sender As Object,
+    ByVal e As System.Web.UI.WebControls.LoginCancelEventArgs)
+
+        Dim UserName As String = Context.User.Identity.Name
+
+        Dim currentuser As MembershipUser = Membership.GetUser(UserName)
 
         If UserIsAuthentic = True Then
-            Dim LoginBO As New LoginBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name))
-            Dim UserSessionId As String = Request.Cookies("UserSessionId").Value
-            Dim rst2 As Result = LoginBO.ValidateIsUserLoggedIn(Context.User.Identity.Name, UserSessionId, True)
+
+            If Request.Cookies("UserSessionId") IsNot Nothing Then
+
+                Dim UserSessionId As String =
+                    Request.Cookies("UserSessionId").Value
+
+                If Not String.IsNullOrEmpty(UserSessionId) Then
+
+                    Dim LoginBO As New LoginBusinessObject(
+                        UtilityMethods.GetConnectionStringByUserID(UserName))
+
+                    Dim rst2 As Result =
+                        LoginBO.ValidateIsUserLoggedIn(
+                            UserName, UserSessionId, True)
+
+                End If
+
+            End If
+
         End If
 
-        'Dim currentuser As MembershipUser = Membership.GetUser(Context.User.Identity.Name)
-        currentuser.Comment = String.Empty
-        Membership.UpdateUser(currentuser)
-        Dim LogoutBO As New LogoutBusinessObject(UtilityMethods.GetConnectionStringByUserID(Context.User.Identity.Name))
-        LogoutBO.UserID = Context.User.Identity.Name
-        LogoutBO.LogoutDate = Now
-        Dim rst As Result = LogoutBO.UpdateUserLogDetailRecord()
-        Session.Clear()
-        Session.Abandon()
-        Session.RemoveAll()
-        Response.Cookies("UserSessionId").Expires = DateTime.Now.AddMonths(-20)
-        Response.Cookies("ERPSystem.ASPXAUTH").Expires = DateTime.Now.AddMonths(-20)
-        Response.Cookies(AntiXsrfTokenKey).Value = String.Empty
-        Response.Cookies(AntiXsrfTokenKey).Expires = DateTime.Now.AddMonths(-20)
-        If Request.Cookies("ASP.NET_SessionId") IsNot Nothing Then
-            Response.Cookies("ASP.NET_SessionId").Value = String.Empty
-            Response.Cookies("ASP.NET_SessionId").Expires = DateTime.Now.AddMonths(-20)
+        If currentuser IsNot Nothing Then
+            currentuser.Comment = String.Empty
+            Membership.UpdateUser(currentuser)
         End If
-        Response.Redirect("~/login.aspx")
+
+        Dim LogoutBO As New LogoutBusinessObject(
+            UtilityMethods.GetConnectionStringByUserID(UserName))
+
+        LogoutBO.UserID = UserName
+        LogoutBO.LogoutDate = Now
+
+        Dim rst As Result = LogoutBO.UpdateUserLogDetailRecord()
+
+        System.Web.Security.FormsAuthentication.SignOut()
+
+        Session.Clear()
+        Session.RemoveAll()
+        Session.Abandon()
+
+        Response.Cookies("UserSessionId").Expires =
+            DateTime.Now.AddMonths(-20)
+
+        Response.Cookies("ERPSystem.ASPXAUTH").Expires =
+            DateTime.Now.AddMonths(-20)
+
+        If Not String.IsNullOrEmpty(AntiXsrfTokenKey) Then
+
+            Response.Cookies(AntiXsrfTokenKey).Value = String.Empty
+
+            Response.Cookies(AntiXsrfTokenKey).Expires =
+                DateTime.Now.AddMonths(-20)
+
+        End If
+
+        If Request.Cookies("ASP.NET_SessionId") IsNot Nothing Then
+
+            Response.Cookies("ASP.NET_SessionId").Value = String.Empty
+
+            Response.Cookies("ASP.NET_SessionId").Expires =
+                DateTime.Now.AddMonths(-20)
+
+        End If
+
+        Response.Redirect("~/login.aspx", True)
+
     End Sub
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Try

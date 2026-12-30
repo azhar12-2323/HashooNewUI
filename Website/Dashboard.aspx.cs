@@ -80,6 +80,8 @@ public partial class Dashboard : System.Web.UI.Page
 
     private void LoadTransactions()
     {
+     
+
         Result rst5 = this.DBBO.Get_AMR_List_PENDING_COUNT(User.Identity.Name, Convert.ToInt32(AppUtility.SelectedCompanyID));
         if (rst5 != null && (bool)rst5.IsSuccessful && rst5.ResultSet.Tables.Count > 1
             && rst5.ResultSet.Tables[1] != null && rst5.ResultSet.Tables[1].Rows.Count > 0)
@@ -172,6 +174,31 @@ public partial class Dashboard : System.Web.UI.Page
                 ? "~/Inventory/Transactions/IssueList.aspx?Status=NextLevelAction"
                 : "~/Inventory/Transactions/IssueList.aspx";
         }
+        if (txnName.Contains("master catalogue") || txnName == "MC")
+        {
+            return actionType == "nextlevel"
+                ? "~/Procurement/Transaction/MasterCatalogueList.aspx?Status=NextLevelAction"
+                : "~/Procurement/Transaction/MasterCatalogueList.aspx";
+        }
+        if (txnName.Contains("supplier request") || txnName == "SR")
+        {
+            return actionType == "nextlevel"
+                ? "~/Supplier/Transaction/SupplierRequestList.aspx?Status=NextLevelAction"
+                : "~/Supplier/Transaction/SupplierRequestList.aspx";
+        }
+        if (txnName.Contains("article opening") || txnName == "AO")
+        {
+            return actionType == "nextlevel"
+                ? "~/Inventory/Transactions/ArticleOpeningList.aspx?Status=NextLevelAction"
+                : "~/Inventory/Transactions/ArticleOpeningList.aspx";
+        }
+        if (txnName.Contains("gate pass") || txnName == "GP")
+        {
+            return actionType == "nextlevel"
+                ? "~/Inventory/Transactions/GatePassList.aspx"
+                : "~/Inventory/Transactions/GatePassList.aspx";
+        }
+
 
 
         return "#";

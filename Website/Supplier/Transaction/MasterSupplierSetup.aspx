@@ -8,8 +8,8 @@
         .hashoo-supplier-page { min-width: 0; }
         .hashoo-supplier-page .content-header {
             background: transparent !important; border: 0 !important;
-            height: auto !important; padding: 0 0 12px !important;
-            margin: 0 0 12px !important; position: static !important;
+            height: auto !important; padding: 0 !important;
+            margin: 0 0 6px !important; position: static !important;
         }
         .hashoo-supplier-page .content-header > p {
             color: #212529 !important; font-size: 24px !important;
@@ -138,29 +138,200 @@
         .hashoo-supplier-page .collapsible-header { background: #f8f9fa !important; padding: 12px 24px !important; border-radius: 4px 4px 0 0; margin-top: 12px !important; }
         .hashoo-supplier-page .collapsible-header > p.p { font-size: 16px !important; }
         .hashoo-supplier-page :is([id$="SearchSupplierDetailsBody"], [id$="SupplierInformationDetailsBody"], [id$="FinancialInformationBody"], [id$="BankingInformationBody"]) { border-radius: 0; box-shadow: 0 3px 15px rgba(0,0,0,.07); }
-        .hashoo-supplier-page table.supplier-receipt-form { display: block; padding: 24px 40px !important; }
-        .hashoo-supplier-page table.supplier-receipt-form > tbody { display: block; width: 100%; }
-        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight):not([style*="display: none"]):not([style*="display:none"]) {
-            display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 40px; row-gap: 8px; margin: 0 0 20px; align-items: start;
+        /* Keep native table geometry for AJAX CollapsiblePanelExtender. */
+        .hashoo-supplier-page table.supplier-receipt-form {
+            display: table !important; width: 100% !important;
+            height: auto !important; table-layout: auto;
+            padding: 16px 24px !important;
         }
-        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:not([style*="display: none"]):not([style*="display:none"]) {
-            display: block; width: auto !important; padding: 0 !important; min-width: 0; text-align: left !important;
+        .hashoo-supplier-page table.supplier-receipt-form > tbody { display: table-row-group; }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:not([style*="display: none"]):not([style*="display:none"]) { display: table-row; }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td:not([style*="display: none"]):not([style*="display:none"]) { display: table-cell; }
+        .hashoo-supplier-page .supplier-panel-body {
+            position: relative !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
         }
-        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td.tdRight { font-size: 16px !important; font-weight: 700 !important; color: #212529 !important; line-height: 1.4; }
-        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td.tdRight:nth-child(1) { grid-column: 1; grid-row: 1; }
-        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:nth-child(2) { grid-column: 1; grid-row: 2; }
-        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td.tdRight:nth-child(3) { grid-column: 2; grid-row: 1; }
-        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:nth-child(4) { grid-column: 2; grid-row: 2; }
-        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:nth-child(5) { grid-column: 1 / -1; grid-row: 3; }
-        .hashoo-supplier-page table.supplier-receipt-form :is(input[type="text"], input[type="password"], select) { min-height: 28px; padding: 4px 6px; border-radius: 2px; font-size: 12px; color: #0078a8; border-color: #d5d5d5; }
-        .hashoo-supplier-page table.supplier-receipt-form :is(input[type="text"], select):not([style*="width"]):not([style*="display: none"]):not([style*="display:none"]) { width: 200px; max-width: 100%; }
-        .hashoo-supplier-page table.supplier-receipt-form textarea { border-radius: 2px; font-size: 12px; width: 100%; max-width: 340px; }
-        .hashoo-supplier-page table.supplier-receipt-form td.tdRight:empty { min-height: 0; }
+        /* Height and overflow remain controlled by the AJAX extender. */
+        .hashoo-supplier-page .supplier-panel-body > table {
+            position: static !important; height: auto !important;
+            max-height: none !important;
+        }
+        .hashoo-supplier-page .collapsible-header { cursor: pointer; }
+
+        /* Page-only form alignment; do not override extender height or visibility. */
+        .hashoo-supplier-page table.supplier-receipt-form {
+            border: 0 !important; border-collapse: separate !important;
+            border-spacing: 0 !important; background: #fff !important;
+            table-layout: fixed !important; padding: 18px 24px !important;
+            overflow: visible !important; max-height: none !important;
+        }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr,
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td {
+            border: 0 !important; background: #fff !important;
+            box-shadow: none !important; height: auto !important;
+            vertical-align: middle !important;
+        }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td.tdRight {
+            width: 19% !important; padding: 8px 12px 8px 0 !important;
+            text-align: left !important; font-size: 13px !important; font-weight: 600 !important;
+        }
+        .hashoo-supplier-page table.supplier-receipt-form > tbody > tr > td.tdLeft {
+            padding: 8px 18px 8px 0 !important;
+        }
+        .hashoo-supplier-page table.supplier-receipt-form input[type="text"],
+        .hashoo-supplier-page table.supplier-receipt-form select {
+            height: 36px; min-height: 36px; max-width: 100%;
+            box-sizing: border-box; font-size: 13px;
+        }
+        .hashoo-supplier-page table.supplier-receipt-form input[style*="display: none"],
+        .hashoo-supplier-page table.supplier-receipt-form input[style*="display:none"] { display: none !important; }
+        .hashoo-supplier-page .supplier-panel-body > table { overflow: visible !important; }
+        .hashoo-supplier-page [id$="lblError"]:empty,
+        .hashoo-supplier-page [id$="Label1"]:empty { display: none !important; }
+        .hashoo-supplier-page .PnlDesignBranches,
+        .hashoo-supplier-page .PnlDesign {
+            background: #fff !important; border: 1px solid #ced4da !important;
+            border-radius: 6px; padding: 8px !important; box-sizing: border-box;
+            z-index: 1000; max-height: 220px; overflow-y: auto;
+        }
+        .hashoo-supplier-page .PnlDesignBranches table,
+        .hashoo-supplier-page .PnlDesignBranches td,
+        .hashoo-supplier-page .PnlDesign table,
+        .hashoo-supplier-page .PnlDesign td { border: 0 !important; background: transparent !important; padding: 4px !important; }
+        .hashoo-supplier-page .PnlDesignBranches label,
+        .hashoo-supplier-page .PnlDesign label { display: inline !important; margin-left: 6px; }
+        .hashoo-supplier-page .PnlDesignBranches input[type="checkbox"],
+        .hashoo-supplier-page .PnlDesign input[type="checkbox"] { display: inline-block !important; width: auto !important; height: auto !important; }
         @media (max-width: 767px) {
-            .hashoo-supplier-page table.supplier-receipt-form { padding: 16px !important; }
-            .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight):not([style*="display: none"]):not([style*="display:none"]) { grid-template-columns: minmax(0,1fr); }
-            .hashoo-supplier-page table.supplier-receipt-form > tbody > tr:has(> td.tdRight) > td:nth-child(n) { grid-column: 1; grid-row: auto; }
+            .hashoo-supplier-page table.supplier-receipt-form { table-layout: auto !important; padding: 12px !important; }
         }
+
+        /* Approval form only: remove grid borders and empty approval rows. */
+        .hashoo-supplier-page [id$="pnlSignatories"] table.tbl-content-cms,
+        .hashoo-supplier-page [id$="pnlSignatories"] table.tbl-content-cms > tbody > tr,
+        .hashoo-supplier-page [id$="pnlSignatories"] table.tbl-content-cms > tbody > tr > td {
+            border: none !important;
+            background: #fff !important;
+            box-shadow: none !important;
+        }
+        .hashoo-supplier-page [id$="pnlSignatories"] table.tbl-content-cms {
+            border-collapse: separate !important;
+            border-spacing: 0 !important;
+            padding: 12px 16px !important;
+        }
+        .hashoo-supplier-page [id$="pnlSignatories"] table.tbl-content-cms > tbody > tr > td {
+            padding: 8px 12px !important;
+            height: auto !important;
+            vertical-align: middle !important;
+        }
+        .hashoo-supplier-page [id$="pnlSignatories"] table.tbl-content-cms > tbody > tr:not(:has(input:not([type="hidden"]), select, textarea, button, a, span:not(:empty))) :is(td) {
+            padding: 0 !important;
+            height: 0 !important;
+            min-height: 0 !important;
+        }
+        .hashoo-supplier-page [id$="pnlSignatories"] table.tbl-content-cms > tbody > tr:not(:has(input:not([type="hidden"]), select, textarea, button, a, span:not(:empty))) {
+            height: 0 !important;
+            min-height: 0 !important;
+            line-height: 0 !important;
+        }
+        /* Attachment grid: remove internal grid lines only. */
+        .hashoo-supplier-page [id$="AttachmentCheckListBody"] table[id$="gvAttachmentDetail"],
+        .hashoo-supplier-page [id$="AttachmentCheckListBody"] table[id$="gvAttachmentDetail"] > :is(thead, tbody, tfoot),
+        .hashoo-supplier-page [id$="AttachmentCheckListBody"] table[id$="gvAttachmentDetail"] > :is(thead, tbody, tfoot) > tr,
+        .hashoo-supplier-page [id$="AttachmentCheckListBody"] table[id$="gvAttachmentDetail"] > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+            border: 0 !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+        .hashoo-supplier-page [id$="AttachmentCheckListBody"] table[id$="gvAttachmentDetail"] {
+            border-collapse: separate !important;
+            border-spacing: 0 !important;
+        }
+        .hashoo-supplier-page [id$="AttachmentCheckListBody"] table[id$="gvAttachmentDetail"] > :is(tbody, tfoot) > tr > td {
+            background: #fff !important;
+            vertical-align: middle !important;
+        }
+    
+        .hashoo-supplier-page h1.supplier-page-heading {
+            display: block !important;
+            visibility: visible !important;
+            position: static !important;
+            height: auto !important;
+            font-size: 32px !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+            color: #44515f !important;
+            text-align: left !important;
+            background: transparent !important;
+            border: 0 !important;
+            padding: 0 !important;
+            margin: 22px 0 8px !important;
+        }
+
+        /* Compact supplier form: label and control share the same row. */
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form {
+            width: 100% !important; table-layout: fixed !important;
+            border-collapse: separate !important; border-spacing: 0 !important;
+            padding: 16px 20px !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr,
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td {
+            height: auto !important; min-height: 0 !important; background: #fff !important;
+            border: 0 !important; vertical-align: middle !important; box-shadow: none !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdRight {
+            width: 21% !important; text-align: right !important; padding: 4px 8px !important;
+            font-size: 13px !important; line-height: 18px !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdLeft {
+            width: 29% !important; padding: 4px 8px !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td > div:not(.PnlDesign):not(.PnlDesignBranches),
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td > div > div:not(.PnlDesign):not(.PnlDesignBranches) {
+            margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] input[type="text"],
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] select {
+            height: 32px !important; min-height: 32px !important; max-height: 32px !important;
+            margin: 0 !important; padding: 4px 8px !important; vertical-align: middle !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] :is(input[id$="txtBranch"],input[id$="txtCompany"]) { width: 100% !important; max-width: 220px !important; }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] :is([id$="UpdatePanel81"],[id$="UpdatePanel1"]) > br { display: none !important; }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr:not(:has(input:not([type="hidden"]):not([style*="display: none"]):not([style*="display:none"]),select,textarea,button,a,img,span:not(:empty))) > td { padding: 0 !important; }
+        @media (max-width: 767px) {
+            .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdRight { text-align: left !important; width: auto !important; }
+            .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdLeft { width: auto !important; }
+        }
+
+        /* Align native table cells and neutralize shared form wrapper spacing. */
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td:is(.tdRight,.tdLeft) {
+            vertical-align: top !important; padding: 3px 8px !important;
+            height: auto !important; min-height: 0 !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdRight {
+            padding-top: 10px !important; line-height: 18px !important;
+            font-weight: 400 !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdLeft div:not(.hide):not(.PnlDesign):not(.PnlDesignBranches):not(.chzn-container):not(.chosen-container):not(.chzn-drop):not(.chosen-drop):is([id*="UpdatePanel"], :not([id]):not([class])) {
+            height: auto !important; min-height: 0 !important; margin: 0 !important;
+            padding: 0 !important; float: none !important; line-height: normal !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdLeft :is(input[type="text"],input[type="password"],select) {
+            margin: 0 !important; float: none !important; position: static !important;
+            height: 32px !important; min-height: 32px !important; max-height: 32px !important;
+            box-sizing: border-box !important; vertical-align: top !important;
+            padding: 4px 8px !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdLeft :is(input[type="text"],select):not([id$="txtPhoneNo1"]):not([id$="txtPhoneNo2"]):not([id$="txtMobileNo1"]):not([id$="txtMobileNo2"]) {
+            width: 200px !important; max-width: 100% !important;
+        }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdLeft :is(.PnlDesign,.PnlDesignBranches) { position: absolute; }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdLeft span:empty { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr > td.tdLeft div.hide { display: none !important; }
+        .hashoo-supplier-page [id$="SupplierInformationDetailsBody"] table.supplier-receipt-form > tbody > tr:not(:has(input:not([type="hidden"]),select,textarea,button,a,img,span:not(:empty))) > td { padding: 0 !important; height: 0 !important; }
     </style>
     <div class="hashoo-main-content">
         <div class="hashoo-container hashoo-supplier-page">
@@ -189,19 +360,11 @@
                     display: none;
                 }
             </style>
-            <div class="content-header">
-                <p>
-                    Create Supplier Request
-                </p>
-            </div>
+            <h1 class="supplier-page-heading">Create Supplier Request</h1>
 
-            <table style="width: 100%; position: relative; top: -11px;">
-                <tr>
-                    <td class="req-msg" colspan="10" align="right">
-                        <span>Fields marked with * are mandatory</span>
-                    </td>
-                </tr>
-            </table>
+            <div class="supplier-mandatory-note" style="display:block; text-align:left; color:#64748b; font-size:15px; font-weight:400; line-height:22px; margin:0 0 22px; padding:0; border:0; background:transparent;">
+                Fields marked with <span style="color:#dc3545;">*</span> are mandatory
+            </div>
 
             <table>
                 <tr>
@@ -235,11 +398,10 @@
                 <p class="p" style="cursor: pointer;">
                     <asp:Image ID="imgSearchSupplier" runat="server" ImageAlign="AbsMiddle" />
                     Search for Existing Supplier
-                <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
                 </p>
             </asp:Panel>
 
-            <asp:Panel ID="SearchSupplierDetailsBody" runat="server" CssClass="tbl-content-cms">
+            <asp:Panel ID="SearchSupplierDetailsBody" runat="server" CssClass="supplier-panel-body">
                 <br />
 
                 <table class="tbl-content supplier-receipt-form">
@@ -374,11 +536,10 @@
                 <p class="p" style="cursor: pointer;">
                     <asp:Image ID="imgSupplierInformation" runat="server" ImageAlign="AbsMiddle" />
                     Supplier Information
-                            <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
-                </p>
+                            </p>
             </asp:Panel>
 
-            <asp:Panel ID="SupplierInformationDetailsBody" runat="server" CssClass="tbl-content-cms">
+            <asp:Panel ID="SupplierInformationDetailsBody" runat="server" CssClass="supplier-panel-body">
 
                 <table class="tbl-content supplier-receipt-form">
 
@@ -1025,11 +1186,10 @@
                 <p class="p" style="cursor: pointer;">
                     <asp:Image ID="imgFinancialInformation" runat="server" ImageAlign="AbsMiddle" />
                     Financial Information
-                            <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
-                </p>
+                            </p>
             </asp:Panel>
 
-            <asp:Panel ID="FinancialInformationBody" runat="server" CssClass="tbl-content-cms">
+            <asp:Panel ID="FinancialInformationBody" runat="server" CssClass="supplier-panel-body">
                 <br />
                 <table class="tbl-content supplier-receipt-form">
 
@@ -1213,11 +1373,10 @@
                 <p class="p" style="cursor: pointer;">
                     <asp:Image ID="imgBankingInformation" runat="server" ImageAlign="AbsMiddle" />
                     Banking Information
-                                            <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
-                </p>
+                                            </p>
             </asp:Panel>
 
-            <asp:Panel ID="BankingInformationBody" runat="server" CssClass="tbl-content-cms">
+            <asp:Panel ID="BankingInformationBody" runat="server" CssClass="supplier-panel-body">
                 <br />
                 <table class="tbl-content supplier-receipt-form">
 
@@ -1415,11 +1574,10 @@
                 <p class="p" style="cursor: pointer;">
                     <asp:Image ID="imgDistributor" runat="server" ImageAlign="AbsMiddle" />
                     Distributor Details
-                                        <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
-                </p>
+                                        </p>
             </asp:Panel>
 
-            <asp:Panel ID="DistributorDetailsBody" runat="server" CssClass="tbl-content-cms">
+            <asp:Panel ID="DistributorDetailsBody" runat="server" CssClass="supplier-panel-body">
                 <style>
                     #DivDistributorSearch {
                         position: relative !important;
@@ -1517,11 +1675,10 @@
                 <p class="p" style="cursor: pointer;">
                     <asp:Image ID="imgAttachmentCheckList" runat="server" ImageAlign="AbsMiddle" />
                     Attachment <span class="error">*</span>
-                    <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
-                </p>
+                    </p>
             </asp:Panel>
 
-            <asp:Panel ID="AttachmentCheckListBody" runat="server" CssClass="tbl-content-cms">
+            <asp:Panel ID="AttachmentCheckListBody" runat="server" CssClass="supplier-panel-body">
                 <br />
                 <asp:UpdatePanel ID="asdf" runat="server">
                     <ContentTemplate>
@@ -1607,11 +1764,10 @@
                     <p class="p" style="cursor: pointer;">
                         <asp:Image ID="imgBranch" runat="server" ImageAlign="AbsMiddle" />
                         Other Details
-                                        <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: 10px; width: 99.7%;" />
-                    </p>
+                                        </p>
                 </asp:Panel>
 
-                <asp:Panel ID="SupplierDetailsBody" runat="server" CssClass="tbl-content-cms">
+                <asp:Panel ID="SupplierDetailsBody" runat="server" CssClass="supplier-panel-body">
                     <asp:UpdatePanel ID="UpdatePanel3" runat="server">
                         <ContentTemplate>
                             <asp:GridView ID="gvSupplier" runat="server" Width="100%" OnRowCommand="gvSupplier_RowCommand" AutoGenerateSelectButton="false"
@@ -1779,7 +1935,7 @@
                                         <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: -12px; width: 99.7%;" />
                 </p>
             </asp:Panel>
-            <asp:Panel ID="pnlSignatories" runat="server">
+            <asp:Panel ID="pnlSignatories" runat="server" CssClass="supplier-panel-body">
                 <table class="tbl-content-cms">
                     <tr>
                         <asp:UpdatePanel ID="updpnl_Signatories" runat="server">
@@ -2094,7 +2250,7 @@
                                         <p style="border-bottom: 1px dashed #CCCCCC; margin: 0 auto; position: relative; top: -12px; width: 99.7%;" />
                 </p>
             </asp:Panel>
-            <asp:Panel ID="pnlApprovals" runat="server">
+            <asp:Panel ID="pnlApprovals" runat="server" CssClass="supplier-panel-body">
 
                 <asp:UpdatePanel ID="UpdatePanel32" runat="server">
                     <ContentTemplate>

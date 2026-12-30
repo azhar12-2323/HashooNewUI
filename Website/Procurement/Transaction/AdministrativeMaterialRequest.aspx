@@ -290,6 +290,31 @@
         }
     </style>
 
+    <style type="text/css">
+        /* Purchase Order visual alignment — scoped to Purchase Request only */
+        .pr-ui { padding: 0; }
+        .pr-ui .hashoo-page-header { text-align: left; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .pr-ui .hashoo-page-header > div:last-child { position: static; }
+        .pr-ui .row > .col-lg-11.col-xl-10 { flex: 0 0 100%; max-width: 100%; }
+        .pr-ui .row { margin-left: -15px; margin-right: -15px; }
+        .pr-ui .row > [class*="col-"] { padding-left: 15px; padding-right: 15px; min-width: 0; }
+        .pr-ui .row.mb-4 { margin-bottom: 16px !important; }
+        .pr-ui .pr-label { font-size: 14px !important; color: #333 !important; margin-bottom: 8px; }
+        .pr-ui .hashoo-form-control { width: 100% !important; max-width: 100% !important; height: auto !important; min-height: 34px; padding: 8px 12px !important; font-size: 14px !important; line-height: 1.5; color: #495057 !important; }
+        .pr-ui .calendar-input-group { width: 100%; }
+        .pr-ui .calendar-icon-btn { height: 39px; }
+        .pr-ui .hashoo-btn, .pr-ui input[type="submit"], .pr-ui input[type="button"], .pr-ui button:not(.nav-link), .pr-ui .hashoo-tabs .nav-link,
+        .pr-ui a[id*="btnItemAdd"], .pr-ui a[id*="btnItemDel"], .pr-ui a[id*="btnAttachmentAdd"], .pr-ui a[id*="btnAttachmentDel"] {
+            padding: 6px 16px !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1.4 !important;
+            border-radius: 20px !important; width: auto !important; height: auto !important; min-height: 0 !important; min-width: 0 !important;
+        }
+        html body .pr-ui ul#prTabs.nav-tabs { gap: 8px !important; margin-bottom: 14px !important; padding-bottom: 10px !important; border-bottom: 1px solid #d9dde3 !important; background: transparent !important; }
+        html body .pr-ui ul#prTabs li.nav-item { margin: 0 !important; border: none !important; }
+        html body .pr-ui ul#prTabs li.nav-item .nav-link { margin: 0 !important; }
+        .pr-ui #prTabsContent { margin-top: 0 !important; }
+    </style>
+
+
     <div class="hashoo-main-content pr-ui">
         <div class="hashoo-container">
 
@@ -2032,10 +2057,10 @@
                 $("#<%=txtCatalogItemDetailIDs.ClientID%>").val(RemoveCatalogItemDetailValue);
 
             }
-        }
+    }
 
-        function SelectedPRID(AMRID) {
-            $("#<%=txthdnPRID.ClientID%>").val(AMRID);
+    function SelectedPRID(AMRID) {
+        $("#<%=txthdnPRID.ClientID%>").val(AMRID);
         }
 
         function OnClick(e) {

@@ -56,7 +56,7 @@
         <div id="divCompanies" runat="server" visible="false">
             <div class="AHDashboardRow">
                 <div class="ah-logo" style="margin-left: 135px;">
-                                <asp:Image ID="imglogo" runat="server" ImageUrl="~/images/newimageassets/logo.png" Height="112px" Width="108px" />
+                                <asp:Image ID="imglogo" runat="server" ImageUrl="~/images/newimageassets/logo.png" Height="112px" Width="108px" Visible="false" />
                             </div>
 
                 <h1 style="display: block; font-size: 14px !important; text-align: center; color: #0c3c7d; line-height: 44px;">Select a company to continue</h1>
